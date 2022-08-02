@@ -78,13 +78,13 @@ ls -lah
 # -rw-r--r--. 1 user user  136052 Jul  7 11:28 hcl-dx-deployment-2.7.1.tgz
 ```
 
-You have now downloaded your DX 9.5 Container Update Helm Chart from the HCL Harbor repository and can continue with your deployment. 
+You have now downloaded your DX 9.5 Container Update Helm Chart from the HCL Harbor repository and can continue with your deployment.
 
 After the Helm charts are downloaded, the next step is [Re-tagging images](../platform/kubernetes/deployment/preparation/prepare_load_images.md#re-tag-images).
 
 ### Retrieving container images
 
-If you want to push the HCL Digital Experience Container Images that are available in Harbor to your private Container Image Registry, you can find guidance on how to achieve this in the step [Load Images: From Harbor container registry](../platform/kubernetes/deployment/preparation/prepare_load_images.md#from-harbor-container-registry).
+If you want to push the HCL Digital Experience Container Images that are available in Harbor to your private container image registry, you can find guidance on how to achieve this in the step [Load Images: From Harbor container registry](../platform/kubernetes/deployment/preparation/prepare_load_images.md#from-harbor-container-registry).
 
 If you plan on using Harbor directly as the container image repository during your deployment and want Kubernetes to pull the images directly, see the step [Load Images: Adjust deployment configuration](../platform/kubernetes/deployment/preparation/prepare_load_images.md#adjust-deployment-configuration).
 
