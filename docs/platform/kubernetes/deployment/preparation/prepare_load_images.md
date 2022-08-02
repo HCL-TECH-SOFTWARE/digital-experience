@@ -169,7 +169,7 @@ docker pull hclcr.io/dx/dam-plugin-google-vision:v0.1.0_20220720-1629
 docker pull hclcr.io/dx/dam-plugin-kaltura:v0.1.0_20220720-1629
 ```
 
-After the load has been performed, you can use the commands in the next steps to perform the image re-tagging.
+After the pull has been performed, you can use the commands in the next steps to perform the image re-tagging.
 
 ## Re-tag images
 
