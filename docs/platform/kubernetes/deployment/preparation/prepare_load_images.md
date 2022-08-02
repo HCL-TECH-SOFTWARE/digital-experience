@@ -147,7 +147,29 @@ After a successful login, you will see the message:
     Login Succeeded
 ```
 
-You can now pull images from the Harbor container registry using docker.
+You can now pull images from the Harbor container registry using docker:
+
+```sh
+docker pull hclcr.io/dx/runtime-controller:v95_CF205_20220720-1634
+docker pull hclcr.io/dx/core:v95_CF205_20220720-1646
+docker pull hclcr.io/dx/openldap:v1.2.0_20220720-1630
+docker pull hclcr.io/dx/design-studio:v0.11.0_20220720-1659
+docker pull hclcr.io/dx/image-processor:v1.18.0_20220720-1653
+docker pull hclcr.io/dx/ringapi:v1.18.0_20220720-1700
+docker pull hclcr.io/dx/persistence-node:v1.8_20220720-1704
+docker pull hclcr.io/dx/persistence-connection-pool:v1.18.0_20220720-1654
+docker pull hclcr.io/dx/remote-search:v95_CF205_20220720-1646
+docker pull hclcr.io/dx/digital-asset-manager:v1.17.0_20220726-1322
+docker pull hclcr.io/dx/content-composer:v1.18.0_20220720-1628
+docker pull hclcr.io/dx/persistence-metrics-exporter:v1.16.0_20220720-1658
+docker pull hclcr.io/dx/sidecar:v1.0.0_8.6-751
+docker pull hclcr.io/dx/logging-sidecar:v1.0.0_20220720-1631
+docker pull hclcr.io/dx/haproxy:v1.1.0_20220720-1636
+docker pull hclcr.io/dx/dam-plugin-google-vision:v0.1.0_20220720-1629
+docker pull hclcr.io/dx/dam-plugin-kaltura:v0.1.0_20220720-1629
+```
+
+After the load has been performed, you can use the commands in the next steps to perform the image re-tagging.
 
 ## Re-tag images
 
@@ -177,7 +199,10 @@ export REMOTE_REPO_PREFIX="my/test/repository"
 
 # First we list all HCL Digital Experience 9.5 Images, then we remove the first line containing the header
 # Then we execute the docker tag command, prefixing each image with the $REMOTE_REPO_PREFIX
-docker images dx/* | tail -n +2 | awk -F ' ' '{system("docker tag " $1 ":" $2 " $REMOTE_REPO_PREFIX/" $1 ":" $2) }'
+# This will work with images coming from the container package OR harbor registry
+# In case of images pulled from harbor, the hclcr.io prefix will be stripped from the image name for convenience
+docker images --filter=reference='dx/*' --filter=reference='hclcr.io/dx/*' |\
+tail -n +2 | awk -F ' ' '{sub("hclcr.io/","",$1); system("docker tag " $3 " $REMOTE_REPO_PREFIX/" $1 ":" $2)}'
 ```
 
 The output may be verified by using the following command:
