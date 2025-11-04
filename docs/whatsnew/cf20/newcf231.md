@@ -96,7 +96,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Performance Tuning Guide updates
 
 === "Containers"
-    <!--Insert What's New entry here-->
+    Updated Performance Tuning Guide for Kubernetes
+
+An updated Performance Tuning Guide is available for HCL Digital Experience (DX) deployments on Kubernetes.
+It provides recommendations for tuning key systems such as the application server, databases, directory servers, HAProxy, and Kubernetes components.
+The guide helps administrators establish baselines, monitor performance metrics, and apply optimizations to improve scalability and reliability in Kubernetes environments.For more details, refer to [Performance Tuning Guides](../../guide_me/guides/performance_tuning/appendix.md).
 
 ### Search V2 - New Atomic Components and supported CSS part attributes available
 
