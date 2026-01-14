@@ -103,7 +103,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Dynacache invalidation domain configuration
 
 === "Containers"
-    You can now change the domain or schema used for the dynacache invalidation table in DX. This table synchronizes dynacache updates across pods. By default, the INVALIDATION_TABLE is created in the RELEASE domain. To specify a different domain (such as JCR, COMMUNITY, or CUSTOMIZATION), override the db.cache.invalidation.domain property in the ConfigService.properties file. For more information, refer to [Changing the domain or schema for the dynacache invalidation table in the database](../../deployment/manage/container_configuration/update_invalidation_domain.md).
+    You can now change the domain or schema used for the dynacache invalidation table in DX. This table synchronizes dynacache updates across pods. By default, the `INVALIDATION_TABLE` is created in the `RELEASE` domain. To specify a different domain (such as `JCR`, `COMMUNITY`, or `CUSTOMIZATION`), override the `db.cache.invalidation.domain` property in the `ConfigService.properties` file. For more information, refer to [Changing the domain or schema for the dynacache invalidation table in the database](../../deployment/manage/container_configuration/update_invalidation_domain.md).
 
 ### German and French translations now available
 
