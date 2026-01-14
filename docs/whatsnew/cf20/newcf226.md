@@ -1,14 +1,14 @@
-# What's new in CF226
+# What's new in CF226 
 
 The following features and updates are available to customers installing HCL Digital Experience (DX) Container Update CF226 on supported platforms:
 
 **All Digital Experience Versions (8.5, 9.0, 9.5)**
 
-- My HCLSoftware delivery portal
-- Presentation Designer - Canvas settings
-- DXClient - TLS certificate validation
 - DXClient - New limitations for LiveSync
+- DXClient - TLS certificate validation
+- My HCLSoftware delivery portal
 - New section for How-to articles
+- Presentation Designer - Canvas settings
 
 **Digital Experience 8.5 and 9.0 Versions**
 
@@ -28,6 +28,22 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 ## All Digital Experience Versions (8.5, 9.0, 9.5)
 
+### DXClient - New limitations for LiveSync
+
+=== "Containers"
+    New limitations are documented for using LiveSync. For [Themes](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#themes), if files are deleted from the DX server while the LiveSync process is in progress, the files will not be restored from the local system. For [WCM Design Library](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#wcm-design-library), various scenarios and their limitations for concurrent users are added. Steps on how to resolve these limitations to the LiveSync process are also provided.
+
+=== "On-Premises"
+    New limitations are documented for using LiveSync. For [Themes](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#themes), if files are deleted from the DX server while the LiveSync process is in progress, the files will not be restored from the local system. For [WCM Design Library](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#wcm-design-library), various scenarios and their limitations for concurrent users are added. Steps on how to resolve these limitations to the LiveSync process are also provided.
+
+### DXClient - TLS certificate validation
+
+=== "Containers"
+    To improve security and maintain best practices in development and production environments, DXClient no longer ignores certificates that cannot be properly validated when using Transport Layer Security (TLS) connections. You can validate and trust custom certificates such as self-signed or third-party CAs without entirely disabling validation. For more information, see [Configuring TLS certificate validation for secure connections](../../extend_dx/development_tools/dxclient/configuring_dxclient.md#configuring-tls-certificate-validation).
+
+=== "On-Premises"
+    To improve security and maintain best practices in development and production environments, DXClient no longer ignores certificates that cannot be properly validated when using Transport Layer Security (TLS) connections. You can validate and trust custom certificates such as self-signed or third-party CAs without entirely disabling validation. For more information, see [Configuring TLS certificate validation for secure connections](../../extend_dx/development_tools/dxclient/configuring_dxclient.md#configuring-tls-certificate-validation).
+
 ### My HCLSoftware delivery portal
 
 === "Containers"
@@ -36,8 +52,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     - [HCL Digital Experience offerings are now available for download from the MyHCLSoftware portal](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0120373){target="_blank"}
     - [Downloading and installing HCL DX from a software licensing portal](../../get_started/download/software_licensing_portal/index.md)
     - [HCL Digital Experience Cloud Native 9.5 entitlement checks](../../get_started/download/software_licensing_portal/configure_entitlement_checks/index.md)
-    - [Entitlement checking in the My HCLSoftware delivery portal](../../get_started/download/software_licensing_portal/configure_entitlement_checks/configuring_mhs.md)
-    - [Entitlement checking in the FlexNet software delivery portal](../../get_started/download/software_licensing_portal/configure_entitlement_checks/flexnet_license_and_delivery.md)
+    - [Entitlement checking in the My HCLSoftware delivery portal](../../get_started/download/software_licensing_portal/configure_entitlement_checks/mhs_license_and_delivery.md)
 
 === "On-Premises"
     HCL DX software is now available through the new [My HCLSoftware portal](https://my.hcltechsw.com/){target="_blank"} for customers licensed for the HCL Digital Experience v9.5 offering. This is in parallel to the existing HCL Software License Portal delivered in FlexNet, through June 30, 2025. For more information, refer to the following knowledge article and help center topics:
@@ -45,32 +60,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     - [HCL Digital Experience offerings are now available for download from the MyHCLSoftware portal](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0120373){target="_blank"}
     - [Downloading and installing HCL DX from a software licensing portal](../../get_started/download/software_licensing_portal/index.md)
     - [HCL Digital Experience Cloud Native 9.5 entitlement checks](../../get_started/download/software_licensing_portal/configure_entitlement_checks/index.md)
-    - [Entitlement checking in the My HCLSoftware delivery portal](../../get_started/download/software_licensing_portal/configure_entitlement_checks/configuring_mhs.md)
-    - [Entitlement checking in the FlexNet software delivery portal](../../get_started/download/software_licensing_portal/configure_entitlement_checks/flexnet_license_and_delivery.md)
-
-### Presentation Designer - Canvas settings
-
-=== "Containers"
-    Canvas settings are now available in Presentation Designer. With these settings, you can configure various aspects of the presentation such as canvas dimensions, direction, zoom level, and orientation. For more information, see [Accessing the Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/access/index.md) and [Canvas settings in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/canvas_settings.md).
-
-=== "On-Premises"
-    Canvas settings are now available in Presentation Designer. With these settings, you can configure various aspects of the presentation such as canvas dimensions, direction, zoom level, and orientation. For more information, see [Accessing the Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/access/index.md) and [Canvas settings in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/canvas_settings.md).
-
-### DXClient - TLS certificate validation
-
-=== "Containers"
-    To improve security and maintain best practices in development and production environments, DXClient no longer ignores certificates that cannot be properly validated when using Transport Layer Security (TLS) connections. You can validate and trust custom certificates such as self-signed or third-party CAs without entirely disabling validation. For more information, see [Configuring TLS certificate validation for secure connections](../../extend_dx/development_tools/dxclient/index.md#configuring-tls-certificate-validation-for-secure-connections).
-
-=== "On-Premises"
-    To improve security and maintain best practices in development and production environments, DXClient no longer ignores certificates that cannot be properly validated when using Transport Layer Security (TLS) connections. You can validate and trust custom certificates such as self-signed or third-party CAs without entirely disabling validation. For more information, see [Configuring TLS certificate validation for secure connections](../../extend_dx/development_tools/dxclient/index.md#configuring-tls-certificate-validation-for-secure-connections).
-
-### DXClient - New limitations for LiveSync
-
-=== "Containers"
-    New limitations are documented for using LiveSync. For [Themes](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#themes), if files are deleted from the DX server while the LiveSync process is in progress, the files will not be restored from the local system. For [WCM Design Library](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#wcm-design-library), various scenarios and their limitations for concurrent users are added. Steps on how to resolve these limitations to the LiveSync process are also provided.
-
-=== "On-Premises"
-    New limitations are documented for using LiveSync. For [Themes](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#themes), if files are deleted from the DX server while the LiveSync process is in progress, the files will not be restored from the local system. For [WCM Design Library](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/livesync.md#wcm-design-library), various scenarios and their limitations for concurrent users are added. Steps on how to resolve these limitations to the LiveSync process are also provided.
+    - [Entitlement checking in the My HCLSoftware delivery portal](../../get_started/download/software_licensing_portal/configure_entitlement_checks/mhs_license_and_delivery.md)
 
 ### New section for How-to articles
 
@@ -80,13 +70,21 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     There is a new section in the DX Help Center containing How-to articles. For more information, see [How-to articles](../../guide_me/howto/index.md).
 
+### Presentation Designer - Canvas settings
+
+=== "Containers"
+    Canvas settings are now available in Presentation Designer. With these settings, you can configure various aspects of the presentation such as canvas dimensions, direction, zoom level, and orientation. For more information, see [Accessing the Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/access.md) and [Canvas settings in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/canvas_settings.md).
+
+=== "On-Premises"
+    Canvas settings are now available in Presentation Designer. With these settings, you can configure various aspects of the presentation such as canvas dimensions, direction, zoom level, and orientation. For more information, see [Accessing the Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/access.md) and [Canvas settings in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/canvas_settings.md).
+
 ## Digital Experience 8.5 and 9.0 Versions
 
 ### Extended Support option now available for DX versions 8.5 and 9.0 
 
 === "On-Premises"
     HCLSoftware announced End of Support for HCL Digital Experience versions 8.5 and 9, effective June 30, 2025. Customers are encouraged to upgrade to HCL Digital Experience version 9.5, released in a continuous delivery model. Refer to the [Deprecated features](../deprecated_features.md) page for more information.
-    
+
     To accommodate customers who might be unable to update from DX versions 8.5 and 9.0 to DX version 9.5 by that date, customers can sign up for Extended Support until June 30, 2025. For more information, see the article [Starting on August 30, 2024, Extended Support will be available for HCL Digital Experience V8.5.x and 9](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0115794){target="_blank"}. Extended support will be offered from June 30, 2025 until June 30, 2026.
     
 ### Automatically apply 9.5 from a later CF installation
