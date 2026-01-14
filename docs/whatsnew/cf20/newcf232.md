@@ -17,6 +17,7 @@ The following features and updates are available to customers installing HCL Dig
 
 - Additional configuration options for DX Core probes
 - DX Picker - Configuring dialog size and persisting last known location
+- Dynacache invalidation domain configuration
 - German and French translations now available
 - HAProxy custom headers now available
 - Helm values updates
