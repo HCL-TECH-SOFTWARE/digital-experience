@@ -7,6 +7,6 @@ nav:
   - XML Access to Import or Export DAM: adxmldam.md
   - damschemas.md
   - Manage Collections: manage_collections.md
-  - Modify Media Assets: modify_dam.md
-  - Access control management: dam_access_control.md
+  - Modify Media Assets: modify_dam
+  - Access Control Management: dam_access_control.md
   - Access Control Cache: dam_access_control_cache.md
