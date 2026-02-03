@@ -2,6 +2,7 @@ title: How-to articles
 
 nav:
     - index.md
+    - whatsnew.md
     - administration
     - api
     - configuration
