@@ -8,5 +8,5 @@ nav:
     - ConfigureRAD.md
     - EnableImageFormats.md
     - IntegrateLDAP.md
-    - RemoveStateInformationFromURL.md
     - HideXPoweredByHeader.md
+    - RemoveStateInformationFromURL.md
