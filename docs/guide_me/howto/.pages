@@ -1,5 +1,6 @@
 title: How-to articles
 nav:
     - index.md
-    - administration
-    - configuration
+    - New and migrated articles: whatsnew.md
+    - Administration: administration
+    - Configuration: configuration
