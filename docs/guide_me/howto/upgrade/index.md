@@ -1,4 +1,4 @@
-# Upgrade Guides
+# Upgrade
 
 This section includes how-to articles about upgrade topics in HCL Digital Experience (DX).
 

@@ -23,7 +23,7 @@ Header set Content-Disposition attachment
 
 ### Modifying headers for backend files
 
-If a backend IBM WebSphere Application server (DX server) serves the PDF, the <FilesMatch> directive does not apply.  
+If a backend IBM WebSphere Application server (DX server) serves the PDF, the `<FilesMatch>` directive does not apply.  
 
 ```
 <LocationMatch "\.(?i:pdf)$">

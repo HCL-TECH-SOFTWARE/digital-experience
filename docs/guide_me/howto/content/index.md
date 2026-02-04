@@ -2,7 +2,7 @@
 
 This section includes how-to articles about Web Content Manager (WCM) Authoring, Content Composer, and Multilingual Solution (MLS) content in HCL Digital Experience (DX).  
 
-- **[How to get the UUID and Path of WCM content objects using a command Line](./GetUUIDAndPathOfContent.md)**  
+- **[How to get the UUID and Path of WCM content objects using a command line](./GetUUIDAndPathOfContent.md)**  
 Learn how to obtain the UUID and Path of WCM content objects through the Linux bash command line.  
 - **[How to identify new managed pages in HCL DX](./IdentifyNewManagedPages.md)**  
 Learn how to identify new managed pages in HCL DX.  
