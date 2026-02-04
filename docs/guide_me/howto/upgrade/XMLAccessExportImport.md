@@ -25,7 +25,7 @@ You can use XML Access to:
 
 This section explains how to use XML Access to export and import portal pages. The example shows how to export the **Home** portal page, delete it, and then restore it by importing the previously exported XML file.
 
-1. Sign in to the HCL Portal Server as an administrator.  
+1. Sign in to the HCL DX Server as an administrator.  
 
 2. Go to **Administration > Portal User Interface > Content Root**.  
 
