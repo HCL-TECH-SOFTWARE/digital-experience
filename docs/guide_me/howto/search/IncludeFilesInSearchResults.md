@@ -19,6 +19,13 @@ The WCM Seedlist is based on WCM Content Items which implicitly provide a **rend
   
 If the first two options above are not working as expected, check the setting for `SearchService.SearchSeed.ExcludeFileAttachments` located in:  
 
-1) Open the Integrated Solutions Console (WebSphere Application Server admin console)
+1. In your web-browser open the Integrated Solutions Console (WebSphere Application Server admin console).  
+    For example: `https://yourserver:10041/ibm/console`
 
-2) Go to **Resources > Resource Environment > Resource Environment Provides > WCM_SearchService > Custom properties**
+2. Navigate to **Resources > Resource Environment > Resource Environment Provides > WCM_SearchService > Custom properties**.  
+
+3. Search for the custom property `SearchService.SearchSeed.ExcludeFileAttachments` and check the value.
+    - If the parameter is set to `true`, file attachments like PDF or DOC files are excluded from the search service
+    - If the parameter is set to `false`, file attachments will be included in searches.  
+
+For details, please review [Configuring Web Content Manager search options](../../../build_sites/search/cfg_dx_search/wcm_config_search.md){target="_blank"}.  
