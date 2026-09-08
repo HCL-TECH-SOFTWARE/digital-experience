@@ -28,5 +28,5 @@ Learn how to increase the duration of transaction timeouts to reduce timeout err
 Learn how to create a system report to check DX configuration settings and compare them with other DX environments.  
 - **[How to use JavaScript to find and replace text on a Portal page](./UseJavaScriptToReplaceText.md)**  
 Learn how to use JavaScript to find and replace text on a Portal page.
-- **[How to identify which hosts are sending requests to Digital Experience Portal servers](./IdentifyHostsSendingRequeststoDX.md)**  
-Learn various methods you can use to identify where requests to the HCL Digital Experience Portal servers are coming from.
+- **[How to identify which hosts are sending requests to HCL DX](./IdentifyHostsSendingRequeststoDX.md)**  
+Learn various methods you can use to identify where requests to the HCL DX servers are coming from.
