@@ -4,5 +4,5 @@ This section includes how-to articles about Web Distributed Authoring and Versio
 
 - **[How to export themes and skins in HCL DX](./OnlyExportThemeSkins.md)**  
 Learn how to export HCL DX themes and skins without exporting the entire server configuration.  
-- **[How to add a logout link to your site](./AddLogoutLinkToSite.md)**  
-Learn how to add a logout link to your site.  
+- **[How to add a logout link to your site / theme](./AddLogoutLinkToSite.md)**  
+Learn how to add a logout link to your site / theme.  
