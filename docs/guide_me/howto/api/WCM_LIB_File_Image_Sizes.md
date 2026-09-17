@@ -6,7 +6,10 @@
 
 ## Introduction
 
-This document contains a code sample that can be pasted/modified into a .jsp file and run against a specified WCM library.  This will print out the total size of all image components and file components with lastModifiedDate within a specified range.  Note this code will only work on the base portal as written (not on a Virtual Portal).
+This document contains a code sample that can be pasted/modified into a .jsp file and run against a specified WCM library. This will print out the total size of all image components and file components with lastModifiedDate within a specified range.
+
+!!!note
+    This code will only work on the base portal as written (not on a Virtual Portal).
 
 ## Instructions
 
@@ -15,7 +18,7 @@ This document contains a code sample that can be pasted/modified into a .jsp fil
 
 1. Create this file on the DX Portal file system:
 
-    ```URL
+    ```bash
     <wp_profile_root>\installedApps\(cell name)\wcm.ear\ilwwcm.war\jsp\html\queryFileComponentDateRange.jsp**
     ```
 
