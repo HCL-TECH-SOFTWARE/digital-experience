@@ -14,6 +14,10 @@ The following features and updates are available to customers installing HCL Dig
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
 
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Additional units of measurement for style properties
+
 **Digital Experience 9.5 Container Version**
 
 - DAM - New parameter for bulk upload warning
@@ -80,6 +84,16 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "On-Premises"
     In CF219, a feature was introduced where [DX version 9.5 is automatically applied](../../deployment/install/traditional/cf_install/index.md) to an 8.5 or 9.0 installation if the configuration setting `install_95=true` is set. Note that a later CF might apply 9.5 by default unless you set `install_95=false`. This statement is not a guarantee of future releases or their features.
+
+## Digital Experience 9.5 Version
+
+### Presentation Designer - Additional units of measurement for style properties
+
+=== "Containers"
+    You can now change the unit of measurement for the different styling properties in Presentation Designer. Click the measuring unit next to a style property to reveal a list of units you can choose from. For more information, refer to [Styling options - Style sections](../../manage_content/wcm_authoring/presentation_designer/usage/styling_options.md#style-sections).
+
+=== "On-Premises"
+    You can now change the unit of measurement for the different styling properties in Presentation Designer. Click the measuring unit next to a style property to reveal a list of units you can choose from. For more information, refer to [Styling options - Style sections](../../manage_content/wcm_authoring/presentation_designer/usage/styling_options.md#style-sections).
 
 ## Digital Experience 9.5 Container Version
 
