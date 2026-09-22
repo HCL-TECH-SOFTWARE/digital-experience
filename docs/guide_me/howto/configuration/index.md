@@ -32,3 +32,5 @@ Learn how to remove state information from page URLs.
 Learn how to configure Firefox connection timeout settings to resolve intermittent image display issues caused by network or server performance delays.
 - **[How to set generic JVM arguments on the `dx-core` pod in a containerized HCL DX environment](./SetGenericJVMArgumentsCorePod.md)**  
 Learn how to set generic JVM arguments on the `dx-core` pod in a containerized HCL DX environment.
+- **[How to configure a default fallback page for rendering WCM content](./ConfigureFallbackPageforWCM.md)**  
+Learn how to set configure a default fallback page for rendering WCM content.
