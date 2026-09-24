@@ -1,79 +1,50 @@
 ---
-title: Register for access
+title: Registering for access to My HCLSoftware
 tags: 
-    - Flexnet
     - download
 hide: tags
 ---
-# How to register for access
 
-This guide describes a comprehensive procedure to successfully Register and Access the HCL Software License & Delivery site, Locate and Download DX products and steps on how to open a support ticket in case you encounter any issue with getting the software.
+This guide describes a comprehensive procedure to successfully register and access the HCL Software License & Delivery site. Locate and Download DX products and steps on how to open a support ticket in case you encounter any issue with getting the software. Outlined in here are the steps that need to be taken if you are an HCL customer or an HCL business partner.
 
-Outlined in here are the steps that need to be taken if you are a HCL Customer or a Business Partner.
+The license portal provides both software distribution and management of your software entitlements purchased from [HCL Software](https://www.hcltechsw.com/). The portal provides you with control and flexibility on how to consume your licenses. You may add your organization's license manager (also called tech or portal admin) that is familiar with the language of licenses. Otherwise, you should find these instructions sufficient to begin using your HCL software.
 
-## Introduction to HCL License & Delivery Portal
-
-The license portal provides both Software distribution and management of your Software entitlements purchased from [HCL Software](https://www.hcltechsw.com/). The portal provides you with control and flexibility on how to consume your licenses. Typically, an organization will have someone identified as a License Manager (also called Tech or Portal Admin) that has familiarity with the language of Licenses and you may wish to add them as a user. If not, you should find these instructions sufficient to begin using your HCL software.
-
-## How to Register to HCL Software Portals
+## Registering to HCL Software portals
   
-HCL Software has 3 main sites that require separate login. As we are working towards Single Sign On for the different sites, but have not yet implemented this, currently each site has a separate login.
+HCL Software has three main sites that require separate login. As we are working towards Single Sign On for the different sites, but have not yet implemented this, currently each site has a separate login. <!--Is this still accurate?-->
 
-* The [E-commerce site](https://buy.hcltechsw.com/) for Software Contract Renewals.
-* The [My HCLSoftware (MHS) portal](https://my.hcltechsw.com/){target="_blank"} for managing Software Licenses and providing you with Software Downloads.
-* The [Customer Support site](https://support.hcltechsw.com/csm) for working with HCL Support on Support Cases.
+- The [E-commerce site](https://buy.hcltechsw.com/){target="_blank"} for managing software contract renewals.
+- The [My HCLSoftware (MHS) portal](https://my.hcltechsw.com/){target="_blank"} for managing software licenses and providing you with software downloads.
+- The [Customer Support site](https://support.hcltechsw.com/csm){target="_blank"} for working with HCL Support on Support Cases.
 
-Indicated below are the steps on how to register as an HCL Customer or as an HCL Business Partner.
+Refer to the following steps to register as an HCL customer or an HCL business partner.
 
 !!!tip
-    If your company admin is already registered and has followed the steps below, you do not need to do this. Simply ask your admin to add you as a “Portal User” or “Portal User Admin” to be able to download product. Refer to [Adding Users](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0077878#AddingUsers) for instructions.
+    If your company admin is already registered and has followed these steps, you do not need to do this. Ask your admin to add you as a “Portal User” or “Portal User Admin” to be able to download product. For instructions, refer to [Adding Users](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0077878#AddingUsers){target="_blank"}.
 
-=== "For HCL Customers"
+1. Go to the registration site:
 
-    You can register to all three sites by going to the link below and clicking **Get Started**.
-    
-    <https://www.hcltechsw.com/wps/portal/about/welcome>
+    - For HCL customers, go to <https://www.hcltechsw.com/wps/portal/about/welcome>{target="_blank"} and select **Register now to get started**.
+    - For HCL business partners, go to <https://registration.hclpartnerconnect.com/PartnerRegistration>{target="_blank"}.
 
-=== "For HCL Business Partners"
+2. Select **CREATE ACCOUNT**.
+3. Enter the following details:
 
-    Access the online form here: <https://registration.hclpartnerconnect.com/PartnerRegistration>
+    ![Sign in screen](images/bp2.png){width=500px}
 
-### Step by step
+4. Select and solve the **reCAPTCHA** box, and then select **REGISTER**. A registration confirmation email is sent to you from HCL Software to confirm your email address.
+5. Open the confirmation email and select **CONFIRM**. Another email is sent to you to confirm your registration.
+6. Open the verification email and select **SIGN IN**.
+7. Enter the **Email Address** and **Password** you provided during registration.
+8. Select the sites you want to be associated with along with the roles as per your preference:
 
-From the Welcome page, click **Create Account**.
+    - **Customer Support System**
+    - **E-commerce system**
+    - **File Download and License Entitlements**
 
-![Welcome Page](images/bp1.png)
-  
-Fill in the form by providing your details. Make sure you remember your password. You will need to this to **Sign in** later.
+9. Select your **Company** and **Roles**. If your company is not listed, provide your **Company** details.
+10. Select **Save**.
 
-![Sign in screen](images/bp2.png)
+The HCL backend team validates your details, and you receive separate welcome emails from each site you selected with instructions on how to log in.
 
-A **Registration confirmation email** will be sent to you from **HCL Software** to confirm your email address.
-
-![Registration confirmation email](images/bp3.png)
-
-Find the email in your Inbox and click Confirm. A message is displayed “**Your Email Address has been verified successfully. You will shortly receive an email to finalize the account registration process.**”
-Upon confirmation, you will receive an **E-Mail Verification Confirmation** Email mentioning that your email has been successfully verified.
-
-![Email confirmation email](images/bp4.png)
-
-Click **Sign in** button from the email.
-
-![Sign in button in email](images/bp5.png)
-
-Enter your email address and the password that you provided while registering.
-Select the sites you want to be associated with along with the roles as per your preference:
-
-* Customer Support System
-* E-commerce system
-* File Download and License Entitlements
-
-![Role selection](images/bp6.png)
-
-Select your Company and roles.
-If you do not see your company listed, please provide your Company details.
-Click **Save**.
-
-The HCL backend team will validate your details and you will receive separate welcome emails from each of the sites that you chose with instructions on how to login.
-
-If you have are having difficulties registering to any of the above-mentioned sites, you can contact Support either by [HCL Support numbers](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0010151) or through our on-line [Guest Form](https://support.hcltechsw.com/csm?id=guest_csm_creation).
+If you have difficulty registering for any of these sites, contact Support through [HCL Support numbers](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0010151){target="_blank"} or the online [Guest Form](https://support.hcltechsw.com/csm?id=guest_csm_creation){target="_blank"}.
