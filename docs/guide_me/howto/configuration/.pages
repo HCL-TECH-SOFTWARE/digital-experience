@@ -16,3 +16,4 @@ nav:
     - RemoveStateInformationFromURL.md
     - WcmImageDisplayIssueInFirefox.md
     - SetGenericJVMArgumentsCorePod.md
+    - sendEmailUsingWCMMailModule.md  
