@@ -47,6 +47,16 @@ To enable full accessibility within the IQ interface, turn on keyboard navigatio
 
 - Knowledge of HCL DX architecture, APIs, and configurations is restricted to documentation available prior to the model's training data cutoff date and excludes subsequent updates, features, or best practices. For more information about the latest releases and features, refer to the official [HCL DX](https://help.hcl-software.com/digital-experience/9.5/latest/){target="_blank"} and [HCL DX Compose](https://help.hcl-software.com/digital-experience/dx-compose/latest/){target="_blank"} documentation.
 - OpenAI reasoning model variants (for example, GPT-5.x decimal-versioned models such as `gpt-5.4`, `gpt-5.5`, or `gpt-5.6-sol`) are not supported. The base models (`gpt-5` and `gpt-5-mini`) may work, but are not validated for production use. AWS Bedrock Claude models, such as Sonnet or Haiku, are recommended for production deployments. For more configuration details, refer to Step 4 of [Deploying LiteLLM in-cluster](./installation/deploy-litellm.md#deploying-litellm-in-cluster).
+- Digital Asset Management (DAM) tools are incompatible with OpenAI models. If you are using OpenAI, disable DAM by setting `enableDam` to  `false` in your custom values file for IQ:
+
+    ```yaml
+    # Application configuration
+    configuration:
+      # MCP Server configuration
+      mcpServer:
+        enableWcm: true
+        enableDam: false
+    ```
 
 ### Database
 
@@ -58,7 +68,7 @@ To enable full accessibility within the IQ interface, turn on keyboard navigatio
 ### Deployment
 
 - The MCP Server must be deployed within the same Helm chart as the Integrator to establish automatic network connectivity.
-- WCM and DAM tools are unavailable to the MCP Server unless they are explicitly enabled through the `enableWcm` and `enableDam` Helm configuration values. At least one of these tool domains must remain enabled for the readiness probe to report the MCP Server as healthy.
+- Web Content Manager (WCM) and DAM tools are unavailable to the MCP Server unless they are explicitly enabled through the `enableWcm` and `enableDam` Helm configuration values. At least one of these tool domains must remain enabled for the readiness probe to report the MCP Server as healthy.
 - The `standaloneMode` parameter disables HCL DX user authentication integration, causing the MCP Server to function in isolation.
 
 ### Scope and enablement
@@ -70,7 +80,7 @@ To enable full accessibility within the IQ interface, turn on keyboard navigatio
 
 - Token-Oriented Object Notation (TOON) encoding applies strictly to JSON text tool payloads. Non-JSON text and non-text content are not transformed.
 - TOON encoder loading failures cause responses to automatically fall back to standard JSON text format.
-- Response-detail modes (`summary` and `full`) apply strictly to Digital Asset Management (DAM) and Web Content Manager (WCM) tools. Other tools do not expose mode selection.
+- Response-detail modes (`summary` and `full`) apply strictly to DAM and WCM tools. Other tools do not expose mode selection.
 
 ### Request and session behavior
 
