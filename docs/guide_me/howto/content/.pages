@@ -12,3 +12,4 @@ nav:
     - useJSPinWCM.md
     - UsingXSLWithPortalAndWCM.md
     - xmlaccess_faq.md
+    - sendEmailUsingWCMMailModule.md
