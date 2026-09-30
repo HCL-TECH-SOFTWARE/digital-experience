@@ -2,7 +2,7 @@
 
 This section includes how-to articles about API-related content in HCL Digital Experience (DX).  
 
-- **[How to create a JSP to update WCM library roles using WCM API](./updateWcmLibraryRoles.md)**
+- **[How to create a JSP to update WCM library roles using WCM API](./updateWcmLibraryRoles.md)**  
 Learn how to create and execute a JSP file using the WCM API to update library access permissions and user roles in HCL DX.
 - **[How to create a JSP using the WCM `QueryService` API](./createJSPUsingWCMAPI.md)**  
 Learn how to create a JSP that uses the WCM `QueryService` API to select content based on an authoring template and a specific range of last modified dates.
