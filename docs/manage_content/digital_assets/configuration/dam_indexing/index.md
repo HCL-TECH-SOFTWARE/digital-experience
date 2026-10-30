@@ -8,7 +8,7 @@ You can use Digital Asset Management (DAM) as a data source of the DX Picker. Us
 
 ### Limitation
 
-DAM indexing only considers assets with a [file format supported by DAM](../../usage/managing_dam/manage_media_assets.md#viewing-supported-file-formats). Content extraction and indexing is supported for documents only. The full text content of a document is extracted and indexed. Images and videos are not included in content extraction and indexing.
+DAM indexing applies only to assets with a [file format supported by DAM](../../usage/managing_dam/manage_media_assets.md#viewing-supported-file-formats). Full-text content extraction and indexing are supported exclusively for documents. For images and videos, indexing applies only to metadata, as text content extraction is not supported for these file formats.
 
 ### For instructions on how to configure and use DAM indexing, see the following topics:
 
