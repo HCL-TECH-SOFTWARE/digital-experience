@@ -109,10 +109,10 @@ configuration:
 environment:
   pod:
     integrator:
-      # CRITICAL: LiteLLM authentication
-      - name: "LITELLM_API_KEY"
-        value: "<LITELLM_API_KEY>"
-      - name: "LITELLM_URL"
+      # Workaround: Set LITELLM_BASE_URL to the same value as configuration.litellm.liteLlmUrl.
+      # The hot-reload code path reads LITELLM_BASE_URL from the environment instead of LITELLM_URL.
+      # This will be resolved in a future release.
+      - name: "LITELLM_BASE_URL"
         value: "<LITELLM_URL>"
       
       # DX context root
@@ -140,8 +140,8 @@ environment:
 - `<DX_RELEASE_NAME>`: The Helm release name of your DX deployment (for example, `dx-deployment`).
 - `<DX_EXTERNAL_FQDN>`: The external DX hostname used by the LLM for gathering context (for example, `dx.example.com`).
 - `<SERVICE_NAME>`: The internal cluster URL for direct traffic to the DX Core or WebEngine service. Ensure the value matches your DX deployment type (`core:10039` for Core and `web-engine:9080` for WebEngine).
-- `<LITELLM_API_KEY>`: The API key provided by the LiteLLM proxy administrator to enable Integrator functionality.
-- `<LITELLM_URL>`: The LiteLLM Proxy URL (for example, `https://litellm.example.com`) for operational deployments.
+- `<LITELLM_URL>`: The LiteLLM Proxy URL (for example, `https://litellm.example.com`). Set this value in both `configuration.litellm.liteLlmUrl` and the `LITELLM_BASE_URL` environment variable entry shown above.
+- `LITELLM_API_KEY`: Provided as a Kubernetes secret, not in the values file. For instructions on creating the `iq-litellm-api-secret` secret, refer to [Preparing LiteLLM access](../../../../../../build_sites/iq/installation/prepare-litellm-access.md).
 - `<IQ_RELEASE_NAME>`: The Helm release name used to install the IQ chart. Ensure this value matches your deployment's release name. For example, if you installed the chart using `helm install dx-iq`, set this value to `dx-iq-mcp-server`. The `defaults.json` file uses `dx-ai-mcp-server` by default, so you must override this value during installation.
 - `DX_CONTEXT_ROOT`: The DX deployment context root (for example, `/wps`). Update this value if your DX deployment uses a different context root.
 - `LLM_MAX_TOKENS` (optional): The maximum number of tokens for LLM completion responses. Include this parameter if your chosen LLM model enforces strict token limits (for example, `16384`, `8192`, `4096`).
@@ -165,31 +165,24 @@ helm install dx-iq \
 - `<IQ_HELM_CHART_VERSION>`: The Helm chart version (for example, `hcl-dx-iq-v1.0.0_20260518-2104.tgz`).
 - `<YOUR_NAMESPACE>`: The target Kubernetes namespace.
 
-To pass sensitive values (such as `LITELLM_API_KEY`) through command-line flags during initial installation instead of storing them in the values file, run the following command:
+Before running `helm install`, create the Kubernetes secret for the LiteLLM API key. The chart reads it automatically — do not add `LITELLM_API_KEY` to the values file or pass it as a CLI flag:
 
 ```bash
-helm install dx-iq \
-  https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-  --namespace <YOUR_NAMESPACE> \
-  -f custom-iq-values.yaml \
-  --set-json 'environment.pod.integrator=[
-  {"name":"LITELLM_API_KEY","value":"<LITELLM_API_KEY>"},
-  {"name":"LITELLM_URL","value":"<LITELLM_URL>"}
-]'
+kubectl create secret generic iq-litellm-api-secret \
+  --from-literal=virtualKey="<YOUR_LITELLM_API_KEY>" \
+  --namespace <YOUR_NAMESPACE>
 ```
 
-!!!note
-    For all future upgrades, always use `-f custom-iq-values.yaml` without any `--set` flags.
+- `<YOUR_LITELLM_API_KEY>`: The LiteLLM API key provided by your LiteLLM proxy administrator.
 
-- `<LITELLM_API_KEY>`: The LiteLLM API key provided by the LiteLLM proxy administrator to enable Integrator functionality.
-- `<LITELLM_URL>`: The LiteLLM proxy URL provided by the LiteLLM proxy administrator to enable Integrator functionality.
+For complete instructions on creating and rotating the key, refer to [Preparing LiteLLM access](../../../../../../build_sites/iq/installation/prepare-litellm-access.md).
 
 !!! warning
     - The `MCP_SERVER_LIST` environment variable must reference the MCP Server deployment associated with your release name. Use your release name as the prefix for the MCP Server host name. For example, if you set `<IQ_RELEASE_NAME>` to `my-iq`, the host name must be `http://my-iq-mcp-server:3000`. Incorrect values cause the Integrator pod to fail health checks and enter a `CrashLoopBackOff` state.
-    - While the `helm install` command completes successfully without the `LITELLM_API_KEY` and `LITELLM_URL`, the Integrator and MCP Server pods do not enter a `Ready` state. Health checks fail and services remain non-operational.
-        - For production deployments, provide both `LITELLM_API_KEY` and `LITELLM_URL` during the initial installation.
-        - For deferred configuration, set `maintenanceMode.integrator` to `true` in the values file. This setting allows pods to start but keeps services non-functional. 
-        - Update both values and run a `helm upgrade` after the LiteLLM proxy is ready.
+    - While the `helm install` command completes successfully without the `iq-litellm-api-secret` secret or `configuration.litellm.liteLlmUrl`, the Integrator pod does not enter a `Ready` state. Health checks fail and the service remains non-operational.
+        - For production deployments, create the `iq-litellm-api-secret` secret and set `configuration.litellm.liteLlmUrl` before the initial installation.
+        - For deferred configuration, set `maintenanceMode.integrator` to `true` in the values file. This setting allows pods to start but keeps services non-functional.
+        - Create the secret and update the values file, then run a `helm upgrade` after the LiteLLM proxy is ready.
 
 #### Configuring LLM model parameters
 

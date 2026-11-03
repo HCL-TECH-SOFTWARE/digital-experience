@@ -48,9 +48,18 @@ Complete the following steps to configure and verify the static key:
     configuration:
       litellm:
         liteLlmUrl: "<YOUR_LITELLM_URL>"
+
+    environment:
+      pod:
+        integrator:
+          # Workaround: Set LITELLM_BASE_URL to the same value as liteLlmUrl.
+          # The hot-reload code path reads LITELLM_BASE_URL from the environment instead of LITELLM_URL.
+          # This will be resolved in a future release.
+          - name: "LITELLM_BASE_URL"
+            value: "<YOUR_LITELLM_URL>"
     ```
 
-    `<YOUR_LITELLM_URL>`: The URL of your LiteLLM proxy server (for example, `https://litellm.example.com`). You can skip this step if you already set the URL during the initial installation of the IQ Integrator.
+    `<YOUR_LITELLM_URL>`: The URL of your LiteLLM proxy server (for example, `https://litellm.example.com`). Set this value for both `configuration.litellm.liteLlmUrl` and the `LITELLM_BASE_URL` environment variable. You can skip this step if you already set both values during the initial installation of the IQ Integrator.
 
 3. Upgrade the IQ deployment with your `custom-iq-values.yaml` file:
 
