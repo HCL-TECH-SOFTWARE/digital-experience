@@ -55,11 +55,15 @@ Enable the IQ assistant using either ConfigEngine tasks or Helm configuration, d
 
             ```bash
             ./ConfigEngine.sh stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
+
+            ./ConfigEngine.sh start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
             ```
 
         - **Windows:**
 
             ```bash
+            ConfigEngine.bat stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
+            
             ConfigEngine.bat start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
             ```
 
@@ -119,11 +123,15 @@ Disable the IQ assistant using either ConfigEngine tasks or Helm configuration, 
 
             ```bash
             ./ConfigEngine.sh stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
+
+            ./ConfigEngine.sh start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
             ```
 
         - **Windows:**
 
             ```bash
+            ConfigEngine.bat stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
+
             ConfigEngine.bat start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
             ```
 

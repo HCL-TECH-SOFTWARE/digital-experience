@@ -39,8 +39,8 @@ Use the following feature flags to enable or disable tool domains to expose only
 
 | Parameter {: style="width: 25%; white-space: nowrap;"}| Description {: style="width: 45%;"}| Default value {: style="width: 15%;"}|
 |:----------|:------------|:--------------|
-|`ENABLE_DAM`|Enables Digital Asset Management (DAM) tools.|`false`|
-|`ENABLE_WCM`|Enables Web Content Manager (WCM) and DX Core content-related tools.|`false`|
+|`ENABLE_DAM`|Enables Digital Asset Management (DAM) tools.|`true`|
+|`ENABLE_WCM`|Enables Web Content Manager (WCM) and DX Core content-related tools.|`true`|
 |`STANDALONE_MODE`|Controls authentication tool enablement and determines whether the server integrates with HCL DX user authentication or runs in isolation.|`false`|
 
 !!! warning

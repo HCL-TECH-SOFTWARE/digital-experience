@@ -178,7 +178,7 @@ kubectl create secret generic iq-litellm-api-secret \
 For complete instructions on creating and rotating the key, refer to [Preparing LiteLLM access](../../../../../../build_sites/iq/installation/prepare-litellm-access.md).
 
 !!! warning
-    - The `MCP_SERVER_LIST` environment variable must reference the MCP Server deployment associated with your release name. Use your release name as the prefix for the MCP Server host name. For example, if you set `<IQ_RELEASE_NAME>` to `my-iq`, the host name must be `http://my-iq-mcp-server:3000`. Incorrect values cause the Integrator pod to fail health checks and enter a `CrashLoopBackOff` state.
+    - The `MCP_SERVER_LIST` environment variable must reference the MCP Server deployment associated with your release name. Use your release name as the prefix for the MCP Server host name. For example, if you set `<IQ_RELEASE_NAME>` to `my-iq`, the host name must be `https://my-iq-mcp-server:3000`. Incorrect values cause the Integrator pod to fail health checks and enter a `CrashLoopBackOff` state.
     - While the `helm install` command completes successfully without the `iq-litellm-api-secret` secret or `configuration.litellm.liteLlmUrl`, the Integrator pod does not enter a `Ready` state. Health checks fail and the service remains non-operational.
         - For production deployments, create the `iq-litellm-api-secret` secret and set `configuration.litellm.liteLlmUrl` before the initial installation.
         - For deferred configuration, set `maintenanceMode.integrator` to `true` in the values file. This setting allows pods to start but keeps services non-functional.

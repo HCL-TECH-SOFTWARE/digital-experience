@@ -162,7 +162,7 @@ If [validation](./installation/validation.md) fails, use this table to isolate t
 | Database connection fails | Incorrect credentials or host | Verify database secret and configuration in [Preparing the database](./installation/prepare-database.md). |
 | WebSocket errors | Network policy restrictions | Check Kubernetes network policies. |
 | Model Context Protocol (MCP) integration issues | Web Content Manager (WCM) or Digital Asset Management (DAM) not enabled | Verify `mcpServer.enableWcm` and `mcpServer.enableDam` settings in Helm values. |
-| No AI responses | LiteLLM configuration issue | Check `LITELLM_API_KEY` and `LITELLM_URL` in [Deploying IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md). |
+| No AI responses | LiteLLM configuration issue | Verify that the `iq-litellm-api-secret` Kubernetes secret exists and contains the correct `virtualKey`, that `configuration.litellm.liteLlmUrl` is set in your `custom-iq-values.yaml`, and that `LITELLM_BASE_URL` is set to the same URL in `environment.pod.integrator`. Refer to [Deploying IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md) and [Preparing LiteLLM access](./installation/prepare-litellm-access.md). |
 
 To inspect pod configurations and system logs:
 
@@ -195,7 +195,7 @@ Confirm your release name matches the value used in the `MCP_SERVER_LIST` proper
 
 **LiteLLM connectivity**
 
-Verify that the Integrator can reach the LiteLLM proxy using the API key specified in the `LITELLM_API_KEY` variable.
+Verify that the Integrator can reach the LiteLLM proxy using the API key provided via the `iq-litellm-api-secret` Kubernetes secret (exposed as `LITELLM_API_KEY`). Also confirm that `LITELLM_BASE_URL` is set in `environment.pod.integrator` to the same value as `configuration.litellm.liteLlmUrl`. If `LITELLM_BASE_URL` is missing, the hot-reload code path cannot reach the proxy after the initial server start.
 
 ### Connection failures
 
