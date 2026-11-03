@@ -67,10 +67,6 @@ The following example shows a persistence cluster in a successful deployment.
 
 ![](../../../images/cluster_status_example.png "Persistence cluster in a successful deployment")
 
-## PostgreSQL version upgrade
-
-PostgreSQL version 11 (PG 11) is no longer supported. Starting CF220, the persistence node containing the PostgreSQL DB is upgraded from version 11 to 16. This happens automatically as soon as CF220 or later versions deploy for the first time. Along with PostgreSQL, `repmgr` is also updated to version 5.2.1. Before upgrading from pre-CF220 to CF220 or later, make sure to back up the database dump. Refer to [Backup Persistence](../../../manage_content/digital_assets/dam_backup_restore_image.md#backup-persistence) for instructions on exporting the dump.
-
 ## PostgreSQL 11 removal
 
 Starting CF240, the persistence-node image contains only PostgreSQL 16 and repmgr 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
@@ -80,7 +76,8 @@ The persistence volume mount remains unchanged for compatibility with existing d
 !!! note
          Because CF240 and later releases no longer include the PostgreSQL 11-to-16 migration logic, deployments running CF219 or earlier must first be upgraded to CF239, while that migration logic is still available. This allows the PostgreSQL 11 data to be migrated before upgrading to CF240.
 
-During the upgrade, note that the data directory of PG 11 is not removed. To remove the data directory after upgrading to the latest CF, refer to the following instructions. Make sure to change the pod name accordingly and execute the commands for all persistence pods.
+Upgrades from CF219 or older retain the PG 11 data directory on the volume. To remove the data directory after upgrading to the latest CF, refer to the following instructions. Make sure to change the pod name accordingly and execute the commands for all persistence pods.
+
 
 1. Navigate to the persistence pod using the following command:
 
