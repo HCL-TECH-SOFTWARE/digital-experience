@@ -19,15 +19,23 @@ The WCM seedlist indexes WCM content items, which provide the required rendering
   
 If files linked through content items do not appear in search results, verify that attachment indexing is enabled in the search service properties:
 
-1. Log in to WebSphere Application Server (WAS) Integrated Solutions Console as an administrator.
-    For example: `https://yourserver:10041/ibm/console`.
+1. Log in to  WebSphere Integrated Solutions Console as an administrator.
+
+    Example:
+
+    ```url
+    https://yourserver:10041/ibm/console
+    ```
 
 2. Navigate to **Resources > Resource Environment > Resource Environment Providers**.
 3. Select **WCM_SearchService > Custom properties**.  
-
 4. Locate the custom property `SearchService.SearchSeed.ExcludeFileAttachments` and verify its value:
 
     - `true`: File attachments (such as PDF or DOC files) are excluded from the search seed.
     - `false`: File attachments are indexed and included in search results. Set the property to `false` if attachments must be indexed.
 
-For more information, refer to [Configuring Web Content Manager search options](../../../build_sites/search/cfg_dx_search/wcm_config_search.md){target="_blank"}.  
+5. Set the property to `false` if attachments must be indexed.
+6. Select **Apply**.
+
+!!!note
+    For more information, refer to [Configuring Web Content Manager search options](../../../build_sites/search/cfg_dx_search/wcm_config_search.md){target="_blank"}.  
