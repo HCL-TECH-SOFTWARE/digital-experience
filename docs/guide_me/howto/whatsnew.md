@@ -16,6 +16,12 @@ This section contains the newly created and migrated how-to articles. The articl
 
 -->
 
+## CF240
+
+| Type | Category | Article |
+|------|----------|---------|
+|Migrated|Configuration|[How to add a new supported locale or language to HCL DX](./configuration/addSupportedLang.md)|
+
 ## CF239
 
 | Type | Category | Article |
