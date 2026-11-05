@@ -5,8 +5,8 @@ nav:
     - VPSearchService.md
     - ExcludePortletsPagesSeedlist.md
     - SampleSearchQueryWCMComponent.md
+    - IncludeFilesInSearchResults.md
     - IncludeWebContentViewerPortlet.md
     - SearchByDateTime.md
     - DX_Search_and_Search_Center.md
     - SearchConstraintAPI.md
-    - IncludeFilesInSearchResults.md

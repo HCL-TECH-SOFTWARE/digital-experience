@@ -16,6 +16,13 @@ This section contains the newly created and migrated how-to articles. The articl
 
 -->
 
+## CF240
+
+| Type | Category | Article |
+|------|----------|---------|
+|Migrated|Search|[How to include files located in WCM File Resource Components in search results](./search/IncludeFilesInSearchResults.md)|
+
+
 ## CF239
 
 | Type | Category | Article |
