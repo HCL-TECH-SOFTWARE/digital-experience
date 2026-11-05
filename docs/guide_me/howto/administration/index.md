@@ -29,7 +29,7 @@ Learn how to determine the virtual portal (VP) name associated an ObjectID (OID)
 - **[How to hide the impersonation button for non-administrator users](./HideImpersonationButton.md)**  
 Learn how to modify page permissions in HCL DX to hide the impersonation button for non-administrative users.
 - **[How to identify which hosts are sending requests to HCL DX](./IdentifyHostsSendingRequeststoDX.md)**  
-Learn how to identify client IP addresses and remote host names sending requests to HCL Digital Experience servers using diagnostic trace strings, NCSA log analysis commands, and servlet APIs.
+Learn how to identify client IP addresses and remote hostnames sending requests to HCL DX servers using diagnostic trace strings, NCSA log analysis commands, and servlet APIs.
 - **[How to increase the duration of transaction timeouts in HCL DX](./IncreaseTransactionTimeout.md)**  
 Learn how to increase the duration of transaction timeouts to reduce timeout errors.  
 - **[How to generate a system report to compare different DX environments](SystemReportForCompare.md)**  

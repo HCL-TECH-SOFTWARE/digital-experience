@@ -39,14 +39,19 @@ To identify which hosts are sending requests to your HCL DX server, perform the 
 5. Locate the generated output file by searching `trace.log` for an entry similar to the following:
 
     ```plaintext
-    logging to external file [..path.../2017_05_15@14_06_00@751220623053869389.zip
+    logging to external file [..path.../2017_05_15@14_06_00@751220623053869389.zip]
     ```
 
+<!--updated steps below, is this correct?-->
 6. Configure IBM WebSphere Application Server (WAS) to record client IP addresses in an access log. For more information, refer to [MustGather: Short performance delays in WebSphere Application Server (requires IBM.com login)](https://www.ibm.com/support/pages/mustgather-short-performance-delays-websphere-application-server){target="_blank"}.
 
-    1. In the IBM Integrated Solutions Console, go to **WebSphere application servers > WebSphere_Portal > NCSA access and HTTP error logging**.
-    2. Select **Enable logging service** at server start-up for both access and error logging.
-    3. Set the logging level to **DEBUG** from the drop-down list.
+    1. Log in to the WebSphere Integrated Solutions Console as an administrator.
+    2. Go to **Servers > Server Types > WebSphere application servers> WebSphere_Portal**.
+    3. Under Troubleshooting, select **NCSA access and HTTP error logging**.
+    4. Under General Properties, select the **Enable logging service at server start-up** box.
+    5. Under Error logging, select the **Enable error logging** box.
+    6. From the Error logging level list, select **DEBUG**.
+    7. Select **Apply** and save the changes to the master configuration.
 
     **Example:**  
 
@@ -81,4 +86,4 @@ To identify which hosts are sending requests to your HCL DX server, perform the 
 
     To identify the client IP address, search `http_access.log` for the matching request path and review the leading IP address in the log entry.  
 
-5. When using a custom JSP, call the `getRemoteHost()` API method to return the client IP address or the hostname of the immediate proxy. For more information about this method, refer to [LogEvent class documentation](../../../manage_content/pzn/deprecated/classes_apis_for_custom_listeners/log_event_class/pzn_logevent_class.md){target="_blank"}.  
+7. If you use a custom JSP, call the `getRemoteHost()` API method to return the client IP address or the hostname of the immediate proxy. For more information about this method, refer to [LogEvent class documentation](../../../manage_content/pzn/deprecated/classes_apis_for_custom_listeners/log_event_class/pzn_logevent_class.md){target="_blank"}.  
