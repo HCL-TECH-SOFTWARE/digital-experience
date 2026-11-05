@@ -86,4 +86,4 @@ To identify which hosts are sending requests to your HCL DX server, perform the 
 
     To identify the client IP address, search `http_access.log` for the matching request path and review the leading IP address in the log entry.  
 
-7. If you use a custom JSP, call the `getRemoteHost()` API method to return the client IP address or the hostname of the immediate proxy. For more information about this method, refer to [LogEvent class documentation](../../../manage_content/pzn/deprecated/classes_apis_for_custom_listeners/log_event_class/pzn_logevent_class.md){target="_blank"}.  
+7. If you use a custom JSP, call the `getRemoteHost()` API method to return the client IP address or the hostname of the immediate proxy. For more information about this method, refer to [LogEvent class documentation](../../../manage_content/pzn/deprecated/classes_apis_for_custom_listeners/log_event_class/pzn_logevent_class.md).  
