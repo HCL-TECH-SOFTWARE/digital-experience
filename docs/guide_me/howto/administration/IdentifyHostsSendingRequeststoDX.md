@@ -6,28 +6,51 @@
 
 ## Introduction
 
-Learn various methods you can use to identify where requests to the HCL Digital Experience servers are coming from.
+You can track client network traffic and incoming connections to HCL Digital Experience (DX) servers by enabling diagnostic traces, server access logs, and servlet API calls. This article explains how to identify hosts sending requests to HCL DX.
 
 ## Instructions
 
-You can use the following steps to identify which hosts are sending requests to your HCL DX server:
+To identify which hosts are sending requests to your HCL DX server, perform the following steps:
 
-1. Enable these traces: `com.ibm.ws.webcontainer.srt.SRTServletRequest=all`.  
-    Then, `grep` or search the generated `trace.log` for the string `requestURI` or `getRequestURL`.
+1. Enable the following trace string:
 
-2. You can add additional trace strings to generate more information regarding what was received on the network:  
-    `com.ibm.ws.webcontainer.*=all:com.ibm.wsspi.webcontainer.*=all:TCPChannel=all:HTTPChannel=all:GenericBNF=all`  
+    ```text
+    com.ibm.ws.webcontainer.srt.SRTServletRequest=all
+    ```
 
-3. An additional trace to identify Portal "request response":  
-    `com.ibm.wps.logging.resolver.RequestResponseLogger=all`.  
-    Then, you can search for the generated file by looking in the `trace.log` for a string that looks like this:  
-    `logging to external file [..path.../2017_05_15@14_06_00@751220623053869389.zip`  
+2. Search the generated `trace.log` for the strings `requestURI` or `getRequestURL`.
 
-4. It is possible to configure IBM WebSphere Application Server to log the IP Address of the machine that sent the request to an access log, see [MustGather: Short performance delays in WebSphere Application Server (requires IBM.com login)](https://www.ibm.com/support/pages/mustgather-short-performance-delays-websphere-application-server){target="_blank"}.
+    ```bash
+    grep -E "requestURI|getRequestURL" <wp_profile_root>/logs/WebSphere_Portal/trace.log
+    ```
 
-    In the IBM Integrated Solutions Console navigate to **WebSphere application servers > WebSphere_Portal > NCSA access and HTTP error logging**, then enable globally for both access and error (set to debug level with the drop-down).  
+3. Add additional trace strings to capture incoming network-level details:
+
+    ```plaintext
+    com.ibm.ws.webcontainer.*=all:com.ibm.wsspi.webcontainer.*=all:TCPChannel=all:HTTPChannel=all:GenericBNF=all
+    ```
+
+4. Enable the Portal request and response logger trace string:
+
+    ```plaintext
+    com.ibm.wps.logging.resolver.RequestResponseLogger=all
+    ```
+
+5. Locate the generated output file by searching `trace.log` for an entry similar to the following:
+
+    ```plaintext
+    logging to external file [..path.../2017_05_15@14_06_00@751220623053869389.zip
+    ```
+
+6. Configure IBM WebSphere Application Server (WAS) to record client IP addresses in an access log. For more information, refer to [MustGather: Short performance delays in WebSphere Application Server (requires IBM.com login)](https://www.ibm.com/support/pages/mustgather-short-performance-delays-websphere-application-server){target="_blank"}.
+
+    1. In the IBM Integrated Solutions Console, go to **WebSphere application servers > WebSphere_Portal > NCSA access and HTTP error logging**.
+    2. Select **Enable logging service** at server start-up for both access and error logging.
+    3. Set the logging level to **DEBUG** from the drop-down list.
 
     **Example:**  
+
+    `http_error.log`: Use the `tail` command to view the last 10 entries of the HTTP error log (`http_error.log`), which records low-level channel errors, debug events, and source-to-destination port transmissions:
 
     Command:  
 
@@ -40,6 +63,8 @@ You can use the following steps to identify which hosts are sending requests to 
     ```log
     [Tue, 17 Sep 2019 18:43:44 GMT] [DEBUG] [10.nn.nn.nn:62083/10.nn.nn.nn:10039] Sending headers to client
     ```
+
+    `http_access.log`: Use the `tail` command to view the last 10 incoming HTTP requests recorded in NCSA format inside the HTTP access log (`http_access.log`):
 
     Command:  
 
@@ -54,6 +79,6 @@ You can use the following steps to identify which hosts are sending requests to 
     uri=menu:navigationMenu&navID=Z6_00000000000000A0BR2B300GS0&rootNode=ibm.portal.page.Applications HTTP/1.1" 200 390
     ```
 
-    To see the IP address of the machine that sent the request to the DX server, you can search the generated `http_access.log` for the specific request and see the IP address of the requestor.  
+    To identify the client IP address, search `http_access.log` for the matching request path and review the leading IP address in the log entry.  
 
-5. If you are using a custom JSP, you can generate output displaying the remote host that sent the request by using the Portal API `getRemoteHost()` which will return the client OR the last proxy. You can find more about this method in the [LogEvent class documentation](../../../manage_content/pzn/deprecated/classes_apis_for_custom_listeners/log_event_class/pzn_logevent_class.md){target="_blank"}.  
+5. When using a custom JSP, call the `getRemoteHost()` API method to return the client IP address or the hostname of the immediate proxy. For more information about this method, refer to [LogEvent class documentation](../../../manage_content/pzn/deprecated/classes_apis_for_custom_listeners/log_event_class/pzn_logevent_class.md){target="_blank"}.  

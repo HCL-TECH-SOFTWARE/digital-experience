@@ -16,6 +16,12 @@ This section contains the newly created and migrated how-to articles. The articl
 
 -->
 
+## CF240
+
+| Type | Category | Article |
+|------|----------|---------|
+|Migrated|Administration|[How to identify which hosts are sending requests to HCL DX](./administration/IdentifyHostsSendingRequeststoDX.md)|
+
 ## CF239
 
 | Type | Category | Article |

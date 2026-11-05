@@ -14,9 +14,9 @@ nav:
     - ExpediteAsyncDeletes.md
     - DetermineVPObjectID.md
     - HideImpersonationButton.md
+    - IdentifyHostsSendingRequeststoDX.md
     - IncreaseTransactionTimeout.md
     - SystemReportForCompare.md
     - ResetWCMViewerPortlet.md
     - ConfigEngineAltTempDir.md
     - UseJavaScriptToReplaceText.md
-    - IdentifyHostsSendingRequeststoDX.md

@@ -28,6 +28,8 @@ Learn how to expedite the purging of pending deletes when running the `clearVers
 Learn how to determine the virtual portal (VP) name associated an ObjectID (OID).  
 - **[How to hide the impersonation button for non-administrator users](./HideImpersonationButton.md)**  
 Learn how to modify page permissions in HCL DX to hide the impersonation button for non-administrative users.
+- **[How to identify which hosts are sending requests to HCL DX](./IdentifyHostsSendingRequeststoDX.md)**  
+Learn how to identify client IP addresses and remote host names sending requests to HCL Digital Experience servers using diagnostic trace strings, NCSA log analysis commands, and servlet APIs.
 - **[How to increase the duration of transaction timeouts in HCL DX](./IncreaseTransactionTimeout.md)**  
 Learn how to increase the duration of transaction timeouts to reduce timeout errors.  
 - **[How to generate a system report to compare different DX environments](SystemReportForCompare.md)**  
@@ -38,5 +40,3 @@ Learn how to reset the Web Content Viewer portlet to clear corrupted preference 
 Learn how to specify a custom temporary directory using the `-Djava.io.tmpdir` parameter when running ConfigEngine tasks in HCL DX.
 - **[How to use JavaScript to find and replace text on a Portal page](./UseJavaScriptToReplaceText.md)**  
 Learn how to use custom JavaScript to find and replace specific text strings on HCL DX Portal pages.
-- **[How to identify which hosts are sending requests to HCL DX](./IdentifyHostsSendingRequeststoDX.md)**  
-Learn various methods you can use to identify where requests to the HCL DX servers are coming from.
