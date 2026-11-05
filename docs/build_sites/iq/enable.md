@@ -6,69 +6,23 @@ This section provides instructions for enabling and configuring the IQ assistant
 
 IQ is an AI-powered assistant integrated into DX. It is delivered as a containerized microservice (`dx-iq-integrator`) that serves both the backend API and the UI assets. The IQ deployment also includes the DX Model Context Protocol (MCP) Server (`dx-mcp-server`), which provides the MCP bridge used by IQ to communicate with supported DX services, such as DAM and WCM.
 
-Depending on your environment, enable or disable IQ using one of the following methods:
+Enable or disable IQ using the following methods:
 
-- **ConfigEngine tasks:** For traditional deployments and container-based Core deployments.
 - **Helm configuration:** For Kubernetes and Helm-based deployments.
 
 ## Prerequisites
 
 Before installing IQ, verify that your environment meets the following requirements:
 
-**For all deployments**
-
-1. Deploy the IQ backend service (`dx-iq-integrator`) and ensure it is accessible in your environment. For more information, refer to [Installing IQ](./installation/index.md)
-2. Enable Practitioner Studio. For more information, refer to [Enabling Practitioner Studio](../practitioner_studio/working_with_ps/enable_prac_studio.md).
-
 **For Kubernetes and Helm-based deployments**
 
-1. Deploy the `hcl-dx-iq` Helm chart in your Kubernetes cluster. This separate Helm chart and deploys both the IQ Integrator service (`dx-iq-integrator`) and the MCP Server (`dx-mcp-server`) to handle communication with the AI or LLM provider. For more information, refer to [Installing IQ backend services](./installation/index.md).
-2. Ensure you have access to modify your DX Helm chart `values.yaml` file.
+1. Enable Practitioner Studio. For more information, refer to [Enabling Practitioner Studio](../practitioner_studio/working_with_ps/enable_prac_studio.md).
+2. Deploy the `hcl-dx-iq` Helm chart in your Kubernetes cluster. This separate Helm chart and deploys both the IQ Integrator service (`dx-iq-integrator`) and the MCP Server (`dx-mcp-server`) to handle communication with the AI or LLM provider. For more information, refer to [Installing IQ backend services](./installation/index.md).
+3. Ensure you have access to modify your DX Helm chart `values.yaml` file.
 
 ## Enabling IQ
 
-Enable the IQ assistant using either ConfigEngine tasks or Helm configuration, depending on your DX deployment type.
-
-=== "Using ConfigEngine"
-
-    To enable IQ manually, run the `enable-iq` configuration task. 
-
-    1. Run the following command for your operating system:
-
-        - **AIX and Linux:**
-
-            ```bash
-            ./ConfigEngine.sh enable-iq -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password> -Diq=true -Diq.uri=http://{iq.backend.url}/dx/ui/iq
-            ```
-
-        - **Windows:**
-
-            ```bash
-            ConfigEngine.bat enable-iq -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password> -Diq=true -Diq.uri=http://{iq.backend.url}/dx/ui/iq
-            ```
-
-        Replace `{iq.backend.url}` with the exact IQ backend service hostname and port in your deployment. For example: `http://dx-iq-integrator:3000`.
-
-    2. If IQ does not appear in the portal toolbar, restart the DX portal server.
-
-        - **AIX and Linux:**
-
-            ```bash
-            ./ConfigEngine.sh stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-
-            ./ConfigEngine.sh start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-            ```
-
-        - **Windows:**
-
-            ```bash
-            ConfigEngine.bat stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-            
-            ConfigEngine.bat start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-            ```
-
-
-    For more information on container-based deployments, refer to [Deploying using Helm](../../deployment/install/container/helm_deployment/overview.md) and [Running DX Core configuration tasks](../../deployment/manage/container_configuration/run_core_config_engine.md).
+Enable the IQ assistant using Helm configuration.
 
 === "Using Helm"
 
@@ -98,46 +52,10 @@ Enable the IQ assistant using either ConfigEngine tasks or Helm configuration, d
 
 ## Disabling IQ
 
-Disable the IQ assistant using either ConfigEngine tasks or Helm configuration, depending on your DX deployment type.
-
-=== "Using ConfigEngine"
-    To disable IQ manually, run the `disable-iq` configuration task.
-
-    1. Run the following command for your operating system:
-
-        - **AIX and Linux:**
-
-            ```bash
-            ./ConfigEngine.sh disable-iq -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-            ```
-
-        - **Windows:**
-
-            ```bash
-            ConfigEngine.bat disable-iq -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-            ```
-
-    2. If IQ still appears in the portal toolbar, restart the DX portal server.
-
-        - **AIX and Linux:**
-
-            ```bash
-            ./ConfigEngine.sh stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-
-            ./ConfigEngine.sh start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-            ```
-
-        - **Windows:**
-
-            ```bash
-            ConfigEngine.bat stop-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-
-            ConfigEngine.bat start-portal-server -DWasPassword=<WAS admin password> -DPortalAdminPwd=<Portal admin password>
-            ```
-
-    After the task completes, the IQ interface elements are removed from the toolbar.
+Disable the IQ assistant using Helm configuration.
 
 === "Using Helm"
+
     To disable IQ integration in Helm-based deployments, remove the IQ service reference from the DX Helm chart configuration. This stops HAProxy from routing traffic to the IQ backend services while leaving the underlying `hcl-dx-iq` chart deployment intact.
 
     1. Set the `networking.dxIqService` parameter to an empty string in your custom `values.yaml` file:
