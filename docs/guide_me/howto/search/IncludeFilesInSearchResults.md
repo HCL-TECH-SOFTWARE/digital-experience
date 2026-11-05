@@ -38,4 +38,4 @@ If files linked through content items do not appear in search results, verify th
 6. Select **Apply**.
 
 !!!note
-    For more information, refer to [Configuring Web Content Manager search options](../../../build_sites/search/cfg_dx_search/wcm_config_search.md){target="_blank"}.  
+    For more information, refer to [Configuring Web Content Manager search options](../../../build_sites/search/cfg_dx_search/wcm_config_search.md).  
