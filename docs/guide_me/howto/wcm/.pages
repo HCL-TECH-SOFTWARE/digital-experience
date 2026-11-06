@@ -5,9 +5,9 @@ nav:
     - WCMLinksNoPortalTheme.md
     - StopWCMLibDel.md
     - SampleInvocationRefreshLibrary.md
-    - VerifyPublicRenderParameters.md
     - WCM_CacheID.md
     - WCMUUIDCommandLine.md
     - ServeMsOfficeWithWcm.md
     - PlainTextHTMLEmailWCM.md
     - StopWCMLibDel.md
+    - VerifyPublicRenderParameters.md
