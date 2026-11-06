@@ -6,42 +6,78 @@
 
 ## Introduction
 
-This document provides a simple test to verify your code is able to read public render parameters in the Web Content Viewer Portlet.
+You can read and display public render parameters directly in HCL Digital Experience (DX) by configuring the Web Content Viewer portlet and referencing the context keys within your presentation templates. This article explains how to verify that your code can read public render parameters in the Web Content Viewer portlet.
 
 ## Instructions
 
-When using the Web Content Viewer Portlet, you can check for any missing public render parameters defined in it's portlet.xml located here:  `<wp_profile_root>\installedApps\\PA_WCMLRingPortJSR286.ear\ilwwcm-localrende.war\WEB-INF\portlet.xml`
+To verify that your code can read public render parameters in the Web Content Viewer portlet, perform the following steps:
 
-Note this parameter:
+### Verifying the deployment descriptor
 
-```xml
-<!-- public render parameters -->
-<public-render-parameter>
-    <description>WCM public context</description>
-    <identifier>PUBLIC_CONTEXT</identifier>
-    <qname xmlns:wcm="http://www.ibm.com/xmlns/prod/datatype/content">wcm:context</qname>       
-</public-render-parameter>
-```
+1. Confirm the required public render parameter is defined in the Web Content Viewer portlet deployment descriptor file located at:
 
-1. To read/display this parameter, edit a presentation template to add this line:  
+    ```xml
+    <wp_profile_root>\installedApps\PA_WCMLRingPortJSR286.ear\ilwwcm-localrende.war\WEB-INF\portlet.xml
+    ```
 
-   ```plugin
-   Render parameter: [Plugin:RenderParam key="PUBLIC_CONTEXT" type="public"]
-   ```
+2. Verify the `PUBLIC_CONTEXT` definition is present:
 
-2. Preview the presentation template on a local portal page that is configured with a Web Content Viewer Portlet. Use the page **Web Content Preview** option. If you do not see the option to preview on a Portal page when you click the **Preview** button, click on **Preferences** in the left column of the Authoring Portlet.
+    ```xml
+    <!-- public render parameters -->
+    <public-render-parameter>
+        <description>WCM public context</description>
+        <identifier>PUBLIC_CONTEXT</identifier>
+        <qname xmlns:wcm="http://www.ibm.com/xmlns/prod/datatype/content">wcm:context</qname>       
+    </public-render-parameter>
+    ```
 
-    1. Go to **Edit Shared Settings > Previewing options**
-    2. On the **Allow authors to preview content in the local portal pages selected below**, select the page **Content Root > Applications > Content > Web Content Preview**.
-    3. Click **OK**.  
-3. Verify the public render parameter is printed. It should look something like this:  
+### Editing the presentation template
+
+1. Log in to HCL DX as an administrator.
+2. Navigate to **Web Content > Authoring**.
+3. Select the library that contains your presentation template.
+4. Select **Edit > Edit in WCM HTML Editor**.
+5. In the presentation template markup, add the following tag:
+
+    ```plugin
+    Render parameter: [Plugin:RenderParam key="PUBLIC_CONTEXT" type="public"]
+    ```
+
+6. Select **Save and Close**.
+
+### Previewing and validating the output
+
+1. In the presentation template, select **Preview** from the toolbar.
+2. In the preview window, select the portal page configured with the Web Content Viewer portlet, such as **Web Content Preview**.
+
+    !!! note
+        The selected page must contain a Web Content Viewer portlet. Configure the viewer to receive links from **Other portlets and this portlet**. Otherwise, the preview might not render.
+
+3. If the local portal page preview option does not appear:
+    
+    a. Select **Preferences > Edit Shared Settings > Previewing options**.
+    
+    b. Under Allow authors to preview content in the local portal pages selected below, select **Content Root > Applications > Content > Web Content Preview**.
+    
+    c. Select **OK**.
+
+4. Select **Preview** to display the portal page in a new browser window.
+
+5. In the browser address bar, insert the public render parameter and a test content path as a query parameter:
+
+    ```plaintext
+    &wcm:context=web content/articles
+    ```
+
+6. Locate the presentation template markup and verify the public render parameter value:
 
     ```text
     Render parameter: web content/articles
     ```
 
     !!!note
-        There is another render parameter listed in **portlet.xml** that allows you to render **custom/arbitrary** content:
+        Another render parameter listed in `portlet.xml` allows rendering custom or arbitrary content:
+
         ```xml
         <public-render-parameter>
          <description>Custom context that can be used for arbitrary render state information</description>
@@ -49,4 +85,4 @@ Note this parameter:
          <qname xmlns:wcm="http://www.ibm.com/xmlns/prod/datatype/content">wcm:custom-context</qname>
         </public-render-parameter>
         ```  
-        You will need to implement a custom context pre-processor to set the property.  
+        You will need to implement a custom context pre-processor to set the property.

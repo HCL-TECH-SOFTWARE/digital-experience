@@ -16,6 +16,12 @@ This section contains the newly created and migrated how-to articles. The articl
 
 -->
 
+## CF240
+
+| Type | Category | Article |
+|------|----------|---------|
+|Migrated|WCM|[How to verify public render parameters in the HCL DX Web Content Viewer](./VerifyPublicRenderParameters.md)|
+
 ## CF239
 
 | Type | Category | Article |
