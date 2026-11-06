@@ -155,6 +155,7 @@ If both exist, you can go directly to [Deploying IQ with database configuration]
         ```
 
         - `<DX_RELEASE_NAME>`: The DX Helm release name.
+        - `<DX_NAMESPACE>`: The DX deployment namespace.
 
         !!! important "Same namespace required"
             This option only works when your IQ deployment is in the same Kubernetes namespace as your DX deployment. Kubernetes secrets are namespace-scoped and cannot be referenced across namespaces. If IQ is deployed in a different namespace, use the database credentials option.
@@ -303,6 +304,16 @@ Use this option to connect to an existing PostgreSQL database located outside of
         ```bash
         curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
         ```
+
+6. (Optional) Enable the `pgvector` extension on your external PostgreSQL database.
+
+    Internal databases provisioned by HCL DX Persistence Node or HCL DX Runtime Controller include the `pgvector` extension by default. For external PostgreSQL databases (cloud-managed, on-premises, or in a separate cluster), run the following SQL command:
+
+    ```sql
+    CREATE EXTENSION IF NOT EXISTS vector;
+    ```
+
+    If the extension is unavailable, IQ startup fails with a missing schema error. Contact your database administrator to install `pgvector` from the [PostgreSQL Global Development Group (PGDG) repository](https://yum.postgresql.org/){target="_blank"}.
 
 ## Configuring an RTC-managed database
 
@@ -529,6 +540,8 @@ Use this option to automatically provision and manage a PostgreSQL database with
         dbName: "iqdb"
         dbCustomSecret: "custom-credentials-iq-db"
     ```
+
+    `<DX_NAMESPACE>`: The DX deployment namespace.
 
 8. Upgrade the IQ deployment with your updated `custom-iq-values.yaml` file:
 
