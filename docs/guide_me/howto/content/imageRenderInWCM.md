@@ -6,25 +6,44 @@
 
 ## Introduction
 
-This documentation addresses an issue where Web Content Manager (WCM) images render successfully on one cluster node but fail to render on another.
+You can maintain consistent rendering of Web Content Manager (WCM) images across all cluster nodes in HCL Digital Experience (DX). Inconsistent rendering across nodes typically occurs when individual cluster nodes use conflicting WCM context roots. This article explains how to align WCM context configurations across cluster nodes.
+
+Example symptom: 
+
+```plaintext
+Primary Node URL: /mywps/wcm/connect/[uuid]/image.gif
+Secondary Node URL: /wps/wcm/connect/[uuid]/image.gif
+```
 
 ## Instructions
 
-In a clustered HCL DX environment, Web Content Manager (WCM) images may render successfully on one cluster node (such as the primary node) but fail on another node (such as the secondary node).  
+To resolve WCM image rendering discrepancies across cluster nodes, perform the following steps:
 
-This issue often occurs when nodes use conflicting WCM context roots.  
+1. Log in to the WebSphere Integrated Solutions Console as an administrator.
+2. Go to **Resources > Resource Environment > Resource Environment Providers**.
+3. Set the Scope to the specific node and server where the issue occurs (for example, **Node=<nodeName>, Server=WebSphere_Portal**).
+4. Select **WCM_WCMConfigService** from the list of providers.
+5. Select **Custom Properties**.
+6. Check for properties defining context roots or paths.
 
-**Example Symptom:**  
+    Example configuration check:
 
-Primary Node URL: `/mywps/wcm/connect/[uuid]/image.gif`  
-Secondary Node URL: `/wps/wcm/connect/[uuid]/image.gif`  
+    ```plaintext
+    Name:  wcm.authoring.ui.contextroot
+    Value: Default or inherited from cell-level configuration (no server-level override)
+    ```
 
-Follow the steps below to verify and align the WCM configuration across both cluster nodes:  
+7. If a context root property is explicitly defined at the server level, verify whether the value differs from the other nodes.
+8. Edit the property to match the correct configuration and select **Apply**.
+9. Repeat these steps for all remaining nodes in the cluster.
+10. Ensure the `variables.xml` file is identical across nodes at the following path:
 
-1. Check both nodes to ensure that the **WCM_WCMConfigService** configuration does not contain hardcoded WCM contexts at the server level. If no hardcoded values exist, proceed to step 2.
+    ```bash
+    <wp_profile_root>\config\cells\<cellName>\nodes\<nodeName>\servers\WebSphere_Portal\variables.xml
+    ```
 
-2. Make sure the **variables.xml** file located in the following directory is the same on both nodes:
+    Example entry in `variables.xml`:
 
-```bash
-<wp_profile_root>\config\cells\<cellName>\nodes\<nodeName>\servers\WebSphere_Portal\variables.xml
-```
+    ```xml
+    <entries xmi:id="VariableSubstitutionEntry_1" symbolicName="WCM_CONTEXT_ROOT" value="wps/wcm" description="WCM Context Root"/>
+    ```
