@@ -4,7 +4,7 @@ nav:
     - updateWcmLibraryRoles.md
     - createJSPUsingWCMAPI.md
     - LimitIteratorWCMAPI.md
+    - retrieveFileNameInResourceElement.md
     - findTopLevelSiteArea.md
     - generateURLWCMAPI.md
     - searchPagesInPortalSiteLibrary.md
-    - retrieveFileNameInResourceElement.md

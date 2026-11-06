@@ -16,6 +16,12 @@ This section contains the newly created and migrated how-to articles. The articl
 
 -->
 
+## CF240
+
+| Type | Category | Article |
+|------|----------|---------|
+|Migrated|API|[How to retrieve the file name of a file resource element using WCM API](./api/retrieveFileNameInResourceElement.md)|
+
 ## CF239
 
 | Type | Category | Article |
