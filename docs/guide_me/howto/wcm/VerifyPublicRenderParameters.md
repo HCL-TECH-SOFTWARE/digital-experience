@@ -1,4 +1,4 @@
-# How to verify your code can read public render parameters in the Web Content Viewer portlet
+# How to verify public render parameters in the HCL DX Web Content Viewer
 
 ## Applies to
 

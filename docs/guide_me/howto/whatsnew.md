@@ -20,7 +20,7 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
-|Migrated|WCM|[How to verify public render parameters in the HCL DX Web Content Viewer](./VerifyPublicRenderParameters.md)|
+|Migrated|WCM|[How to verify public render parameters in the HCL DX Web Content Viewer](./wcm/VerifyPublicRenderParameters.md)|
 
 ## CF239
 
