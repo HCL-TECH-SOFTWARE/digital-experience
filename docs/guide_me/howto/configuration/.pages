@@ -5,6 +5,7 @@ nav:
     - ChangeCellandNodeName.md
     - DefaultPortletConfig.md
     - ChangeDisplayLanguage.md
+    - ConfigureFallbackPageforWCM.md
     - friendlyURLadmin.md
     - configureJMSMessages.md
     - ConfigureRAD.md
@@ -18,4 +19,3 @@ nav:
     - RemoveStateInformationFromURL.md
     - WcmImageDisplayIssueInFirefox.md
     - SetGenericJVMArgumentsCorePod.md
-    - ConfigureFallbackPageforWCM.md

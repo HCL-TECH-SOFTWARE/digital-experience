@@ -2,33 +2,66 @@
 
 ## Applies to
 
-> HCL Digital Experience 9.5 and higher
+> HCL Digital Experience v9.5 and higher
 
 ## Introduction
 
-This document explains how to configure a default fallback page to render Web Content Manager (WCM) content when no explicit mapping is found.  
+You can configure a default fallback page in HCL Digital Experience (DX) to render Web Content Manager (WCM) content when no explicit mapping is found. If an unexpected page displays, the user might lack the permissions to view the intended target. In this case, the portal server redirects the user to the pre-configured fallback page. Check the fallback page configuration to verify whether the displayed page is the configured default.
 
-If an unexpected page displays, the user may lack the required permissions to view the intended target, causing the portal server to redirect to a pre-configured fallback page. Check the fallback page configuration settings described below to verify whether the displayed page is the configured default.
+This article describes how to configure a default fallback page for rendering WCM content.
 
 ## Instructions
 
-To configure a fallback page:
+To configure a fallback page, perform the following steps:
 
-1. Create the target page and verify that a unique name has been assigned to it.  
+### Creating the fallback page
 
-2. Log in to the IBM WebSphere Integrated Solutions Console as administrator.
+1. Log in to HCL DX as an administrator.
+2. Navigate to **Administration > Site Management > Pages**.
+3. Under **Select Page**, select the location where you want to create the page.
+4. Select **New Page**, and then enter the following values:
+    - **Title**: Enter a title for the page.
+    - **Unique Name**: Enter a unique name for the page. Record this value for the next section.
+5. Select **OK**.
 
-3. In the menu navigate to **Resources > Resource Environment > Resource Environment Providers**.  
+### Configuring the fallback property
 
-4. Click to **WP ConfigService**.  
+1. Log in to the IBM WebSphere Integrated Solutions Console as an administrator.
+2. Navigate to **Resources > Resource Environment > Resource Environment Providers**.
+3. Select **WP ConfigService**.
+4. Under **Additional Properties**, select **Custom Properties**.
+5. Select **New**, and then enter the following values:
+    - **Name**: `wcm.fallback.page`
+    - **Value**: The unique name that you assigned to the page in the previous section, or the object ID of the page.
+6. Select **Apply**, and then select **Save directly to the master configuration**.
 
-5. Under Additional Properties, click **Custom Properties**.
+### Restarting the HCL DX server
 
-6. Click the **New** button and enter the property name `wcm.fallback.page`. Set the string value to the unique name or object ID of the DX page that you created as the fallback page.
+Restart the HCL DX server (`WebSphere_Portal` JVM) by using one of the following methods.
 
-7. Save the changes to the master configuration.
+From the command line:
 
-8. Restart the HCL DX server (WebSphere_Portal JVM).
+1. Open a command prompt on the HCL DX server, and navigate to the `wp_profile/bin` directory.
+2. Stop the server:
+
+    ```
+    ./stopServer.sh WebSphere_Portal -username <ADMIN_USER> -password <ADMIN_PASSWORD>
+    ```
+
+3. Start the server:
+
+    ```
+    ./startServer.sh WebSphere_Portal
+    ```
+
+    **Note:** On Windows, use `stopServer.bat` and `startServer.bat`.
+
+From the WebSphere Integrated Solutions Console:
+
+1. Log in to the IBM WebSphere Integrated Solutions Console as an administrator.
+2. Navigate to **Servers > Server Types > WebSphere application servers**.
+3. Select **WebSphere_Portal**.
+4. Select **Restart**.
 
 ???+ info "Related information"
-    - [Setting up a web content fallback page](../../../manage_content/wcm_delivery/deliver_webcontent_on_dx/customizing_content/mp_wcm_fallback.md){target="_blank"}  
+    - For more information, refer to [Setting up a web content fallback page](../../../manage_content/wcm_delivery/deliver_webcontent_on_dx/customizing_content/mp_wcm_fallback.md)

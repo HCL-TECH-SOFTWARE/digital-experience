@@ -20,7 +20,7 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
-||||
+|Migrated|Configuration|[How to configure a default fallback page for rendering WCM content](./configuration/ConfigureFallbackPageforWCM.md)|
 
 ## CF239
 
