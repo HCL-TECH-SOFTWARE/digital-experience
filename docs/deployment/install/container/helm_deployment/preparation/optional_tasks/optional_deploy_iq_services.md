@@ -119,13 +119,6 @@ environment:
       - name: "DX_CONTEXT_ROOT"
         value: "/wps"
       
-      # CRITICAL: MCP Server list configuration
-      # Must match your Helm release name. Default points to 'dx-ai' release.
-      # If your release name is different (for example, 'dx-iq'), update accordingly.
-      # Format: https://<IQ_RELEASE_NAME>-mcp-server:<PORT>
-      - name: "MCP_SERVER_LIST"
-        value: "https://<IQ_RELEASE_NAME>-mcp-server:3000"
-      
       # Optional: LLM model parameters (uncomment and adjust if your model requires specific values)
       # - name: "LLM_MAX_TOKENS"
       #   value: "16384"
@@ -142,7 +135,6 @@ environment:
 - `<SERVICE_NAME>`: The internal cluster URL for direct traffic to the DX Core or WebEngine service. Ensure the value matches your DX deployment type (`core:10039` for Core and `web-engine:9080` for WebEngine).
 - `<LITELLM_URL>`: The LiteLLM Proxy URL (for example, `https://litellm.example.com`). Set this value in both `configuration.litellm.liteLlmUrl` and the `LITELLM_BASE_URL` environment variable entry shown above.
 - `LITELLM_API_KEY`: Provided as a Kubernetes secret, not in the values file. For instructions on creating the `iq-litellm-api-secret` secret, refer to [Preparing LiteLLM access](../../../../../../build_sites/iq/installation/prepare-litellm-access.md).
-- `<IQ_RELEASE_NAME>`: The Helm release name used to install the IQ chart. Ensure this value matches your deployment's release name. For example, if you installed the chart using `helm install dx-iq`, set this value to `dx-iq-mcp-server`. The `defaults.json` file uses `dx-ai-mcp-server` by default, so you must override this value during installation.
 - `DX_CONTEXT_ROOT`: The DX deployment context root (for example, `/wps`). Update this value if your DX deployment uses a different context root.
 - `LLM_MAX_TOKENS` (optional): The maximum number of tokens for LLM completion responses. Include this parameter if your chosen LLM model enforces strict token limits (for example, `16384`, `8192`, `4096`).
 - `LLM_TEMPERATURE` (optional): The level of randomness in LLM responses. Include this parameter if your chosen LLM model enforces specific temperature values (for example, `0.7`, `1.0`, or `0`).
@@ -178,7 +170,7 @@ kubectl create secret generic iq-litellm-api-secret \
 For complete instructions on creating and rotating the key, refer to [Preparing LiteLLM access](../../../../../../build_sites/iq/installation/prepare-litellm-access.md).
 
 !!! warning
-    - The `MCP_SERVER_LIST` environment variable must reference the MCP Server deployment associated with your release name. Use your release name as the prefix for the MCP Server host name. For example, if you set `<IQ_RELEASE_NAME>` to `my-iq`, the host name must be `https://my-iq-mcp-server:3000`. Incorrect values cause the Integrator pod to fail health checks and enter a `CrashLoopBackOff` state.
+    - Do not set the `MCP_SERVER_LIST` environment variable in `environment.pod.integrator`. It has no effect, because the chart configures the Integrator to connect to the MCP Server deployed by the same release (`<RELEASE_NAME>-mcp-server`, where `<RELEASE_NAME>` is the name you pass to `helm install`). Custom MCP Server lists are not supported. For more information, refer to [IQ limitations](../../../../../../build_sites/iq/limitations.md#deployment).
     - While the `helm install` command completes successfully without the `iq-litellm-api-secret` secret or `configuration.litellm.liteLlmUrl`, the Integrator pod does not enter a `Ready` state. Health checks fail and the service remains non-operational.
         - For production deployments, create the `iq-litellm-api-secret` secret and set `configuration.litellm.liteLlmUrl` before the initial installation.
         - For deferred configuration, set `maintenanceMode.integrator` to `true` in the values file. This setting allows pods to start but keeps services non-functional.

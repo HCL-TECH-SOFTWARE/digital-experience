@@ -25,9 +25,10 @@ This page lists the environment variables available for the IQ Integrator and DX
 
 ### MCP Server connectivity
 
-| Environment variable | Helm values key | Type | Default | Description | Accepted values |
-|----------------------|-----------------|------|---------|-------------|-----------------|
-| `MCP_SERVER_LIST` | `environment.pod.integrator` | String | `http://dx-ai-mcp-server:3000` | Specifies a comma-separated list of MCP Server URLs that the Integrator polls for available tools on startup and during the watchdog interval. This list must reflect your actual IQ Helm release name. | One or more valid internal Kubernetes service URLs separated by commas (for example, `http://dx-iq-mcp-server:3000`) |
+The `hcl-dx-iq` Helm chart configures the Integrator to connect to the MCP Server deployed by the same release. The chart sets the address automatically from the release name and the `configuration.mcpServer.httpsEnabled` setting.
+
+!!!note
+    Do not set `MCP_SERVER_LIST` in `environment.pod.integrator`. It has no effect because the chart-provided value takes precedence, and custom MCP Server lists are not supported. For more information, refer to [IQ limitations](../limitations.md#deployment).
 
 ### Database
 

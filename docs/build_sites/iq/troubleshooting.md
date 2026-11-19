@@ -175,7 +175,7 @@ kubectl describe pod -n <YOUR_NAMESPACE> -l app=dx-iq-integrator
 
 If the Integrator pod fails to start, check the container logs and verify these common issues:
 
-**MCP_SERVER_LIST misconfiguration**
+**MCP Server connectivity**
 
 If connection errors to the MCP Server occur in the Integrator logs, run these commands to check the deployment status and network resolution:
 
@@ -189,9 +189,12 @@ kubectl run -it --rm debug --image=curlimages/curl --restart=Never -n <YOUR_NAME
 # Expected output: "MCP server live" with "HTTP Status: 200"
 ```
 
-**Incorrect release name used**
+!!!note
+    If `configuration.mcpServer.httpsEnabled` is `true`, the MCP Server uses HTTPS, so use `https://` in the URL and adjust the command for your certificate.
 
-Confirm your release name matches the value used in the `MCP_SERVER_LIST` property. For example, if you installed the chart using `helm install dx-iq`, use `http://dx-iq-mcp-server:3000`.
+**`MCP_SERVER_LIST` set in the values file**
+
+The chart configures the Integrator to connect to the MCP Server deployed by the same release (`<IQ_RELEASE_NAME>-mcp-server`). Setting `MCP_SERVER_LIST` in `environment.pod.integrator` has no effect and cannot redirect the Integrator to another MCP Server. If your values file contains this entry, remove it. For more information, refer to [IQ limitations](./limitations.md#deployment).
 
 **LiteLLM connectivity**
 

@@ -106,18 +106,12 @@ HTTPS is disabled by default in the IQ Helm chart (`hcl-dx-iq`). To secure conne
       mcpServer:
         httpsEnabled: true
         tlsCertSecret: "dx-tls-cert"
-
-    environment:
-      pod:
-        integrator:
-          - name: "MCP_SERVER_LIST"
-            value: "https://<IQ_RELEASE_NAME>-mcp-server:3000"
     ```
 
-    When HTTPS is enabled, the MCP Server health probes use HTTPS automatically.
+    When HTTPS is enabled, the MCP Server health probes use HTTPS automatically, and the chart configures the IQ Integrator to connect to the MCP Server over `https://`.
 
     !!!note
-        The `MCP_SERVER_LIST` value must use `https://` for the IQ Integrator to connect to the MCP Server.
+        Do not set `MCP_SERVER_LIST` in `environment.pod.integrator`. It has no effect because the chart sets the MCP Server address for the Integrator based on your release name and the `httpsEnabled` setting. If your values file contains this entry, remove it. For more information, refer to [IQ limitations](../limitations.md#deployment).
 
 ## Validating post-deployment status
 
