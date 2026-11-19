@@ -4,7 +4,7 @@ This section provides instructions for enabling and configuring the IQ assistant
 
 ## Overview
 
-IQ is an AI-powered assistant integrated into DX. It is delivered as a containerized microservice (`dx-iq-integrator`) that serves both the backend API and the UI assets. The IQ deployment also includes the DX Model Context Protocol (MCP) Server (`dx-mcp-server`), which provides the MCP bridge used by IQ to communicate with supported DX services, such as DAM and WCM.
+IQ is an AI-powered assistant integrated into DX. It is delivered as a containerized microservice (`dx-iq-integrator`) that serves both the backend API and the UI assets. The IQ deployment also includes the DX Model Context Protocol (MCP) Server (`dx-iq-mcp-server`), which provides the MCP bridge used by IQ to communicate with supported DX services, such as DAM and WCM.
 
 Enable or disable IQ using the following methods:
 
@@ -17,7 +17,7 @@ Before installing IQ, verify that your environment meets the following requireme
 **For Kubernetes and Helm-based deployments**
 
 1. Enable Practitioner Studio. For more information, refer to [Enabling Practitioner Studio](../practitioner_studio/working_with_ps/enable_prac_studio.md).
-2. Deploy the `hcl-dx-iq` Helm chart in your Kubernetes cluster. This separate Helm chart and deploys both the IQ Integrator service (`dx-iq-integrator`) and the MCP Server (`dx-mcp-server`) to handle communication with the AI or LLM provider. For more information, refer to [Installing IQ backend services](./installation/index.md).
+2. Deploy the `hcl-dx-iq` Helm chart in your Kubernetes cluster. This separate Helm chart and deploys both the IQ Integrator service (`dx-iq-integrator`) and the MCP Server (`dx-iq-mcp-server`) to handle communication with the AI or LLM provider. For more information, refer to [Installing IQ backend services](./installation/index.md).
 3. Ensure you have access to modify your DX Helm chart `values.yaml` file.
 
 ## Enabling IQ

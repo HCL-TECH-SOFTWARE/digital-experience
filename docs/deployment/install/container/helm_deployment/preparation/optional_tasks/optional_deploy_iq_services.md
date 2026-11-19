@@ -56,7 +56,7 @@ Before beginning the installation, obtain the appropriate Helm chart versions an
 2. Identify your required image tags. The IQ deployment uses two container images:
 
     - Integrator Image: `dx-iq-integrator`
-    - MCP Server Image: `dx-mcp-server`
+    - MCP Server Image: `dx-iq-mcp-server`
 
 ### Preparing configuration values
 
@@ -75,7 +75,7 @@ images:
     mcpServer: "<MCP_SERVER_IMAGE_TAG>"
   names:
     integrator: "dx/dx-iq-integrator"
-    mcpServer: "dx/dx-mcp-server"
+    mcpServer: "dx/dx-iq-mcp-server"
 
 # Application configuration
 configuration:
@@ -128,7 +128,7 @@ environment:
 
 - `<YOUR_ARTIFACTORY>`: The container image registry (for example, `myregistry.example.com`).
 - `<INTEGRATOR_IMAGE_TAG>`: The tag for the `dx-iq-integrator` image.
-- `<MCP_SERVER_IMAGE_TAG>`: The tag for the `dx-mcp-server` image.
+- `<MCP_SERVER_IMAGE_TAG>`: The tag for the `dx-iq-mcp-server` image.
 - `images.names`: The image names within the repository. The default values shown match standard HCL image paths. Update these only if your registry uses a different path structure.
 - `<DX_RELEASE_NAME>`: The Helm release name of your DX deployment (for example, `dx-deployment`).
 - `<DX_EXTERNAL_FQDN>`: The external DX hostname used by the LLM for gathering context (for example, `dx.example.com`).
@@ -223,7 +223,7 @@ Follow these steps to verify the pods, deployments, and logs. Replace `<YOUR_NAM
     ```text
     NAME                                 READY   STATUS    RESTARTS   AGE
     dx-iq-integrator-67bf98c9d8-abc12    1/1     Running   0          2m
-    dx-mcp-server-54cd76d8b9-xyz34       1/1     Running   0          2m
+    dx-iq-mcp-server-54cd76d8b9-xyz34       1/1     Running   0          2m
     ```
 
 2. Verify the readiness of the underlying Kubernetes deployments. The output must display the deployments as fully available and matching the desired replica count.

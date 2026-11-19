@@ -24,7 +24,7 @@ Before validating the configuration, ensure your environment meets the following
 
 Use these baseline checks in your environment:
 
-1. Confirm the `dx-mcp-server` pod is running and healthy.
+1. Confirm the `dx-iq-mcp-server` pod is running and healthy.
 2. Confirm the service name and namespace resolution are correct.
 3. Confirm IQ integrator and MCP Server are from compatible release levels.
 

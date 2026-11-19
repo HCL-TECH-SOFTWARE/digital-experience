@@ -11,7 +11,7 @@ Before investigating specific errors, perform these basic checks:
 - Confirm your corporate firewall or proxy allows WebSocket connections.
 - Verify that IQ is installed and enabled on your deployment.
 
-If the issue appears to be MCP-related, also verify that the `dx-mcp-server` service is deployed, reachable, and matched to the IQ chart version you installed.
+If the issue appears to be MCP-related, also verify that the `dx-iq-mcp-server` service is deployed, reachable, and matched to the IQ chart version you installed.
 
 ## User interface
 
@@ -42,7 +42,7 @@ If the interface opens but messages receive no response, or the "Thinking..." in
 - Temporarily disable your VPN to rule out network routing interference. If connectivity is restored, configure the VPN to allow WebSocket connections to the IQ endpoint.
 - Check if a corporate proxy or firewall is blocking the WebSocket connection to `/dx/api/iq/v1/ws`. Refer to [Client-side tracing](#enabling-client-side-tracing) for instructions on inspecting this connection in your browser.
 - If the network connection is valid but the interface remains frozen, contact your DX administrator to verify that the `dx-iq-integrator` backend service is running and reachable.
-- If IQ was recently upgraded, confirm that the `dx-mcp-server` service was upgraded at the same time and that the endpoint is responding.
+- If IQ was recently upgraded, confirm that the `dx-iq-mcp-server` service was upgraded at the same time and that the endpoint is responding.
 
 **Slow response times**
 
@@ -255,7 +255,7 @@ If the logs show `IQ database setup failed.`, verify that the `custom-credential
 Before investigating MCP-related errors, perform these basic checks:
 
 1. Confirm IQ is installed and enabled.
-2. Confirm `dx-iq-integrator` and `dx-mcp-server` services are running and healthy.
+2. Confirm `dx-iq-integrator` and `dx-iq-mcp-server` services are running and healthy.
 3. Confirm network routing and DNS resolution between DX, IQ, and MCP services.
 4. Confirm no recent release mismatch between IQ and MCP server components.
 5. Confirm MCP endpoint reachability for your deployment path (`/mcp` or `/dx/api/iq/v1/mcp`).

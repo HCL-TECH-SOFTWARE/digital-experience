@@ -10,7 +10,7 @@ HCL DX IQ is a core communication and data management layer, referred to as the 
 - Integrates with Model Context Protocol (MCP) servers for enhanced AI capabilities.
 - Ensures robust, scalable, and seamless user experiences.
 
-The `hcl-dx-iq` Helm chart deploys both the IQ Integrator service (`dx-iq-integrator`) and the MCP Server service (`dx-mcp-server`). Depending on the configuration, these services run either as a unified stack or with the MCP Server operating independently in standalone mode. Within this deployment, components divide operational responsibilities across the cluster:
+The `hcl-dx-iq` Helm chart deploys both the IQ Integrator service (`dx-iq-integrator`) and the MCP Server service (`dx-iq-mcp-server`). Depending on the configuration, these services run either as a unified stack or with the MCP Server operating independently in standalone mode. Within this deployment, components divide operational responsibilities across the cluster:
 
 - The IQ user interface handles the customer-facing chat experience inside HCL DX.
 - The IQ Integrator service manages request orchestration and backend integration logic.

@@ -66,7 +66,7 @@ helm get values dx-iq --namespace <YOUR_NAMESPACE> --all > current-iq-values.yam
     ```bash
     helm status dx-iq --namespace <YOUR_NAMESPACE>
     kubectl rollout status deployment/dx-iq-integrator --namespace <YOUR_NAMESPACE>
-    kubectl rollout status deployment/dx-mcp-server --namespace <YOUR_NAMESPACE>
+    kubectl rollout status deployment/dx-iq-mcp-server --namespace <YOUR_NAMESPACE>
     ```
 
 ## Verifying the IQ deployment
@@ -76,7 +76,7 @@ helm get values dx-iq --namespace <YOUR_NAMESPACE> --all > current-iq-values.yam
     ```bash
     helm status dx-iq --namespace <YOUR_NAMESPACE>
     kubectl rollout status deployment/dx-iq-integrator --namespace <YOUR_NAMESPACE>
-    kubectl rollout status deployment/dx-mcp-server --namespace <YOUR_NAMESPACE>
+    kubectl rollout status deployment/dx-iq-mcp-server --namespace <YOUR_NAMESPACE>
     ```
 
     `<YOUR_NAMESPACE>`: The Kubernetes namespace.
