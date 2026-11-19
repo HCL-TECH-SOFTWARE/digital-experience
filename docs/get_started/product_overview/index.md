@@ -58,6 +58,8 @@ To enable the use cases and users mentioned earlier, HCL DX provides the followi
 
 You can read more about the platform's architecture and technical capabilities in the [Architecture overview](../architecture_overview/index.md) section.
 
+<div style="position: relative; padding-bottom: calc(56.885% + 41px); height: 0px; width: 100%;"><iframe src="https://demos.hcl-software.com/share/B5HAscvkuBV0tPT4frrq?embed&embed_mobile=tab&embed_desktop=inline&show_copy_link=true" title="Discover free HCL Digital Experience resources" frameborder="0" loading="lazy" webkitallowfullscreen mozallowfullscreen allowfullscreen allow="clipboard-write; autoplay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; color-scheme: light;" ></iframe></div>
+
 ## HCLSoftware U learning materials
 
 !!!note
