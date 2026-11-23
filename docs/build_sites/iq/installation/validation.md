@@ -129,6 +129,9 @@ If tools are unexpectedly disabled, verify that `mcpServer.enableWcm` and `mcpSe
         1. Refresh the page and confirm the prior conversation remains available.
         2. Log out and log back in, then verify that the same conversation state is restored.
 
+???+ info "Security note: userId fields in screenshots"
+    If you notice a `userId` field displayed in the validation screenshots or in your interface, this is a randomly generated testing userId used only for demonstration purposes. In production environments, **do not share your userId with others**, as it may contain sensitive authentication or identification information.
+
 ## Next step
 
 After deploying IQ services and validating your deployment, [enable and configure](../enable.md) the IQ assistant.
