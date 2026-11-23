@@ -5,6 +5,8 @@ title: Defining a Personalization rule
 
 You use the Personalization element to define a new Personalization rule or select an existing Personalization rule or content spot.
 
+**Note**: To learn how to create content spots, segments, and personalization rules and view examples reference the HCL Software U course video, step by step lab instructions refer to the complementary resource: [HDX-BU-200 Personalization Lab](https://https://hclsoftwareu.hcl-software.com/courses/lesson/?id=2803) Ensure you are logged in to access the video and instructions.
+
 1. Click **New** to create a Personalization rule.
 2. Click **Search** to search for an existing Personalization rule or content spot.
 
