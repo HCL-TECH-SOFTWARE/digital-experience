@@ -1,0 +1,8 @@
+title: Core Editor (rich text editor)
+nav:
+    - index.md
+    - Configuring Core Editor: configuration.md
+    - Understanding the Plugin Manifest Server: plugin_manifest_server.md
+    - Configuring Core Editor for authoring applications: configuring_applications.md
+    - Creating and deploying a Core Editor plugin: creating_plugins.md
+    - Troubleshooting Core Editor: troubleshooting.md
