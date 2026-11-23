@@ -4,7 +4,7 @@ This topic explains the different enhanced rich text editor configuration option
 
 ## Prerequisite
 
-The TinyMCE editor requires a minimum supported Java level of 1.8. If you are unable to move to Java 8, it is recommended that you use the out-of-the-box, default CKEditor provided with HCL Digital Experience (DX).
+The TinyMCE editor requires a minimum supported Java level of 1.8. Ensure that your environment uses Java 8 or later to use the Enhanced Editor (TinyMCE).
 
 ## Using the TinyMCE editor in the WCM authoring portlet
 

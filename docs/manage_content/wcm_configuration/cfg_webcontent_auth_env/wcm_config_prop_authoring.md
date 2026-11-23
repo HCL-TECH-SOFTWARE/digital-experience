@@ -237,7 +237,6 @@ From CF208 onwards, the `inplaceEdit.defaultRichTextEditor` property controls wh
 |-------|-------------|
 | `CoreEditor` | Uses the Core Editor for inplace editing. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor for inplace editing. |
-| `CKEditor` | Uses the CKEditor for inplace editing. |
 
 If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Configuring Core Editor](wcm_config_core_editor.md).
 
@@ -249,9 +248,8 @@ The `authoring.defaultRichTextEditor` property controls which rich text editor i
 |-------|-------------|
 | `CoreEditor` | Uses the Core Editor as the default. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor as the default. |
-| `CKEditor` | Uses the CKEditor as the default. |
 
-If this property is not set, the platform default is used (TinyMCE on Liberty or WebEngine, and CKEditor on WebSphere or Core). If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Configuring Core Editor](wcm_config_core_editor.md).
+If this property is not set, the  default is used (TinyMCE). If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the default. For more information, refer to [Configuring Core Editor](wcm_config_core_editor.md).
 
 ## Default css styles for in-place editable fields
 

@@ -123,7 +123,7 @@ HCL DX 9.5 requires Java Development Kit (JDK) version 7.0* or later for install
 |IBM Runtime Environment, Java Technology Edition|8.0 and later maintenance releases|8.5|  
 
 \*The Enhanced Rich Text Editor, TinyMCE, requires Java 8 or later. For more details, see [Enhanced Rich Text Editor](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md#prerequisite).  
-\*Customers using JDK 7.0 with WAS 8.5.5 will only be able to use the out-of-the-box, default CKEditor provided with HCL DX.
+
 
 ## Databases
 
