@@ -25,6 +25,7 @@ Before deploying LiteLLM, ensure:
 - A valid DX namespace exists (for example, `dxns`).
 - Valid credentials or API keys are available for your LLM provider (such as AWS Bedrock or OpenAI).
 - `kubectl` is configured to access your cluster.
+- Helm 3.8 or later is installed. The LiteLLM chart is published to an OCI registry (`ghcr.io`), so you do not need to run `helm repo add`.
 
 If your IQ deployment requires persistence, ensure:
 
@@ -38,14 +39,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
 !!! note
     IQ transmits conversation history to LiteLLM to enable proper context and functionality. User authentication credentials (cookies) remain within your Kubernetes cluster and are never transmitted to external LLM services. You control the LiteLLM proxy server and determine where conversation data is routed.
 
-1. Add the LiteLLM helm repository to your environment:
-
-    ```bash
-    helm repo add litellm https://ghcr.io/berriai/litellm-helm
-    helm repo update
-    ```
-
-2. Select the deployment mode and corresponding Docker image variant for your environment:
+1. Select the deployment mode and corresponding Docker image variant for your environment:
 
     | Deployment mode | Image variant | Repository | Description |
     |:----------------|:--------------|:-----------|:------------|
@@ -55,7 +49,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
     !!! tip "Capacity planning"
         Before deploying LiteLLM, ensure that your Kubernetes nodes have sufficient unallocated resources to schedule the pod. By default, LiteLLM requests **100m CPU** and **512Mi Memory**. You can check your available node capacity by running `kubectl describe nodes` and reviewing the **Allocated resources** section. If nodes are near capacity, provision additional nodes or use a larger instance type.
 
-3. Create the Kubernetes secrets in your DX namespace:  
+2. Create the Kubernetes secrets in your DX namespace:  
 
     === "Quick start"
 
@@ -172,7 +166,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
 
             Expected response: `1`.
 
-4. Create the Helm values file:
+3. Create the Helm values file:
 
     === "Quick start"
 
@@ -366,7 +360,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
         2. (Optional) Validate your Helm configuration:
 
             ```bash
-            helm upgrade --install litellm litellm/litellm \
+            helm upgrade --install litellm oci://ghcr.io/berriai/litellm-helm \
               -f litellm-values.yaml \
               -n dxns \
               --dry-run \
@@ -375,12 +369,12 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
 
             Review the output for any syntax errors or misconfigurations. If successful, the command display the rendered Kubernetes manifests without creating resources.
 
-5. Deploy LiteLLM using Helm:
+4. Deploy LiteLLM using Helm:
 
     1. Deploy LiteLLM to the `dxns` namespace:
 
         ```bash
-        helm upgrade --install litellm litellm/litellm \
+        helm upgrade --install litellm oci://ghcr.io/berriai/litellm-helm \
           -f litellm-values.yaml \
           -n dxns
         ```
@@ -401,7 +395,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
           --timeout=300s
         ```
 
-6. Verify the LiteLLM deployment:
+5. Verify the LiteLLM deployment:
 
     1. Forward local port `8000` to port `4000` on the LiteLLM service:
 
@@ -486,7 +480,7 @@ The alias determines which registered model IQ calls. IQ does not verify whether
 2. Redeploy LiteLLM to apply the updated configuration:
 
     ```bash
-    helm upgrade --install litellm litellm/litellm \
+    helm upgrade --install litellm oci://ghcr.io/berriai/litellm-helm \
       -f litellm-values.yaml \
       -n dxns
     ```
