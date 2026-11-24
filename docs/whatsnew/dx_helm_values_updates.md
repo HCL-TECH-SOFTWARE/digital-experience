@@ -7,6 +7,31 @@ This page summarizes Helm values updates across DX releases. Each table below de
 
 ### CF240
 
+**Added Keys:**
+
+| Key | Default Value |
+|-----|---------------|
+| configuration.core.customConfigMaps | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
+| configuration.core.customSecrets | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
+| configuration.webEngine.customConfigMaps | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
+| global.disableHelmLookupFunctions | false | <!-- Commit: 076afbfb, Author: Salvador Pio Alonday, Date: 2026-10-26 -->
+
+**Removed Keys:**
+
+| Key |
+|-----|
+| configuration.webEngine.customDbTypePropertiesSecret | 
+| configuration.webEngine.dbTypeProperties.db2.DbDriver | 
+| configuration.webEngine.dbTypeProperties.db2.DbLibrary | 
+| configuration.webEngine.dbTypeProperties.db2.JdbcProviderName | 
+| configuration.webEngine.dbTypeProperties.derby.DbDriver | 
+| configuration.webEngine.dbTypeProperties.derby.DbLibrary | 
+| configuration.webEngine.dbTypeProperties.derby.JdbcProviderName | 
+
+**Changed Values:**
+
+None
+
 ### CF239
 
 **Added Keys:**

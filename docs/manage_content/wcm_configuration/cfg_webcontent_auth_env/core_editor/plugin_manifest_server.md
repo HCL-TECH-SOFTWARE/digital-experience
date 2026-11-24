@@ -4,6 +4,9 @@ The Plugin Manifest Server serves the plugins and the configuration files of Cor
 
 The Plugin Manifest Server is installed with HCL DX Core as the `CoreEditorPluginServer` application. By default, its context root is `/wps/core-editor-plugins`, below the Portal context root.
 
+!!! note
+    The procedures in this topic apply to HCL DX Core, in container and on-premises deployments.
+
 ## How it works
 
 1. When an editor opens in the WCM authoring portlet, in Site Manager, in Content Composer, or in Presentation Designer, the browser requests the manifest from the Plugin Manifest Server.
@@ -49,8 +52,8 @@ echo "sha256-$(openssl dgst -sha256 -binary <plugin_file>.js | base64)"
 
 | File | Description |
 |------|-------------|
-| `core-rte-plugins.js` | The plugins that are included with Core Editor. This file is part of the Plugin Manifest Server and cannot be replaced. A file with this name in the plugin directory is ignored. |
-| `<plugin>.js` | A plugin that you create. For more information, refer to [Creating and deploying a Core Editor plugin](creating_plugins.md). |
+| `core-rte-plugins.js` | The plugins that are included with Core Editor. This file is part of the Plugin Manifest Server and cannot be replaced. A file with this name in the plugin directory is ignored. For more information, refer to [Plugins included with Core Editor](plugins/index.md). |
+| `<plugin>.js` | A plugin that you create. For more information, refer to [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md). |
 | `<plugin>.nls.<locale>.json` | An optional translation file for a plugin that you create. It must be in the same directory as the matching `<plugin>.js` file. |
 | `core-editor-config-<context>.js` | An optional configuration file for one editing context. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). |
 
@@ -62,8 +65,9 @@ The plugins that you create and the configuration files are stored in the plugin
 - A plugin or configuration file name can contain only letters, digits, dots, hyphens, and underscores. A plugin file name must end in `.js`.
 - Every `.js` file in the plugin directory is treated as a plugin, except the configuration files. Do not store other scripts in the directory.
 - Symbolic links are used only if they resolve to a location inside the plugin directory.
-- The server reads the files from the local file system. Each Core pod or node has its own plugin directory, so you must copy a file to every pod or node that serves the editor.
-- A file that you copy into a running pod is not kept when the pod is re-created. Copy the file again after the pod is re-created, or make the file part of the pod when it is created. When you mount a ConfigMap, mount each file with `subPath`. Do not mount a ConfigMap over the whole directory. A ConfigMap is limited to 1 MiB in total.
+- The server reads the files from the local file system. Each Core pod or node has its own plugin directory. If you copy files by hand, copy each file to every pod or node that serves the editor.
+- In container deployments, provide the files with a ConfigMap by using the Helm value `configuration.core.customConfigMaps`. The chart mounts each file that you list into the plugin directory of every Core pod with `subPath`, and the files are available again when a pod is re-created. Do not mount a ConfigMap over the whole directory. A ConfigMap is limited to 1 MiB in total. For the steps, refer to [Deploy the plugin](plugins/creating_plugins.md#deploying-the-plugin).
+- A file that you copy into a running pod with `kubectl cp` is not kept when the pod is re-created.
 - If the plugin directory is empty, not an absolute path, not a directory, not readable, or inside the application's own files, the server writes a warning to the log. Plugins that you create are then not available, but the plugins that are included with Core Editor still load.
 - If the plugin directory does not exist and is outside the application, the server creates it.
 
@@ -80,7 +84,7 @@ The following properties control the Plugin Manifest Server. They are custom pro
 | `core.editor.plugins.requireAuth` | `false` | If `true`, a user must be logged in to the portal to request the manifest and the assets. Only the value `true` switches authentication on. Any other value switches it off. |
 | `core.editor.plugins.on.load.failure` | `block` | Controls what happens when the manifest, a configuration file, or a plugin script cannot be loaded. For more information, refer to [When the Plugin Manifest Server is not available](#when-the-plugin-manifest-server-is-not-available). |
 
-For instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md). In container deployments, `core.editor.enabled` also has the Helm value `incubator.configuration.coreEditor.enabled`. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor). Set the other properties in the same way as other WCM WCMConfigService properties in your deployment.
+For instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md). In container deployments, `core.editor.enabled` also has the Helm value `incubator.configuration.coreEditor.enabled`. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor). There are no Helm values for `core.editor.plugins.root`, `core.editor.plugins.requireAuth`, and `core.editor.plugins.on.load.failure`. Set them in the same way as other WCM WCMConfigService properties in your deployment.
 
 The values are read when the server starts. Restart the Portal server after you change a property.
 
@@ -99,7 +103,6 @@ For example, to require authentication on an on-premises deployment, run the fol
 - **Read only:** The server has no endpoint that writes, uploads, or deletes files.
 - **File access:** The server serves only files with safe names, checks the path of each file, and rejects a path that leaves the plugin directory.
 - **Content security policy:** All scripts come from the same origin as the portal, so a policy with `script-src 'self'` is sufficient. If your policy uses nonces, the editor passes the nonce of the page to the plugin scripts.
-- **Cross-origin requests:** The server does not send CORS headers. An application on a different origin needs a reverse proxy.
 
 ## When the Plugin Manifest Server is not available
 
@@ -130,37 +133,19 @@ A configuration file that is loaded but sets no configuration, and a plugin that
     - Each listed `url` returns `200`.
     - A `404` with no content means that `core.editor.enabled` is `false` or that the Plugin Manifest Server is not installed. On-premises, also check that the `CoreEditorPluginServer` application is started.
 
-### Logging and tracing
-
-The Plugin Manifest Server writes messages with the logger names of the package `com.hcl.dx.wcm.core.editor.plugin`. On HCL DX Core, the messages are in `SystemOut.log`.
-
-| Level | Messages |
-|-------|----------|
-| INFO | The server started, the built-in plugins were extracted, and the manifest was built or rebuilt after a change. |
-| WARNING | The plugin directory cannot be used, a file cannot be read, a symbolic link points outside the plugin directory, or a path was rejected. |
-
-To trace the Plugin Manifest Server, enable the following trace string. For instructions, refer to [WCM logging and tracing](../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md).
-
-| Trace string | Purpose |
-|--------------|---------|
-| `com.hcl.dx.wcm.core.editor.plugin.*=all` | All components of the Plugin Manifest Server. |
-| `com.hcl.dx.wcm.core.editor.plugin.CoreEditorPluginServlet=all` | Request handling, settings, and plugin directory checks. |
-| `com.hcl.dx.wcm.core.editor.plugin.RtePluginManifestService=all` | Manifest generation. |
-| `com.hcl.dx.wcm.core.editor.plugin.PluginDirectoryRepository=all` | Directory scanning and file validation. |
-
-For problems in the browser, refer to [Troubleshooting Core Editor](troubleshooting.md).
+For the log messages and the trace strings of the Plugin Manifest Server, and for problems in the browser, refer to [Troubleshooting and logging for Core Editor](troubleshooting.md#logging-and-tracing).
 
 ## Limitations
 
-- The Plugin Manifest Server is read-only. You add, change, and remove files by copying files in the plugin directory.
-- The server reads the local file system. You must copy each file to every pod or node.
-- Files that you copy into a running pod are not kept when the pod is re-created.
+- The Plugin Manifest Server is read-only. You add, change, and remove files by placing files in the plugin directory.
+- The server reads the local file system of each pod or node. For more information, refer to [Plugin directory](#plugin-directory).
 - The server serves only `.js` files and `.nls.<locale>.json` translation files. A plugin cannot use style sheets or other files from the plugin directory.
-- A plugin named `core-rte-plugins.js` in the plugin directory is ignored.
-- The settings are read when the server starts. Restart the Portal server after you change a property.
+- By default, if the manifest, a configuration file, or a plugin cannot be loaded, Core Editor does not start in the WCM authoring portlet and in Site Manager. Content Composer does not start it either, whatever the setting. For more information, refer to [When the Plugin Manifest Server is not available](#when-the-plugin-manifest-server-is-not-available).
+- The server does not send CORS headers. An application on a different origin needs a reverse proxy.
 
 ???+ info "Related information"
-    - [Understanding Core Editor](index.md)
+    - [Overview of Core Editor](index.md)
     - [Configuring Core Editor for authoring applications](configuring_applications.md)
-    - [Creating and deploying a Core Editor plugin](creating_plugins.md)
-    - [Troubleshooting Core Editor](troubleshooting.md)
+    - [Plugins included with Core Editor](plugins/index.md)
+    - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
+    - [Troubleshooting and logging for Core Editor](troubleshooting.md)

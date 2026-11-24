@@ -1,0 +1,4 @@
+title: Working with Core Editor plugins
+nav:
+    - index.md
+    - Creating and deploying a Core Editor plugin: creating_plugins.md

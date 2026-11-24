@@ -1,8 +1,8 @@
 # Configuring Core Editor
 
-This topic describes how to enable Core Editor, set it as the in-place editor for Site Manager, set it as the default rich text editor (RTE), and disable it. For the supported features and limitations, refer to [Understanding Core Editor](index.md).
+This topic describes how to enable Core Editor, set it as the in-place editor for Site Manager, set it as the default rich text editor (RTE), and disable it. For the supported features and limitations, refer to [Overview of Core Editor](index.md).
 
-To change which controls and plugins Core Editor offers in each application, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). To add your own plugins, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md) and [Creating and deploying a Core Editor plugin](creating_plugins.md).
+To change which controls and plugins Core Editor offers in each application, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). To add your own plugins, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md) and [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md).
 
 ## Enabling Core Editor
 
@@ -86,3 +86,18 @@ To hide Core Editor from the RTE dropdown:
     2. Restart the Portal server.
 
 When Core Editor is disabled, Core Editor does not appear in the authoring portlet RTE dropdown. Any authoring portlet instances previously configured to use Core Editor revert to the platform default editor (Enhanced Editor on Liberty or WebEngine, and Advanced Editor on WebSphere or Core). Site Manager in-place editing falls back to the platform default editor if `inplaceEdit.defaultRichTextEditor` was set to `CoreEditor`.
+
+## Limitations
+
+- The settings in this topic apply to the WCM authoring portlet and to Site Manager. Content Composer always uses Core Editor and ignores them. For more information, refer to [Configuring Content Composer](configuring_applications.md#configuring-content-composer).
+- If `core.editor.enabled` is `false`, the default setting is ignored and the platform default editor is used.
+
+???+ info "Related information"
+    - [Configuring Core Editor for authoring applications](configuring_applications.md)
+    - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
+    - [Editor options](../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)
+    - [Web content authoring options](../wcm_config_prop_authoring.md)
+    - [Authoring template fields](../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md)
+    - [Adding a rich text element to a template](../../../wcm_authoring/authoring_portlet/content_management_artifacts/elements/richtext_element/wcm_dev_elements_rich-text_add_template.md)
+    - [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
+    - [WebSphere Integrated Solutions Console](../../../../deployment/manage/portal_admin_tools/WebSphere_Integrated_Solutions_Console.md)

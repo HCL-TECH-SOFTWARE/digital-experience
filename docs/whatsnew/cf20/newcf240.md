@@ -5,6 +5,7 @@ The following features and updates are available to customers installing HCL Dig
 **All Digital Experience Versions (8.5, 9.0, 9.5)**
 
 - Blueprint updates
+- Core Editor - Modular, configurable rich text editing
 - My HCLSoftware delivery portal
 - New How-to articles now available
 
@@ -37,6 +38,14 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "On-Premises"
     The HCL DX Blueprint design system has been updated for CF240. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
+
+### Core Editor - Modular, configurable rich text editing
+
+=== "Containers"
+    Core Editor, the optional rich text editor that was introduced in CF238, is now modular. Its editing features are provided by plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Overview of Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/core_editor/index.md).
+
+=== "On-Premises"
+    Core Editor, the optional rich text editor that was introduced in CF238, is now modular. Its editing features are provided by plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Presentation Designer. For more information, refer to [Overview of Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/core_editor/index.md).
 
 ### My HCLSoftware delivery portal
 

@@ -7,8 +7,8 @@ You can add your own toolbar buttons and editor features to Core Editor by creat
 
 ## Before you begin
 
-- The Plugin Manifest Server must be available. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md).
-- You need access to the plugin directory on every pod or node that serves the editor. By default, the plugin directory is `/opt/HCL/core-editor-plugins`.
+- The Plugin Manifest Server must be available. For more information, refer to [Understanding the Plugin Manifest Server](../plugin_manifest_server.md).
+- You need a way to place files in the plugin directory of every Core pod or node that serves the editor. On containers, this is a ConfigMap and the Helm values of your deployment, or `kubectl` access for tests. On-premises, this is access to the file system of each node. By default, the plugin directory is `/opt/HCL/core-editor-plugins`.
 - Test a plugin on a test system before you deploy it to a production system.
 
 ## How plugins work
@@ -24,13 +24,13 @@ You can add your own toolbar buttons and editor features to Core Editor by creat
 - Store the file directly in the plugin directory. Subdirectories are ignored.
 - The name of the factory function is the file name without `.js`. For example, the file `acme-insert-date.js` registers `window.RtePlugins['acme-insert-date']`.
 - Use a unique prefix of your own for the file name, the factory function, the plugin name, and the names of TipTap extensions. Nothing stops two plugins from using the same name. If two plugins have the same plugin name, the editor writes a warning to the browser console and keeps both plugins. The editor can then behave unpredictably.
-- Do not use the names of the plugins that are included with Core Editor, for example `wcm-image`, `wcm-link`, `word-count`, or `code-view`. Do not use the names of the editor's own features, for example `image`, `link`, or `table`.
+- Do not use the names of the plugins that are included with Core Editor, for example `wcm-image`, `wcm-link`, `word-count`, or `code-view`. For the names, refer to [Plugins included with Core Editor](index.md). Do not use the names of the editor's own features, for example `image`, `link`, or `table`.
 - A plugin with the same name as a built-in control replaces that control. The name of a built-in control is the `enable*` flag name in lowercase with hyphens, for example `bold`, `text-align`, or `font-color`. Use such a name only when you want to replace the control.
 - Do not use the file name `core-rte-plugins.js` or the names of configuration files. `core-rte-plugins.js` is ignored, and a configuration file is never loaded as a plugin.
 - Every `.js` file in the plugin directory is treated as a plugin. Do not store other scripts in the directory.
-- To replace a plugin that is included with Core Editor, exclude it in the configuration file and add your own plugin with a different name. For example, set `plugins.exclude` to `['wcm-image']`. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md).
+- To replace a plugin that is included with Core Editor, exclude it in the configuration file and add your own plugin with a different name. For example, set `plugins.exclude` to `['wcm-image']`. For more information, refer to [Configuring Core Editor for authoring applications](../configuring_applications.md).
 
-## Create a plugin
+## Creating a plugin
 
 ### The factory function
 
@@ -87,7 +87,26 @@ The editor passes `{ locale, messages, settings }` as the second argument of the
 
 - `locale` is the language of the editor.
 - `messages` contains the texts of the translation file that matches the language, if the file exists.
-- `settings` contains the settings for the plugin from the configuration file. For more information, refer to [Settings for plugins](configuring_applications.md#settings-for-plugins-pluginssettings).
+- `settings` contains the settings for the plugin from the configuration file. The plugin receives only its own settings, as a frozen object.
+
+To provide settings to a plugin that you create, add them to `plugins.settings` in the configuration file of the application. The first key is the file name of the plugin without `.js`, and the second key is the plugin `name` of its descriptor:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      "acme-my-plugin": {
+        "acme-my-plugin": {
+          enabled: true,
+          label: "Review"
+        }
+      }
+    }
+  }
+};
+```
+
+The format and the limits of the settings are the same as for the plugins that are included with Core Editor. For more information, refer to [Plugin settings](index.md#plugin-settings).
 
 To translate the texts of a plugin, add a translation file with the name `<plugin>.nls.<locale>.json` next to the plugin file, for example `acme-insert-date.nls.de.json`. The `<plugin>` part must match the file name of the plugin. The manifest lists the available languages, and the browser loads at most one translation file for each plugin. If a translation file is not valid or not available, the editor logs the problem and the plugin uses its own texts. Translation files for `core-rte-plugins.js` are not served.
 
@@ -135,18 +154,53 @@ The following plugin adds a button to the **Insert** group. Each time the button
 })();
 ```
 
-## Deploy the plugin
+## Deploying the plugin
 
-You deploy a plugin by copying the file into the plugin directory. The Plugin Manifest Server has no endpoint to upload files. The same procedure applies to configuration files.
-
-Copy the file to a temporary name that starts with a dot, and then rename it. The server ignores names that start with a dot, so a file that is only partly copied is never served.
-
-Repeat the steps on every pod or node that serves the editor. If a file with the same name already exists, choose another unique name, or back up the existing file first.
+You deploy a plugin by placing the file in the plugin directory of every Core pod or node. The Plugin Manifest Server has no endpoint to upload files. The same procedure applies to configuration files.
 
 === "Containers"
-    Run the commands from a system that has `kubectl` access to the cluster.
+    Provide the file with a ConfigMap. The Helm chart mounts each file that you list into the plugin directory of every Core pod, and the files are available again when a pod is re-created.
 
-    1. Set the variables for your deployment. The values in this example are samples. Use `kubectl get pods -n <namespace>` to find the name of the Core pod.
+    1. Create a ConfigMap in the namespace of your HCL DX deployment. The key of each entry is the file name of the plugin.
+
+        ```bash
+        kubectl create configmap dx-rte-plugins --from-file=./lorem-ipsum.js -n <namespace>
+        ```
+
+    2. Add the ConfigMap to your Helm values. List each file in `items`.
+
+        ```yaml
+        configuration:
+          core:
+            customConfigMaps:
+              rte-plugins:
+                configMapName: dx-rte-plugins
+                mountPath: /opt/HCL/core-editor-plugins
+                items:
+                  - key: lorem-ipsum.js
+        ```
+
+    3. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../../deployment/install/container/helm_deployment/update_helm_deployment.md). The Core pods restart and mount the file.
+
+    The following table describes the values of each entry under `customConfigMaps`:
+
+    | Value | Description |
+    |-------|-------------|
+    | `rte-plugins` | A name that you choose for the entry. Use lowercase letters, digits, and hyphens. |
+    | `configMapName` | Required. The name of the ConfigMap. It must exist in the namespace of the release. |
+    | `mountPath` | Required. The plugin directory, `/opt/HCL/core-editor-plugins` by default, or the value of `core.editor.plugins.root`. |
+    | `items` | The files to mount. Each item has a `key`, which is the key in the ConfigMap, and an optional `path`, which is the file name in the plugin directory. If you omit `path`, the file name is the key. |
+    | `readOnly` | Optional. The default is `true`. |
+    | `optional` | Optional. The default is `true`. If the ConfigMap does not exist, the pod starts without the files, and the files appear after the pod is restarted. |
+
+    - Each item in `items` is mounted as a single file with `subPath`, and the other files in the plugin directory are kept. If you omit `items`, the whole ConfigMap is mounted as the directory and replaces its contents. Do not omit `items` for the plugin directory.
+    - A ConfigMap is limited to 1 MiB in total.
+    - A ConfigMap can also contain configuration files, for example `core-editor-config-authoring.js`. List each one in `items`.
+    - The Helm value is available with the HCL DX Helm chart for CF240 and later.
+
+    For a quick test, you can copy a file into a pod instead. A file that you copy this way is not kept when the pod is re-created. Copy the file to a temporary name that starts with a dot, and then rename it. The server ignores names that start with a dot, so a file that is only partly copied is never served. Run the commands from a system that has `kubectl` access to the cluster:
+
+    1. Set the variables. Use `kubectl get pods -n <namespace>` to find the name of the Core pod.
 
         ```bash
         NS=<namespace>
@@ -155,29 +209,23 @@ Repeat the steps on every pod or node that serves the editor. If a file with the
         DIR=/opt/HCL/core-editor-plugins
         ```
 
-    2. Optional: List the plugin directory on the pod:
-
-        ```bash
-        kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- ls -la "$DIR"
-        ```
-
-    3. Copy the file to the pod under a temporary name:
+    2. Copy the file to the pod under a temporary name:
 
         ```bash
         kubectl cp ./lorem-ipsum.js "$NS/$POD:$DIR/.lorem-ipsum.js.tmp" -c "$CONTAINER"
         ```
 
-    4. Rename the file so that the editor can load it:
+    3. Rename the file so that the editor can load it:
 
         ```bash
         kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- mv "$DIR/.lorem-ipsum.js.tmp" "$DIR/lorem-ipsum.js"
         ```
 
-    5. Repeat steps 1 to 4 for every Core pod that serves the editor.
-
-    The plugin directory must be writable. If a read-only mount manages the files, ask the owner of the deployment to update the mounted files instead. A file that you copy into a running pod is not kept when the pod is re-created.
+    4. Repeat steps 1 to 3 for every Core pod that serves the editor.
 
 === "On-Premises"
+    Copy the file to the plugin directory on every node that serves the editor. Copy it to a temporary name that starts with a dot, and then rename it. The server ignores names that start with a dot, so a file that is only partly copied is never served.
+
     1. Copy the file to the plugin directory on the server under a temporary name. The default plugin directory is `/opt/HCL/core-editor-plugins`, or the path that is set in `core.editor.plugins.root`.
 
         ```bash
@@ -193,29 +241,46 @@ Repeat the steps on every pod or node that serves the editor. If a file with the
     3. Make sure that the Portal server process can read the file.
     4. Repeat steps 1 to 3 on every node that serves the editor.
 
-### Verify the plugin
+If a file with the same name already exists, choose another unique name, or back up the existing file first.
+
+### Verifying the plugin
+
+On containers, wait until the Core pods have restarted after the `helm upgrade`.
 
 1. Open the manifest at `https://<host>/wps/core-editor-plugins/v1/manifest`. The plugin file, for example `lorem-ipsum.js`, appears once in `plugins`, with an `integrity` value and a `lastModified` value. It does not appear in `configFiles`.
 2. Hard reload the page that contains the editor.
 3. Open the browser console. The message `[DxRtePluginLoader] Plugin loading finished` shows the number of plugins that were used, including yours. The message `Loaded plugin bundle "<name>"` is a debug message. Set the console level to **Verbose** to see it.
 4. Select the new button in the toolbar and check that it works.
 
-If you use an `include` list in the configuration file, add the plugin name to it. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md).
+If you use an `include` list in the configuration file, add the plugin name to it. For more information, refer to [Configuring Core Editor for authoring applications](../configuring_applications.md).
 
-### Update or remove a plugin
+### Updating or removing a plugin
 
-- **Update:** Copy the changed file over the existing file with the same method, and reload the page. The new file gets a new `integrity` value and manifest `ETag`. A changed plugin is loaded when the page is loaded. An editor that was opened earlier on the same page keeps the old plugin.
-- **Remove:** Delete the file from the plugin directory on every pod or node. On containers, run `kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- rm -f "$DIR/lorem-ipsum.js"`. Reload the page.
+=== "Containers"
+    - **Update:** Change the file in the ConfigMap, and then restart the Core pods. A `subPath` mount is not updated in a running pod. For example:
+
+        ```bash
+        kubectl create configmap dx-rte-plugins --from-file=./lorem-ipsum.js -n <namespace> --dry-run=client -o yaml | kubectl apply -f -
+        kubectl rollout restart statefulset/<release-name>-core -n <namespace>
+        ```
+
+    - **Add another plugin:** Add the file to the ConfigMap, add a `key` to `items` in your Helm values, and run a `helm upgrade`.
+    - **Remove:** Remove the `key` from `items` and the file from the ConfigMap, and run a `helm upgrade`. If you copied the file into a pod with `kubectl cp`, delete it with `kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- rm -f "$DIR/lorem-ipsum.js"` in every pod.
+
+=== "On-Premises"
+    - **Update:** Copy the changed file over the existing file with the same method, and reload the page.
+    - **Remove:** Delete the file from the plugin directory on every node, and reload the page.
+
+A changed file gets a new `integrity` value and manifest `ETag`. A changed plugin is loaded when the page is loaded. An editor that was opened earlier on the same page keeps the old plugin.
 
 ## Security considerations
 
-- Plugin code runs in the browser of every author, with the privileges of the page. The plugin is not isolated from the page.
 - Allow only administrators to write to the plugin directory.
 - Review the code of every plugin before you deploy it.
 - Do not store secrets in a plugin file or a configuration file. Anyone who can reach the Plugin Manifest Server can read the files, unless `core.editor.plugins.requireAuth` is `true`, and the files are not a secret store even then.
 - The browser checks the integrity value of each file against the manifest. This does not protect against a person who can write to the plugin directory.
 
-For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md#security).
+For more information, refer to [Understanding the Plugin Manifest Server](../plugin_manifest_server.md#security).
 
 ## Limitations
 
@@ -223,12 +288,15 @@ For more information, refer to [Understanding the Plugin Manifest Server](plugin
 - The `action.isActive` field is ignored.
 - The manifest is read once for each page. A new or changed plugin is available the next time that a page is loaded.
 - A plugin that uses TipTap must contain its own TipTap runtime.
-- Each pod or node must have its own copy of the file. Files that are copied into a running pod are not kept when the pod is re-created.
+- A plugin is not isolated from the page. For more information, refer to [Security considerations](#security-considerations).
+- The Plugin Manifest Server does not reject a plugin with a name that another plugin already uses. Both plugins are kept, and a button can appear twice.
+- Each pod or node must have its own copy of the file. A ConfigMap provides the files to every Core pod.
 - The editor must be a version that supports plugin buttons. If it is older, plugins load but no button appears, and the console shows no error.
 
-For help with problems, refer to [Troubleshooting Core Editor](troubleshooting.md).
+For help with problems, refer to [Troubleshooting and logging for Core Editor](../troubleshooting.md).
 
 ???+ info "Related information"
-    - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
-    - [Configuring Core Editor for authoring applications](configuring_applications.md)
-    - [Troubleshooting Core Editor](troubleshooting.md)
+    - [Plugins included with Core Editor](index.md)
+    - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)
+    - [Configuring Core Editor for authoring applications](../configuring_applications.md)
+    - [Troubleshooting and logging for Core Editor](../troubleshooting.md)
