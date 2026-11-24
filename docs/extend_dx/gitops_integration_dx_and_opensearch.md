@@ -22,19 +22,19 @@ global:
 * **External Secret and Certificate Management:** When set to `true`, the charts skip rendering lookup-dependent Secrets and auto-generated OpenSearch TLS certificates. This prevents GitOps controllers from overwriting externally managed credentials or causing reconciliation drift. You must provision and manage these Secrets externally before syncing.
 * **Runtime Validation Visibility:** Because live-cluster checks are bypassed during offline rendering, manifest rendering and synchronization can succeed even if a required Secret is missing or misconfigured. Missing prerequisites surface at runtime (for example, pods entering `CreateContainerConfigError` or `CrashLoopBackOff`). To catch missing Secrets earlier, consider adding pre-flight checks in your CI/CD pipeline, controller pre-sync hooks, or policy engines (such as OPA Gatekeeper or Kyverno).
 
----
-
 ## Prerequisites
 
 Before deploying HCL DX and OpenSearch with `global.disableHelmLookupFunctions: true`, complete the following prerequisites:
 
-1. **Create the target namespace** where HCL DX and OpenSearch will be deployed (replace `dxns` with your chosen namespace throughout this guide):
+1. **Configure your GitOps controller:** Ensure you have a running GitOps controller (for example, Argo CD or Flux) installed in your cluster and connected to the Git repository or Helm registry hosting your HCL DX and OpenSearch charts.
+
+2. **Create the target namespace** where HCL DX and OpenSearch will be deployed (replace `dxns` with your chosen namespace throughout this guide):
 
    ```bash
    kubectl create namespace dxns
    ```
 
-2. **Provision all required prerequisite Secrets** in the target namespace before your GitOps controller syncs the deployment.
+3. **Provision all required prerequisite Secrets** in the target namespace before your GitOps controller syncs the deployment.
 
 > **Security Note:** Do not commit plaintext credentials, API keys, or private TLS keys to Git. Use a Kubernetes-native secrets manager (such as External Secrets Operator, Sealed Secrets, or HashiCorp Vault) or create the Secrets directly in the cluster using `kubectl`.
 
@@ -45,7 +45,7 @@ Before deploying HCL DX and OpenSearch with `global.disableHelmLookupFunctions: 
 Create only the Secrets whose **Required When / Exact Values Condition** applies to your deployment. Replace `<release>` with your Helm release name (for example, `dx-deployment`).
 
 | Expected Secret Name | Secret Type | Data Keys with Description | Required When / Exact Values Condition | Special Notes |
-| :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- |
 | `<release>-core-was` | `Opaque` | `username`: WebSphere administrator; `password`: administrator password | `applications.core = true` | Both values require **double base64 encoding** in `data`. If WAS and WPS use the same user, their passwords must match. |
 | `<release>-core-wps` | `Opaque` | `username`: Portal administrator; `password`: administrator password | `applications.core = true` OR `applications.digitalAssetManagement = true` | Both values require **double base64 encoding** in `data`. |
 | `<release>-core-was-previous-value` | `Opaque` | `username`, `password`: previous WebSphere administrator credentials | `applications.core = true` | **Double base64 encoding** in `data`; tracks password-change state, not the new desired credentials. Initializes to `wpsadmin` on fresh startup. |
@@ -110,14 +110,12 @@ Use `kubectl create secret` to provision the required Secrets in your target nam
 
 Repeat the `kubectl create secret generic` command for every applicable Secret listed in the HCL DX table above.
 
----
-
 ### OpenSearch (`hcl-dx-search`) Prerequisite Secrets
 
 OpenSearch must be deployed **after** HCL DX is running and healthy in the target namespace. Replace `<release>` with your OpenSearch Helm release name (for example, `dx-search`).
 
 | Expected Secret Name | Secret Type | Data Keys with Description | Required When / Exact Values Condition | Special Notes |
-| :--- | :--- | :--- | :--- | :--- |
+| --- | --- | --- | --- | --- |
 | `<release>-search-middleware-admin` | `Opaque` | `username`, `password`: Search administration / OpenSearch administrator credentials *(plus `admin.pem`, `admin-key.pem`, `root-ca.pem` if mounted by middleware)* | `applications.searchMiddleware = true` in the DX Search chart | Coordinate rotation with OpenSearch security configuration. |
 | `<release>-search-middleware-push-admin` | `Opaque` | `username`, `password`: content push/indexing credentials *(plus `admin.pem`, `admin-key.pem`, `root-ca.pem` if mounted by middleware)* | `applications.searchMiddleware = true` in the DX Search chart | Must match the DX Deployment DAM push-admin credentials (`<dx-release>-dam-search-middleware-push-admin`). |
 | Value of `security.openSearch.adminCertSecret` *(default `search-admin-cert`)* | `Opaque` | `admin.pem`: administrator certificate; `admin-key.pem`: private key; `root-ca.pem`: CA certificate | `applications.openSearch = true` (required externally when GitOps mode skips certificate generation) | PEM data; private key must match certificate. Renew before expiry. |
@@ -173,8 +171,6 @@ Ensure you have issued valid CA (`ca.crt`), admin (`admin.crt`, `admin.key`), no
      -o custom-columns=NAME:.metadata.name,TYPE:.type
    ```
 
----
-
 ## Configuration
 
 ### Required Helm Values for Offline Rendering
@@ -182,48 +178,23 @@ Ensure you have issued valid CA (`ca.crt`), admin (`admin.crt`, `admin.key`), no
 Regardless of which GitOps controller or CI/CD pipeline you use, set the following values in your Helm configuration when rendering offline:
 
 1. **Enable the offline rendering flag** in both `hcl-dx-deployment` and `hcl-dx-search`:
+
    ```yaml
    global:
      disableHelmLookupFunctions: true
    ```
-2. **Explicitly specify container image coordinates:** Define `images.repository`, `images.names`, and `images.tags` for all enabled components.
-3. **Explicitly specify networking and protocol settings:** Because HAProxy Service lookups are skipped, explicitly set `networking.core.host` / `networking.webEngine.host` / `networking.addon.host` in `hcl-dx-deployment` and `configuration.searchMiddleware.automatedSetup.haproxyProtocol` (for example, `https`) in `hcl-dx-search`.
-4. **Reference external Secrets with empty inline credentials:** Specify the `custom*Secret` fields (such as `security.administration.customSearchAdminSecret` and `security.pushAdministration.customPushAdminSecret` in `hcl-dx-search`) and leave the corresponding inline username/password values as empty strings (`""`).
 
----
+2. **Explicitly specify container image coordinates:** Define `images.repository`, `images.names`, and `images.tags` for all enabled components.
+
+3. **Explicitly specify networking and protocol settings:** Because HAProxy Service lookups are skipped, explicitly set `networking.core.host` / `networking.webEngine.host` / `networking.addon.host` in `hcl-dx-deployment` and `configuration.searchMiddleware.automatedSetup.haproxyProtocol` (for example, `https`) in `hcl-dx-search`.
+
+4. **Reference external Secrets with empty inline credentials:** Specify the `custom*Secret` fields (such as `security.administration.customSearchAdminSecret` and `security.pushAdministration.customPushAdminSecret` in `hcl-dx-search`) and leave the corresponding inline username/password values as empty strings (`""`).
 
 ### Example: Deploying HCL DX and OpenSearch with Argo CD
 
 The following steps use **Argo CD** as a reference example. The same Helm values and deployment order apply to other GitOps controllers (such as Flux) or CI/CD pipelines using `helm template` and `kubectl apply`.
 
-#### Step 1: Install and Access Argo CD
-
-1. If Argo CD is not already installed in your cluster, install it in the `argocd` namespace:
-
-   ```bash
-   kubectl create namespace argocd
-   helm repo add argo https://argoproj.github.io/argo-helm
-   helm repo update
-   helm install -n argocd argo-cd argo/argo-cd
-   ```
-
-2. Confirm Argo CD pods are running, then start a local port-forward to access the UI:
-
-   ```bash
-   kubectl -n argocd port-forward svc/argo-cd-argocd-server 8080:80
-   ```
-
-3. Retrieve the initial `admin` password:
-
-   ```bash
-   kubectl -n argocd get secret argocd-initial-admin-secret \
-     -o jsonpath="{.data.password}" | base64 -d; echo
-   ```
-
-4. Open `http://localhost:8080` in your browser and sign in with username `admin` and the retrieved password.
-5. If your Helm charts are hosted in a private Git repository, add your Git host key under **Settings > Repository Certificates and Known Hosts** and connect the repository under **Settings > Repositories > Connect Repo**.
-
-#### Step 2: Deploy HCL DX (`hcl-dx-deployment`)
+#### Step 1: Deploy HCL DX (`hcl-dx-deployment`)
 
 1. Create an Argo CD `Application` manifest named `dx-application.yaml` with `global.disableHelmLookupFunctions: true` and your environment's values:
 
@@ -311,6 +282,7 @@ The following steps use **Argo CD** as a reference example. The same Helm values
    ```
 
 3. In the Argo CD UI, open `dx-deployment` and click **Sync > Synchronize**.
+
 4. Wait for the application to reach **Synced** and **Healthy** status, and confirm all DX pods are running:
 
    ```bash
@@ -327,7 +299,7 @@ The following steps use **Argo CD** as a reference example. The same Helm values
 >   && kubectl delete pv "$PV" --ignore-not-found
 > ```
 
-#### Step 3: Deploy OpenSearch (`hcl-dx-search`)
+#### Step 2: Deploy OpenSearch (`hcl-dx-search`)
 
 Deploy OpenSearch as a separate `Application` after HCL DX is running and healthy.
 
@@ -429,8 +401,6 @@ Deploy OpenSearch as a separate `Application` after HCL DX is running and health
    kubectl logs -n dxns -l app=dx-search,component=search-middleware -f | grep -i "connected\|listening"
    ```
 
----
-
 ### Verifying Your GitOps Deployment
 
 After syncing both applications, run the following checks to confirm offline rendering and Secret preservation:
@@ -442,4 +412,5 @@ After syncing both applications, run the following checks to confirm offline ren
    ```
 
    Identical hashes before and after sync confirm your GitOps controller did not overwrite externally managed Secret data.
+
 2. **Verify reconciliation stability:** Trigger consecutive refreshes or syncs in your GitOps controller and confirm both applications remain **Synced** and **Healthy** with no diff on TLS or credential Secrets.
