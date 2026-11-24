@@ -1,24 +1,19 @@
 # Role blocks for resources
 
-Role blocks prevent inheritance and propagation through the resource hierarchy. This topic describes role blocks and provides examples of how role blocks affect resources.
-
-## Understanding role blocks
+Role blocks prevent inheritance and propagation through the resource hierarchy. This article describes role blocks and provides examples of how role blocks affect resources. 
 
 You can use two types of role blocks to control how parent resources affect child resources:
 
-- **Inheritance blocks**: Prevent specific child resources from acquiring role assignments from parent resources.
-- **Propagation blocks**: Prevent a parent resource from extending role assignments to all child resources.
+| | Inheritance block| Propagation block|
+|------------------|------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| **What it does**| Prevent specific child resources from acquiring role assignments from parent resources. | Prevent a parent resource from extending role assignments to all child resources.|
+| **Scope**| One specific child resource.| All child resources.|
+| **Applied to**| The child resource.| The parent resource.|
 
-Role blocks apply to specific resources. For example, the Market News page is the parent of the Europe Market News page and the USA Market News page. An inheritance block exists for the Editor role on the Europe Market News page. No inheritance block exist for the USA Market News page.
+Role blocks apply to a specific resource and a specific role. For example, the Market News page is the parent of the Europe Market News page and the USA Market News page. An inheritance block exists for the Editor role on the Europe Market News page only.
 
-- Users with the Editor role on the Market News page (`Editor@Market News page`) inherit the Editor role on the USA Market News page (`Editor@USA Market News page`).
-- Those users will not inherit the Editor role on the Europe Market News page.
-
-Role blocks apply to specific roles. For example, the inheritance block on the Europe Market News page applies only to the Editor role and prevents the page from acquiring any Editor role assignments from the Market News page. This will not affect other roles.
-
-- No inheritance block exist for the Manager role.
-- Users with the Manager role on the Market News page (`Manager@Market News page`) inherit the Manager role on the Europe Market News page (`Manager@Europe Market News page`).
-
+- **Specific resource:** Users with the Editor role on the Market News page (`Editor@Market News page`) inherit the Editor role on the USA Market News page (`Editor@USA Market News page`), but not on the Europe Market News page.
+- **Specific role:** The block doesn't affect other roles. Users with the Manager role on the Market News page (`Manager@Market News page`) still inherit the Manager role on the Europe Market News page (`Manager@Europe Market News page`).
 
 ## Creating and deleting role blocks
 
