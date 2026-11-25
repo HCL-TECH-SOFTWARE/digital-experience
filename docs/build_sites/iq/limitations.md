@@ -10,10 +10,10 @@ This page lists the known limitations of IQ.
 
 ### Conversation history
 
-- Conversation history is not available in the user interface.
-- Resetting a session or closing the interface permanently clears the active context. You cannot record or replay conversations in the chat window.
-- Exporting and reviewing previous conversations are not supported.
-- Enabling [cross-session memory](./installation/enable-rag.md) lets IQ retrieve relevant context from past conversations and inject it into a new session but does not restore the previous transcript in the user interface.
+- The user interface does not include a list of past conversations. You cannot browse or reopen earlier conversations.
+- Starting a new conversation permanently clears the current conversation. Closing the interface, refreshing the page, or logging out and back in does not clear it. You cannot record or replay conversations in the chat window. To keep conversations when the DX IQ pod restarts, configure a persistent database. For more information, refer to [Preparing the database](./installation/prepare-database.md).
+- Exporting and reviewing previous conversations are not supported in the user interface. If a persistent database is configured, you can query the database to debug past sessions.
+- Enabling [cross-session memory](./installation/enable-rag.md) lets DX IQ retrieve relevant context from the same user's past conversations and inject it into a new session, but it does not restore the previous transcript in the user interface.
 
 ### Localization
 

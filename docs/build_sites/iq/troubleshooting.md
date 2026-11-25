@@ -406,6 +406,12 @@ To apply these configurations during a troubleshooting session, update your `cus
     kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-mcp-server --tail=200
     ```
 
+### Reviewing past sessions
+
+If a persistent database is configured, DX IQ keeps closed conversations in the database. The user interface does not display them, but you can query the database to review past sessions while you investigate an issue. For information about configuring the database, refer to [Preparing the database](./installation/prepare-database.md).
+
+Without a persistent database, session data is stored in memory and is lost when the pod restarts.
+
 ## Contacting HCL Support
 
 If you encounter issues that cannot be resolved using these steps, open a ticket through the [HCL Support portal](https://support.hcl-software.com/csm){target="_blank"}.

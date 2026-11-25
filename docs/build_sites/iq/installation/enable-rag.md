@@ -1,6 +1,6 @@
 # Configuring cross-session memory
 
-This topic describes how to enable and configure cross-session memory for IQ. Enabling this feature allows IQ to store semantic chunks of past conversations in a vector database. When processing a query, IQ retrieves relevant context from the database and injects it into the system prompt so the model can reference information from previous sessions.
+This topic describes how to enable and configure cross-session memory for DX IQ. Enabling this feature allows DX IQ to store semantic chunks of past conversations in a vector database. When processing a query, DX IQ retrieves relevant context from the database and injects it into the system prompt so the model can reference information from the same user's previous sessions. Without cross-session memory, the model can use only the context of the active session.
 
 Cross-session memory is powered by Retrieval-Augmented Generation (RAG) and uses `pgvector`, a PostgreSQL extension, for vector storage. The PostgreSQL database used for IQ session persistence stores RAG chunks alongside your IQ data.
 

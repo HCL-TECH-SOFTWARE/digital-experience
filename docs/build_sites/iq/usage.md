@@ -60,14 +60,16 @@ Your message appears in the chat timeline immediately while a "Thinking..." indi
 
 **Contextual memory**
 
-IQ retains conversational context across an active session. You can ask consecutive follow-up questions without restating baseline definitions or background details, such as asking "What are its main features?" immediately after a prompt about HCL DX.
+DX IQ retains conversational context across an active session. You can ask consecutive follow-up questions without restating baseline definitions or background details, such as asking "What are its main features?" immediately after a prompt about HCL DX.
+
+Your conversation is kept when you close the interface, refresh the page, or log out and log back in. It is cleared only when you start a new conversation.
 
 **Resetting a session**
 
 To clear the active timeline and reset the memory context, select the **Start a new conversation** button in the header bar, and then select **Proceed**.
 
 !!! warning
-    This action permanently deletes the active conversation history. Chat history currently does not persist across sessions, so cleared conversations cannot be recovered.
+    This action clears the current conversation from the chat window. Because DX IQ does not include a list of past conversations, you cannot reopen it.
 
 If IQ is open in multiple windows or tabs, a warning message may briefly display in the secondary instances before resolving automatically.
 
