@@ -20,7 +20,7 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
-||||
+|Migrated|Configuration|[How to send emails using the WCM mail module](./configuration/sendEmailUsingWCMMailModule.md)|
 
 ## CF239
 
