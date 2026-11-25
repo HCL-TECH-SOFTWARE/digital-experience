@@ -1,4 +1,4 @@
-# Using DAM Indexing 
+# Using DAM Indexing
 
 This topic provides information about the indexing processes required to make Digital Asset Management (DAM) a data source for the DX Picker.
 
@@ -14,10 +14,10 @@ This process indexes all existing assets and revalidates stale indexes. You can 
 
     To start the reindexing process, trigger the `POST` endpoint named `/dx/api/dam/v1/reindex`.
 
-- [DXClient](../../../../extend_dx/development_tools/dxclient/index.md) 
- 
+- [DXClient](../../../../extend_dx/development_tools/dxclient/index.md)
+
     The following script is available in DXClient to trigger the reindexing process:
-    
+
     ```bash
     dxclient trigger-dam-reindex [options]
     ```
@@ -39,4 +39,4 @@ This process indexes all existing assets and revalidates stale indexes. You can 
 
 ## Live indexing
 
-Any changes or events related to DAM assets immediately trigger indexing. The live indexing process ensures that DAM indexes are updated in near real time. Asset creation, updates, and deletions are included in live indexing. 
+Any changes or events related to DAM assets immediately trigger indexing. The live indexing process ensures that DAM indexes are updated in near real time. Asset creation, updates, and deletions are included in live indexing.
