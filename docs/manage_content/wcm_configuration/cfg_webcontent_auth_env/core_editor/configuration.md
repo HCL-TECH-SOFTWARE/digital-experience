@@ -51,7 +51,7 @@ You can also use Core Editor as the RTE for in-place editing in Site Manager. Wh
 To set Core Editor as the in-place editor:
 
 === "Containers"
-    1. Set `coreEditor.default` to `true` in your Helm values. Refer to [Using Helm values](#enabling-core-editor) for the configuration reference.
+    1. Set `coreEditor.default` to `true` in your Helm values. This value also sets Core Editor as the default editor of the authoring portlet. Refer to [Using Helm values](#enabling-core-editor) for the configuration reference.
     2. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../deployment/install/container/helm_deployment/update_helm_deployment.md).
 
 === "On-Premises"
@@ -85,12 +85,11 @@ To hide Core Editor from the RTE dropdown:
     1. Set `core.editor.enabled` to `false` in the **WCM WCMConfigService** REP.
     2. Restart the Portal server.
 
-When Core Editor is disabled, Core Editor does not appear in the authoring portlet RTE dropdown. Any authoring portlet instances previously configured to use Core Editor revert to the platform default editor (Enhanced Editor on Liberty or WebEngine, and Advanced Editor on WebSphere or Core). Site Manager in-place editing falls back to the platform default editor if `inplaceEdit.defaultRichTextEditor` was set to `CoreEditor`.
+When Core Editor is disabled, Core Editor does not appear in the authoring portlet RTE dropdown. Any authoring portlet instances previously configured to use Core Editor revert to the default editor. This is the editor that `authoring.defaultRichTextEditor` names if its value is `TinyMCE` or `CKEditor`. Otherwise, it is the platform default (Enhanced Editor on Liberty or WebEngine, and Advanced Editor on WebSphere or Core). Site Manager in-place editing falls back to the platform default editor if `inplaceEdit.defaultRichTextEditor` was set to `CoreEditor`.
 
 ## Limitations
 
 - The settings in this topic apply to the WCM authoring portlet and to Site Manager. Content Composer always uses Core Editor and ignores them. For more information, refer to [Configuring Content Composer](configuring_applications.md#configuring-content-composer).
-- If `core.editor.enabled` is `false`, the default setting is ignored and the platform default editor is used.
 
 ???+ info "Related information"
     - [Configuring Core Editor for authoring applications](configuring_applications.md)

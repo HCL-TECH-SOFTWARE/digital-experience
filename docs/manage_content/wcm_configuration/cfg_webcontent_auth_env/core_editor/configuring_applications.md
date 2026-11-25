@@ -23,10 +23,10 @@ For information about how to select Core Editor as the rich text editor in the W
 - If a configuration file does not exist, the editor starts with its default settings, and nothing is logged. The editor requests only the file that the manifest lists for its application.
 - If a file is empty, contains a script error, or does not set `window.DxCoreEditorConfig`, the editor starts with its default settings and writes one warning to the browser console.
 - The browser loads the file once for each page. A change is applied when the page is reloaded. Use a hard reload if the browser cached the page. Editors that are already open are not changed. You do not need to restart the server.
-- The manifest lists a configuration file in `configFiles` with an integrity value. A file that changes after the manifest was read is not run, and the editor starts with its default settings.
+- The manifest lists a configuration file in `configFiles` with an integrity value. A file that changes after the manifest was read is not run. The result then follows `core.editor.plugins.on.load.failure`: with `block` (the default), the editor does not start, and with `degrade`, it starts with its default settings. Content Composer does not start the editor.
 - Settings that Core Editor does not recognize are ignored. Each one is reported once in the browser console as `Ignored in <file>: ...`, and the editor still starts.
 - Flags with the prefix `DEVenable` are for internal testing. They are ignored in a configuration file.
-- Anyone who can reach the Plugin Manifest Server can read a configuration file. Do not store secrets in it.
+- Anyone who can reach the Plugin Manifest Server can read a configuration file, unless `core.editor.plugins.requireAuth` is `true`. Do not store secrets in it.
 
 To add or change a configuration file, copy it into the plugin directory the same way as a plugin. For the steps, refer to [Deploy the plugin](plugins/creating_plugins.md#deploying-the-plugin). To return to the default settings, remove the file and reload the page.
 
@@ -58,8 +58,8 @@ Use `props` to show or hide the built-in controls of Core Editor. Set a flag to 
 | `enableBold` | Bold | On | On |
 | `enableBulletList` | Bullet list | On | On |
 | `enableClearFormatting` | Clear formatting | On | On |
-| `enableEmoji` | Emoji | On | On |
-| `enableEmojiDialog` | Emoji dialog | On | On |
+| `enableEmoji` | Emoji support (shortcodes and emoji rendering) | On | On |
+| `enableEmojiDialog` | Emoji picker in the toolbar. When it is on, it also turns on emoji support. | On | On |
 | `enableFindAndReplace` | Find and replace | On | On |
 | `enableFontColor` | Font color | On, if the `font-color` plugin is not loaded | On, if the `font-color` plugin is not loaded |
 | `enableFontFamily` | Font family | On | On |
@@ -81,13 +81,13 @@ Use `props` to show or hide the built-in controls of Core Editor. Set a flag to 
 | `enableSuperscript` | Superscript | On | On |
 | `enableTextAlign` | Text alignment | On | On |
 | `enableTextStyle` | Text style | On | On |
-| `enableToolbarOverflow` | Toolbar overflow menu. A responsive toolbar moves buttons that do not fit into this menu. | Not set by the product. The default of the editor applies. | Not set by the product. The default of the editor applies. |
+| `enableToolbarOverflow` | Toolbar overflow menu. A responsive toolbar moves buttons that do not fit into this menu. | Off | Off |
 | `enableUnderline` | Underline | On | On |
 | `enableUndoRedo` | Undo and redo | On | On |
 
-The defaults are the values that the application sets when no configuration file exists. The same flags apply in every application. Only the starting defaults differ.
+The defaults are the values that the application sets when no configuration file exists. The same flags apply in every application. Only the starting defaults differ. Content Composer uses the same defaults as the WCM authoring portlet.
 
-The following settings cannot be changed in a configuration file: `id`, `content`, `readOnly`, `locale`, `onUpdate`, `placeholderText`, `setApi`, and `enableLinkDialog`. The application sets them.
+The settings that the application sets itself, for example `id`, `content`, `readOnly`, and `locale`, cannot be changed in a configuration file. They are reported as ignored.
 
 #### Additional settings (`props.featureConfig`)
 
@@ -99,9 +99,9 @@ You can use `props.featureConfig` to add behavior to the editor:
 | `eventHandlers` | An object of functions. The supported names are `onContentEditableFocus`, `onContentEditableBlur`, `onContentEditableKeydown`, `onContentEditableKeyup`, `onToolbarKeydown`, `onToolbarKeyup`, `onToolbarFocus`, and `onToolbarBlur`. Your function runs after the handler of the editor with the same name. If your function throws an error, the error is logged and the handler of the editor is not affected. |
 | `emoji` | An object with `includeGroups`, `includeShortcodes`, `excludesGroups`, and `excludesShortcodes`. It replaces the value of the editor. |
 | `image` | An object with `uploadImage`, `allowedTypes`, `maxUploadSizeBytes`, and `allowBase64`. It replaces the value of the editor. |
-| `link` | An object with `actions`, a list of `{ onToolbarActionClick, toolbarIcon, toolbarIconLabel, overridesDefault }`. Each action needs an `onToolbarActionClick` function. The link handling of the editor stays in place. |
+| `link` | An object with `actions`, a list of `{ onToolbarActionClick, toolbarIconLabel, toolbarIconSrc, overridesDefault }`. Each action needs an `onToolbarActionClick` function and a non-empty `toolbarIconLabel`, otherwise the editor ignores it. Only the first action with `overridesDefault: true` replaces the default link button. The link handling of the editor stays in place. |
 
-The keys `clearFormatting`, `table`, `plugins`, and `customActions` are not applied. They belong to the editor and are reported and ignored.
+The keys `clearFormatting`, `table`, `plugins`, and `customActions` are set by the application and cannot be changed. They are reported and ignored.
 
 ### Load or exclude plugins (`plugins`)
 
@@ -119,6 +119,7 @@ Use `plugins` to control which plugins are used. A plugin file can contain sever
 - The values must be lists of strings. Anything else is ignored and reported.
 - Without `plugins`, every plugin in the plugin directory is loaded.
 - Do not use `include` unless you list every plugin that you want to keep.
+- Excluding a plugin also removes the markup that the plugin supports from existing content the next time that the content is edited and saved.
 
 #### Settings for plugins (`plugins.settings`)
 
@@ -139,15 +140,12 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-The following file hides the built-in **Font size** control in Site Manager and excludes no plugins:
+The following file, `core-editor-config-inplace.js`, hides the built-in **Font size** control in Site Manager:
 
 ```javascript
 window.DxCoreEditorConfig = {
   props: {
     enableFontSize: false
-  },
-  plugins: {
-    exclude: []
   }
 };
 ```
@@ -169,14 +167,14 @@ window.DxCoreEditorConfig = {
 - **Select the editor:** Select Core Editor in the portlet settings, or set `authoring.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Configuring Core Editor](configuration.md).
 - **Configuration file:** `core-editor-config-authoring.js`.
 - **Loading failure:** If the manifest, the configuration file, or a plugin cannot be loaded, the value of `core.editor.plugins.on.load.failure` applies. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md#when-the-plugin-manifest-server-is-not-available).
-- **Hide fonts/size/color:** In a rich text field whose authoring template has **Hide fonts/size/color** selected, Core Editor does not show Text style, Font family, Font size, Font color, and Background color. The configuration file cannot show them again for that field. The setting does not change other fields. To find the setting, open the authoring template, go to the **Default Content** tab, select the small page icon next to the field name, and then select **Rich Text field properties > Hide fonts/size/color**.
+- **Use stylesheet, hide fonts/size/color:** In a rich text field whose authoring template has this option selected, Core Editor does not show Formatting style, Font family, Font size, Font color, and Background color, and the `font-color` and `background-color` plugins are not used. The configuration file cannot show them again for that field. The option does not change other fields. For the option, refer to [Authoring template fields](../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md).
 
 ## Configuring Site Manager
 
 - **Select the editor:** Set `inplaceEdit.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Configuring Core Editor](configuration.md).
 - **Configuration file:** `core-editor-config-inplace.js`.
 - **Loading failure:** The value of `core.editor.plugins.on.load.failure` applies, as in the authoring portlet.
-- **Hide fonts/size/color:** This setting of an authoring template is not applied in Site Manager. The formatting controls are always available.
+- **Use stylesheet, hide fonts/size/color:** This option of an authoring template is not applied in Site Manager. The formatting controls are always available.
 
 ## Configuring Content Composer
 
@@ -185,10 +183,10 @@ window.DxCoreEditorConfig = {
 - **Configuration file:** `core-editor-config-cc.js`.
 - **Loading failure:** Content Composer does not use `core.editor.plugins.on.load.failure`. If the Plugin Manifest Server, the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The field shows an error message that contains the URL of the manifest, and the stored value is not changed. This also applies to read-only editors. If `core.editor.enabled` is `false` or the Plugin Manifest Server is not installed, every rich text field in Content Composer shows this error.
 - **Rules that a configuration file cannot change:** Content Composer applies the following rules after it reads the configuration file.
-    - For an element with **Hide fonts/size/color** selected (Style driven), the controls for font family, font size, font color, background color, and formatting style are off, and the `font-color` and `background-color` plugins are not used.
-    - If **Disable source** is selected for an element, the `code-view` plugin is not used.
+    - For an element with **Hide font/size/color** selected (Style driven), the controls for font family, font size, font color, background color, and formatting style are off, and the `font-color` and `background-color` plugins are not used.
+    - If **Disable Source Mode** is selected for an element, the `code-view` plugin is not used.
     - A read-only editor does not use the `word-count` plugin.
-- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` open dialogs of HCL DX. Content Composer offers each plugin only when it can open the matching dialog. A plugin whose dialog is not available is left out of the toolbar, so there is no button that does nothing. These dialogs need Content Composer to run in the portal page (portlet mode), on the same origin as the portal.
+- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` open dialogs of HCL DX. Content Composer offers each plugin only when it can open the matching dialog. A plugin whose dialog is not available is left out of the toolbar, so there is no button that does nothing. `wcm-link` and `wcm-tag` are offered when the Web Content Authoring page of the portal can be opened. `wcm-image` is offered when the **Insert Image** dialog of that page can be opened, or else when the media library (DAM) is enabled. `wcm-remote-doc-link` is offered when the portal provides the remote document dialog. Content Composer must run on the same origin as the portal.
 - **Image upload:** Image upload is off in Content Composer.
 
 !!! note
@@ -209,7 +207,7 @@ window.DxCoreEditorConfig = {
 | `core.editor.plugins.on.load.failure` applies | Yes | Yes | No. The editor does not start if loading fails. |
 | `enableFullscreen` default | On | Off | On |
 | `enablePlaceholder` default | On | Off | On |
-| **Hide fonts/size/color** applies | Yes | No | Yes |
+| Style-driven setting applies | Yes | No | Yes |
 
 ## Limitations
 
@@ -217,7 +215,7 @@ window.DxCoreEditorConfig = {
 - You cannot modify the toolbar layout, button order, or editor appearance through configuration. You can show or hide built-in controls with `props`, and you can load or exclude plugins with `plugins`.
 - Only the flags in the table of [Show or hide controls](#show-or-hide-controls-props) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
 - A configuration file is served to the browser. Settings are client-side configuration and not a security boundary. Do not store secrets in a configuration file.
-- In Content Composer, a configuration file cannot override the rules for **Hide fonts/size/color**, **Disable source**, and read-only editors. For the loading failure behavior and for image upload, refer to [Configuring Content Composer](#configuring-content-composer).
+- In Content Composer, a configuration file cannot override the rules for **Hide font/size/color**, **Disable Source Mode**, and read-only editors. For the loading failure behavior and for image upload, refer to [Configuring Content Composer](#configuring-content-composer).
 
 ???+ info "Related information"
     - [Overview of Core Editor](index.md)

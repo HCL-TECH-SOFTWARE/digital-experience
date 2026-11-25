@@ -8,13 +8,19 @@ Core Editor includes a set of plugins that add editing features. The plugins are
 
 Plugins are identified by their name, for example `table`. Use this name in the `plugins.include` and `plugins.exclude` settings.
 
+## Locating the plugins in the toolbar
+
+In the following image, a blue box and a label mark the toolbar button of each plugin that is included with Core Editor. The label is the name of the plugin. The buttons without a box are built-in features of Core Editor. The image shows the toolbar with the `page-embed` plugin enabled. This plugin is disabled until an administrator enables it. The plugins `edit-image`, `word-count`, `power-paste`, and `block-cursors` have no toolbar button, so they are not in the image. The buttons that an application shows depend on the plugins that are available in it and on the `plugins` setting of its configuration file.
+
+![Core Editor toolbar with a blue box and the plugin name at the button of each plugin that is included with Core Editor](../../../../../images/hcl_core_editor_toolbar_plugins.png){ width="1000" }
+
 ## Availability in the applications
 
 | Application | Availability of the plugins |
 |-------------|-----------------------------|
 | WCM authoring portlet | The plugins are available. The WCM plugins use functions of the authoring page. |
 | Site Manager | The plugins are available. The WCM plugins use functions of the page. |
-| Content Composer | The plugins are available, with the following exceptions. Content Composer offers a WCM plugin only when it can open the matching dialog. A read-only editor does not use `word-count`. If **Disable source** is selected for an element, `code-view` is not used. For an element with **Hide fonts/size/color** selected, `font-color` and `background-color` are not used. |
+| Content Composer | The plugins are available, with the following exceptions. Content Composer offers a WCM plugin only when it can open the matching dialog. A read-only editor does not use `word-count`. If **Disable Source Mode** is selected for an element, `code-view` is not used. For an element with **Hide font/size/color** selected, `font-color` and `background-color` are not used. |
 | Presentation Designer | The plugins are loaded and filtered in the same way as in the other applications. The configuration file is `core-editor-config-presentation.js`. |
 
 ## Plugin settings
@@ -49,12 +55,12 @@ The WCM plugins connect Core Editor with the dialogs and pickers of HCL Web Cont
 Inserts an image with the WCM image picker, which gives access to WCM libraries and to Digital Asset Management (DAM).
 
 - The plugin marks WCM images with the attribute `data-wcm-image="true"`. It also recognizes images that were inserted with the `wcmsrc` attribute.
-- The toolbar button is active only when a WCM image is selected. The plugin cannot edit a selected image that is not a WCM image.
+- The toolbar button appears pressed when a WCM image is selected. It is disabled when a selected image is not a WCM image, and the plugin cannot edit that image.
 - In Content Composer, the button opens the **Insert Image** dialog of HCL DX, or the media library when only DAM is available. Content Composer offers the plugin only when one of them can be opened.
 
 ### ![wcm-link toolbar icon](../../../../../images/core_editor_icon_wcm_link.png){ width="24" style="vertical-align: middle;" } wcm-link
 
-Inserts or edits a link with the WCM link picker. The picker can create links to managed content, component reference links, and other WCM-specific link types. The toolbar button is active when the cursor is in a link.
+Inserts or edits a link with the WCM link picker. The picker can create links to managed content, component reference links, and other WCM-specific link types. The toolbar button is active when the cursor is in a link. Ctrl+click (Cmd+click on macOS) on a link opens it in a new tab. Only `http`, `https`, `mailto`, and `tel` links open.
 
 When this plugin is loaded, the built-in link dialog of Core Editor is not used, so that authors have one link button.
 
@@ -74,7 +80,7 @@ Edits the selected image. The plugin has no toolbar button of its own and no set
 
 - **Crop, resize, rotate, flip, brightness, contrast, and invert:** These edits are stored as short CSS in the image and are rebuilt when the content is loaded. The image file is not changed, an image from a WCM library stays linked, and the edits work for every image, including SVG images, animated images, and images from other sites.
 - **Sharpen, color levels, and gamma:** These edits change the pixels. The plugin saves the result as an embedded `data:` image. JPEG and WebP images keep their format, and other images become PNG. The edits are not available for SVG images, animated images, and images whose pixels cannot be read, such as images from another site without CORS headers or the DX image proxy. A pixel edit replaces a WCM library image with an embedded copy of the image.
-- WCM rejects an `<img>` attribute that is longer than 250 bytes. The plugin keeps the CSS short, and it refuses an edit that would still be too long and shows a message.
+- WCM does not accept an image edit or style attribute that is longer than 250 bytes. The plugin keeps the CSS short, and it refuses an edit that would still be too long and shows a message.
 - Crop is not available for an SVG image that has no width and height.
 
 ## Tables
@@ -98,13 +104,13 @@ The plugin has the following setting:
 
 ### ![code-view toolbar icon](../../../../../images/core_editor_icon_code_view.png){ width="24" style="vertical-align: middle;" } code-view
 
-Opens the **Source Code** dialog, in which authors view and replace the HTML of the content. The dialog warns about markup that Core Editor does not save as written. In Content Composer, the plugin is not used when **Disable source** is selected for an element.
+Opens the **Source Code** dialog, in which authors view and replace the HTML of the content. The dialog warns about markup that Core Editor does not save as written. In Content Composer, the plugin is not used when **Disable Source Mode** is selected for an element.
 
 The plugin has the following settings:
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `width` | Number | Medium dialog width | The width of the dialog in pixels. The value must be from 480 to 1600. A value outside this range is ignored. |
+| `width` | Number | Default dialog width | The width of the dialog in pixels. The value must be from 480 to 1600. A value outside this range is ignored. |
 | `height` | Number | 400 px editor height | The height of the dialog in pixels. The value must be from 160 to 1200. A value outside this range is ignored. |
 
 ### ![code-block toolbar icon](../../../../../images/core_editor_icon_code_block.png){ width="24" style="vertical-align: middle;" } code-block
@@ -125,7 +131,6 @@ Marks the selected text as `<code>`. Bold text, links, and colors that authors c
 - The keyboard shortcut is Ctrl+E (Cmd+E on macOS). Typing continues in the code until the author switches it off or moves the cursor into text that is not marked.
 - The action is not available in a code block.
 - Backticks stay as text, and `<kbd>` and `<tt>` elements are pasted as plain text.
-- Browsers do not announce inline code by default, and the plugin sets no additional role.
 
 ### ![code-authoring-styles toolbar icon](../../../../../images/core_editor_icon_code_authoring_styles.png){ width="24" style="vertical-align: middle;" } code-authoring-styles
 
@@ -135,7 +140,7 @@ The plugin has the following setting:
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `enabled` | Boolean | `true` | If `false`, the styles are not applied. |
+| `enabled` | Boolean | `true` | If `false`, the styles are off when the editor opens. Authors can switch them on with the toolbar button. |
 
 ## Insert
 
@@ -150,11 +155,11 @@ Inserts an expandable section that uses the native `<details>` and `<summary>` e
 
 ### ![anchor toolbar icon](../../../../../images/core_editor_icon_anchor.png){ width="24" style="vertical-align: middle;" } anchor
 
-Inserts a named anchor, or wraps the selected content in one. The plugin checks the ID of the anchor.
+Inserts a named anchor at the cursor, or wraps the selected text in one when the selection is in a single block. The ID must start with a letter and can contain only letters, digits, hyphens (-), colons (:), periods (.), and underscores (_).
 
 ### ![media toolbar icon](../../../../../images/core_editor_icon_media.png){ width="24" style="vertical-align: middle;" } media
 
-Inserts video or audio.
+Inserts a video or audio file from a URL. The dialog asks for the media type, the source URL, a poster image URL (video only), and the options **Autoplay**, **Loop**, and **Muted**. The playback controls are always shown. Files are not uploaded.
 
 ### ![page-embed toolbar icon](../../../../../images/core_editor_icon_page_embed.png){ width="24" style="vertical-align: middle;" } page-embed
 
@@ -190,15 +195,15 @@ window.DxCoreEditorConfig = {
 The source policies follow these rules:
 
 - **Host:** A host is an exact host name or a pattern such as `*.example.com`, with an optional port from 1 to 65535. Hosts are matched case-insensitively. A wildcard matches subdomains at any depth, but not `example.com` itself. A pattern without a port matches only the default port of the protocol. If several patterns match, the most specific pattern is used. A host that is not listed is denied.
-- **Wildcards:** A wildcard host trusts every matching subdomain, including subdomains that other parties control. Prefer explicit hosts unless you trust all matching subdomains. Do not allow a host that has the same origin as a delivery page.
+- **Wildcards:** A wildcard host trusts every matching subdomain, including subdomains that other parties control. Prefer explicit hosts unless you trust all matching subdomains. Do not allow a host that has the same origin as a delivery page, because a frame that has the same origin as the page that shows it can remove its own sandbox.
 - **Permissions:** No host receives permissions by default. The supported permissions are `fullscreen`, `autoplay`, `clipboard-write`, `encrypted-media`, `picture-in-picture`, `accelerometer`, `gyroscope`, and `web-share`.
 - **Referrer policy:** The supported values are `no-referrer`, `strict-origin`, and `strict-origin-when-cross-origin`. The default is `no-referrer`. For YouTube, use a separate entry for `www.youtube.com` with `referrerPolicy: 'strict-origin-when-cross-origin'`, because the YouTube player can report a configuration error when no referrer is sent. `youtube-nocookie.com` is a different host and needs its own entry. Check the playback on your system.
 
 The plugin behaves as follows:
 
-- **Dialog:** The **Page URL or embed code** field accepts a URL or one `<iframe>` snippet. Only the `src`, `title`, `width`, and `height` attributes of the snippet are used. A title is required. If the height is empty, it is 360 pixels. If the width is empty, the embed uses the available width of the editor.
+- **Dialog:** The **Page URL or embed code** field accepts a URL or one `<iframe>` snippet. Only the `src`, `title`, `width`, and `height` attributes of the snippet are used. A title is required. If the height is empty, the editor shows the embed 360 pixels high, but no height is saved. If the width is empty, the editor uses the available width of the editor, and no width is saved. Enter a width and a height if the embed needs a fixed size on the delivery page.
 - **Permissions and referrer policy:** They come only from the settings of the administrator. Authored `sandbox`, `allow`, `referrerpolicy`, `loading`, and `allowfullscreen` values are not applied to the live frame.
-- **Saved content:** An embed is saved with a `sandbox`, `referrerpolicy`, and `allow` attribute that are derived from the matching source policy, and with `loading="lazy"`. If you change a policy, the saved content keeps the old values until the content is saved again.
+- **Saved content:** An embed is saved with `loading="lazy"`, a `referrerpolicy` from the matching source policy (default `no-referrer`), and an `allow` attribute that lists the permissions of that policy, if it lists any. The `sandbox` attribute is fixed: `allow-scripts allow-popups`, plus `allow-same-origin` only when the embedded page is on a different origin than the authoring page. If you change a policy, the saved content keeps the old values until the content is saved again.
 - **Existing iframes:** An `<iframe>` that already exists in content is kept and saved as it was. In the editor, it is shown as an inactive placeholder until an author saves an allowed URL and a title in the dialog.
 - **Pasted iframes:** An `<iframe>` that is pasted from another source is checked against the current settings and removed if it is not allowed. The author sees a notice without the URL.
 - **Content security policy:** The allowed sources are applied in the browser of the author. They are not enforced on the server. Allow each source in the `frame-src` directive of the content security policy of the authoring pages and of the delivery pages. The target site must also allow framing through its `frame-ancestors` policy. The plugin does not change the content security policy and does not detect whether the target site refuses to be framed. If `frame-src` blocks an embed, the editor shows a generic notice.
@@ -215,11 +220,11 @@ The plugin has the following setting:
 
 ### ![charmap toolbar icon](../../../../../images/core_editor_icon_charmap.png){ width="24" style="vertical-align: middle;" } charmap
 
-Inserts special characters from a searchable list. The list includes the characters that were used recently. The names of the characters are in English, so that the search is consistent.
+Inserts special characters from a searchable list. The list includes the characters that were used recently, which are stored in the browser of the author. The names of the characters are in English, so that the search is consistent.
 
 ### ![nonbreaking toolbar icon](../../../../../images/core_editor_icon_nonbreaking.png){ width="24" style="vertical-align: middle;" } nonbreaking
 
-Inserts a non-breaking space at the cursor, in a form that is compatible with TinyMCE.
+Inserts a non-breaking space at the cursor. The space is saved in the same markup as in the Enhanced Editor (`<span class="mce-nbsp-wrap" contenteditable="false">`), so existing content is kept.
 
 The plugin has the following setting:
 
@@ -268,7 +273,7 @@ Changes the selected text to upper case, lower case, title case, or sentence cas
 
 ### ![format-painter toolbar icon](../../../../../images/core_editor_icon_format_painter.png){ width="24" style="vertical-align: middle;" } format-painter
 
-Copies the formatting of one text and applies it to another. The toolbar button shows when the format painter is armed.
+Copies the character formatting, such as bold, italic, color, and font, of the selected text or of the cursor position. While the toolbar button is pressed, every text that the author selects gets this formatting. Select the button again to stop. Block formatting such as headings, lists, and alignment is not copied.
 
 ## Paragraphs and lists
 
@@ -284,12 +289,12 @@ Toggles the text direction of a block, for example for right-to-left languages. 
 
 ### ![markdown toolbar icon](../../../../../images/core_editor_icon_markdown.png){ width="24" style="vertical-align: middle;" } markdown
 
-Opens one dialog to copy content as Markdown and to paste Markdown. The syntax follows GitHub Flavored Markdown 0.29-gfm.
+Opens one dialog to copy content as Markdown and to paste Markdown. The dialog supports GitHub Flavored Markdown.
 
 - **Copy:** If content is selected, the dialog is filled with the selection as Markdown. Authors copy the Markdown with a button. Formatting that Markdown cannot express is dropped, for example underline, subscript, superscript, color, background color, font family, font size, line height, alignment, and indent.
 - **Paste:** Authors paste Markdown into the dialog or read it from the clipboard with a button. If the clipboard cannot be read, they paste into the text box. The Markdown is converted to HTML that Core Editor supports. A warning appears when the conversion removes or changes content.
-- **Supported syntax:** Paragraphs and line breaks, headings, thematic breaks, block quotes, ordered and unordered lists, fenced and indented code blocks (a code block needs the `code-block` plugin), tables, emphasis, strong emphasis, strikethrough, links, images, inline code (needs the `inline-code` plugin), and backslash escapes.
-- **Not supported:** Raw HTML is escaped and shown as text. Task lists become text (`[ ]` or `[x]`), not checkboxes. Footnotes, math, and emoji shortcodes are shown as text. Table cells are flattened to inline content, and the alignment is ignored.
+- **Supported syntax:** Paragraphs and line breaks (two trailing spaces or a backslash at the end of a line; a single new line becomes a space), headings, thematic breaks, block quotes, ordered and unordered lists, fenced and indented code blocks (a code block needs the `code-block` plugin), tables, emphasis, strong emphasis, strikethrough, links, autolinks, images, inline code (needs the `inline-code` plugin), and backslash escapes.
+- **Not supported:** Raw HTML is escaped and shown as text. Task lists become text (`[ ]` or `[x]`), not checkboxes. Footnotes, math, and emoji shortcodes are shown as text. Table cells are flattened to inline content, and the alignment is ignored. A YAML front matter block at the start is removed, and a warning is shown.
 - **Security:** `javascript:` URLs and non-image `data:` URLs are removed.
 
 ### ![spellcheck toolbar icon](../../../../../images/core_editor_icon_spellcheck.png){ width="24" style="vertical-align: middle;" } spellcheck
@@ -310,7 +315,7 @@ Checks the content in the live editor against a subset of WCAG 2.2 AA. Manual re
 - **Locate**, **Next**, and **Previous** focus the finding in the editor.
 - To close the panel, select **Close** or press Escape in the panel. Focus returns to the toolbar button. The button opens the panel again at the current finding.
 - The checker tests the contrast of text against its own background color and inherited background colors, including dark backgrounds. It also checks links that are distinguished by color alone. Text over a background image is marked for manual review.
-- The panel can be moved with the keyboard or by dragging. There is no single-pointer alternative to dragging, so the panel does not meet Dragging Movements (WCAG 2.5.7).
+- The panel can be moved with the arrow keys or by dragging.
 - The contrast of non-text elements (WCAG 1.4.11) is not checked. The check for vague link text uses English phrases and can miss or misidentify links in other languages.
 
 The plugin has the following setting:
@@ -347,7 +352,7 @@ Shows the keyboard shortcuts of the editor in a dialog. If the page provides a C
 
 ### word-count
 
-Shows the word count below the editor. The plugin has no toolbar button and no settings. The count separates blocks and uses Unicode word segmentation. Hyphenated words are joined within groups of letters only or digits only. The count differs from the word count of the Enhanced Editor for Chinese, Japanese, and Thai text, because it uses dictionaries for these languages, and it does not count emoji.
+Shows the number of words below the editor. The plugin has no toolbar button and no settings. Hyphenated words such as `well-known` count as one word. URLs and email addresses count as one word. Emoji are not counted. For Chinese, Japanese, and Thai text, the count can differ from the Enhanced Editor. In a browser without word segmentation support, words are counted by spaces.
 
 ### power-paste
 
@@ -363,14 +368,8 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
 - Only the plugins that are listed in [Plugin settings](#plugin-settings) have settings. Settings accept only plain data, within the limits that are described there. They are applied in the browser of the author and are not a security boundary. Do not store secrets in them.
 - The WCM plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` call a function of the page. If the page does not provide the function, the button does nothing. Content Composer offers a WCM plugin only when it can open the matching dialog.
 - A dedicated spell check service (such as TinyMCEServices for the Enhanced Editor) is not included. Browser-native spell checking is supported, and the `spellcheck` plugin switches it on or off.
-- Pixel edits of an image (sharpen, color levels, and gamma) replace a WCM library image with an embedded copy of the image. They are not available for SVG images, animated images, and images whose pixels cannot be read. WCM rejects an `<img>` attribute that is longer than 250 bytes, so an image edit that would exceed this limit is refused.
-- The `page-embed` plugin is disabled until an administrator configures the allowed sources. The sources are enforced in the browser of the author and not on the server. You must also allow them in the content security policy of the authoring pages and the delivery pages.
-- A code block cannot be created in a list or a block quote, and it has no syntax highlighting.
-- The `markdown` plugin does not support task lists, raw HTML, footnotes, math, and emoji shortcodes. Copying content as Markdown drops formatting that Markdown cannot express.
-- The accessibility checker checks only a subset of WCAG 2.2 AA, and manual review is still required. For details, refer to [accessibility-checker](#accessibility-checker).
-- The word count differs from the word count of the Enhanced Editor for Chinese, Japanese, and Thai text, and it does not count emoji.
 - Plugin labels, dialogs, messages, and accessible names are provided in English unless a translation is available. Missing messages use English text. Right-to-left languages set the matching direction in the plugin dialogs. Host editor controls are not translated by the plugins.
-- The starter text of the accordion is available in English only.
+- Limitations that apply to one plugin are described in the section of that plugin, for example [edit-image](#edit-image), [page-embed](#page-embed), [code-block](#code-block), [markdown](#markdown), [accessibility-checker](#accessibility-checker), and [word-count](#word-count).
 
 ???+ info "Related information"
     - [Overview of Core Editor](../index.md)

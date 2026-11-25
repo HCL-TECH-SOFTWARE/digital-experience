@@ -15,10 +15,10 @@ Core Editor is available in the following applications:
 
 Many of the features that are described in this topic are provided by plugins. The plugins and the configuration files are served to the editors by the Plugin Manifest Server. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md).
 
-!!! warning
-    Opening and saving rich text elements or rich text components that were originally created using another editor (Enhanced or Advanced) in Core Editor will transform the saved markup, even if no visible changes are made. HTML elements and styling that Core Editor does not support, or that need a plugin that is not loaded (such as tables, images, iframes, and custom markup), may be removed.
+!!! warning "Content can change when it is opened in Core Editor"
+    Content that does not match the editor schema is removed when the content is loaded or saved. Opening and saving a rich text element or a rich text component that was created with another editor (Enhanced or Advanced) in Core Editor therefore transforms the saved markup, even if no visible changes are made.
 
-    It is recommended to use Core Editor only for new content. For existing content, review the [Limitations](#limitations) and [Content security](#content-security) sections before switching editors to avoid unintended markup and styling changes.
+    Use Core Editor only for new content. Before you switch editors for existing content, read [Content security](#content-security) and the [Limitations](#limitations).
 
 ## Using Core Editor in the WCM authoring portlet
 
@@ -76,7 +76,7 @@ Core Editor includes the following plugins. The plugins are loaded from the Plug
 | `accordion` | Inserts an expandable section that uses the `details` and `summary` elements. |
 | `anchor` | Inserts a named anchor or wraps content in one. |
 | `media` | Inserts video or audio. |
-| `page-embed` | Embeds a page in an `iframe`. |
+| `page-embed` | Embeds a page in an `iframe`. Disabled until an administrator enables it. |
 | `insertdatetime` | Inserts the date or time in a format that the author selects. |
 | `charmap` | Inserts special characters from a searchable list that includes recently used characters. |
 | `nonbreaking` | Inserts a non-breaking space. |
@@ -103,10 +103,15 @@ Some plugins are not available in every application. For example, Content Compos
 
 ## Content security
 
-Core Editor enforces content security through its schema-based architecture. Only HTML elements and attributes that correspond to registered editor extensions, including the extensions of the plugins that are loaded, are accepted. Content that does not match the editor schema is removed when the content is loaded or saved.
+Core Editor keeps only the HTML elements and attributes that match its schema, including the extensions of the plugins that are loaded. This cleaning runs in the browser of the author. It is not a substitute for server-side validation, and content that is never opened in the editor is not changed.
+
+!!! danger "Content that does not match the editor schema is removed when the content is loaded or saved"
+    Core Editor keeps only the HTML elements and attributes that its schema and the loaded plugins support. It removes everything else, and the removed markup is not restored when the content is saved. Removed content can include tables (which need the `table` plugin), iframes (which need the `page-embed` plugin), custom markup, and styling that other editors allow.
+
+    Before you use Core Editor for existing content, or exclude a plugin with `plugins.exclude`, check the content that is affected. Use Core Editor only for new content, unless you tested the existing content in it.
 
 - **Pasted content:** The `power-paste` plugin removes Office-specific markup, event handlers, and JavaScript URLs from content that is pasted from Microsoft Word and Excel. When authors paste Markdown in the Markdown dialog, raw HTML is escaped, and `javascript:` and non-image `data:` URLs are removed.
-- **iframes:** An `<iframe>` element cannot be created in Core Editor unless an administrator enables the `page-embed` plugin and lists the allowed source hosts in the configuration file of the application. By default, only HTTPS addresses are allowed, and hosts that are not listed are denied. An `<iframe>` that already exists in content is kept, and an `<iframe>` that is pasted from another source is removed if it is not allowed. For the settings, refer to [page-embed](plugins/index.md#page-embed).
+- **iframes:** An `<iframe>` element cannot be created in Core Editor unless an administrator enables the `page-embed` plugin and lists the allowed source hosts in the configuration file of the application. By default, only HTTPS addresses are allowed, and hosts that are not listed are denied. While the `page-embed` plugin is loaded, an `<iframe>` that already exists in content is kept unchanged. If you exclude `page-embed`, existing iframes are removed when the content is edited and saved. An `<iframe>` that is pasted from another source is removed if it is not allowed. For the settings, refer to [page-embed](plugins/index.md#page-embed).
 - **Policy is not enforcement:** The allowed sources are enforced in the browser of the author. They are not enforced on the server. Allow each source in the `frame-src` directive of the content security policy of the authoring pages and of the delivery pages, and validate content on the server if you need an enforcement boundary.
 
 ## Limitations
