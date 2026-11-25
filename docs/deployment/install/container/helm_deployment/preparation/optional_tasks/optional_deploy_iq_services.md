@@ -1,50 +1,50 @@
-# Deploying IQ services
+# Deploying DX IQ services
 
-This section provides step-by-step instructions for deploying the IQ backend servers, IQ Integrator and IQ Model Context Protocol (MCP) Server, alongside an existing container-based HCL Digital Experience (DX) deployment. For a complete overview of IQ capabilities, architecture, and concepts, refer to the [IQ documentation](../../../../../../build_sites/iq/index.md).
+This section provides step-by-step instructions for deploying the HCL Digital Experience (DX) IQ backend servers, DX IQ Integrator and DX IQ Model Context Protocol (MCP) Server, alongside an existing container-based DX deployment. For a complete overview of DX IQ capabilities, architecture, and concepts, refer to the [DX IQ documentation](../../../../../../build_sites/iq/index.md).
 
 !!! note
     - Database and license configurations are optional during initial setup, but recommended for production.
-    - This procedure deploys the IQ services with persistence disabled (`database.enabled: false`) and uses a static LiteLLM key if configured.
+    - This procedure deploys the DX IQ services with persistence disabled (`database.enabled: false`) and uses a static LiteLLM key if configured.
 
 ## Prerequisites
 
-- Before installing the IQ backend server, deploy the LiteLLM service to configure the required proxy models (`iq-general-purpose` and `iq-summary`). For more information, refer to [Deploying LiteLLM](../../../../../../build_sites/iq/installation/deploy-litellm.md).
-- If MCP Server HTTPS is enabled, create a TLS Secret in the target namespace before installing the IQ chart. For more information, refer to [Enabling HTTPS for the MCP Server](../../../../../../build_sites/iq/installation/configuring-mcp.md#enabling-https-for-the-mcp-server).
+- Before installing the DX IQ backend server, deploy the LiteLLM service to configure the required proxy models (`iq-general-purpose` and `iq-summary`). For more information, refer to [Deploying LiteLLM](../../../../../../build_sites/iq/installation/deploy-litellm.md).
+- If MCP Server HTTPS is enabled, create a TLS Secret in the target namespace before installing the DX IQ chart. For more information, refer to [Enabling HTTPS for the MCP Server](../../../../../../build_sites/iq/installation/configuring-mcp.md#enabling-https-for-the-mcp-server).
 
-## Understanding IQ services
+## Understanding DX IQ services
 
-Installing IQ requires two core components: the IQ Integrator and the IQ MCP Server.
+Installing DX IQ requires two core components: the DX IQ Integrator and the DX IQ MCP Server.
 
-### IQ Integrator
+### DX IQ Integrator
 
-The IQ Integrator is a WebSocket-based service that connects your DX deployment with your AI models. It functions as the answering engine that formats your DX data into LLM-readable context and passes AI-generated responses back to your user interface. This component performs the following actions:
+The DX IQ Integrator is a WebSocket-based service that connects your DX deployment with your AI models. It functions as the answering engine that formats your DX data into LLM-readable context and passes AI-generated responses back to your user interface. This component performs the following actions:
 
 - Receives natural language queries regarding your DX content and system configurations, then routes them to your configured large language model (LLM) through the LiteLLM proxy.
 - Collects contextual information from your DX deployment to supply your LLM with precise, environment-specific details.
 - Maintains your active WebSocket connections and retains short-term conversation histories for interactive Q&A sessions.
 - Validates DX user credentials to ensure all active sessions remain secure.
 
-### IQ MCP Server
+### DX IQ MCP Server
 
-The IQ MCP Server provides tool execution capabilities for your Web Content Management (WCM) and Digital Asset Management (DAM) operations. It acts as the action layer that allows your AI assistant to perform live operations within your DX environment when authorized users issue commands through the natural language interface. This component provides the following capabilities:
+The DX IQ MCP Server provides tool execution capabilities for your Web Content Management (WCM) and Digital Asset Management (DAM) operations. It acts as the action layer that allows your AI assistant to perform live operations within your DX environment when authorized users issue commands through the natural language interface. This component provides the following capabilities:
 
 - Allows your LLM to create, read, update, and delete DX resources, such as content libraries, site areas, content templates, and presentation templates.
 - Helps you search, filter, and retrieve digital assets.
 - Connects to DX using authenticated REST APIs that feature structured error handling and logging.
 - Implements the open MCP specification, allowing your AI models to discover and invoke system tools uniformly.
 
-## Deploying the IQ backend components
+## Deploying the DX IQ backend components
 
-Deploy the IQ backend services by pulling the required images and charts, defining your environment configuration, and executing the Helm installation.
+Deploy the DX IQ backend services by pulling the required images and charts, defining your environment configuration, and executing the Helm installation.
 
-!!! tip "IQ environment variables"
-    For a complete list of all configurable environment variables, their types, defaults, and acceptable values, refer to [IQ environment variables](../../../../../../build_sites/iq/installation/environment-variables.md).
+!!! tip "DX IQ environment variables"
+    For a complete list of all configurable environment variables, their types, defaults, and acceptable values, refer to [DX IQ environment variables](../../../../../../build_sites/iq/installation/environment-variables.md).
 
 ### Locating the latest Helm chart and images
 
 Before beginning the installation, obtain the appropriate Helm chart versions and container image tags from your repository.
 
-1. Find the available IQ Helm chart versions and the available IQ Integrator and MCP Server image tags from your repository (for example, in JFrog Artifactory):
+1. Find the available DX IQ Helm chart versions and the available DX IQ Integrator and MCP Server image tags from your repository (for example, in JFrog Artifactory):
 
     ```bash
     curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
@@ -53,14 +53,14 @@ Before beginning the installation, obtain the appropriate Helm chart versions an
     - `<USERNAME>` and `<TOKEN>`: Your repository credentials.
     - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and path to the chart.
 
-2. Identify your required image tags. The IQ deployment uses two container images:
+2. Identify your required image tags. The DX IQ deployment uses two container images:
 
     - Integrator Image: `dx-iq-integrator`
     - MCP Server Image: `dx-iq-mcp-server`
 
 ### Preparing configuration values
 
-Create a `custom-iq-values.yaml` file to define your deployment-specific settings. This is your primary configuration file for IQ and applies to both initial installations and future upgrades.
+Create a `custom-iq-values.yaml` file to define your deployment-specific settings. This is your primary configuration file for DX IQ and applies to both initial installations and future upgrades.
 
 !!! warning "Avoiding configuration drift"
     - Keep your `custom-iq-values.yaml` file in version control and use it for all deployments and upgrades.
@@ -139,20 +139,21 @@ environment:
 - `LLM_MAX_TOKENS` (optional): The maximum number of tokens for LLM completion responses. Include this parameter if your chosen LLM model enforces strict token limits (for example, `16384`, `8192`, `4096`).
 - `LLM_TEMPERATURE` (optional): The level of randomness in LLM responses. Include this parameter if your chosen LLM model enforces specific temperature values (for example, `0.7`, `1.0`, or `0`).
 
-### Installing the IQ backend server
+### Installing the DX IQ backend server
 
-Run the Helm installation command to deploy the IQ backend server:
+Run the Helm installation command to deploy the DX IQ backend server:
 
 !!!note
     To configure optional token limits or temperature parameters for specific models, refer to [Configuring LLM model parameters](#configuring-llm-model-parameters).
 
 ```bash
-helm install dx-iq \
+helm install <IQ_RELEASE_NAME> \
   https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
   --namespace <YOUR_NAMESPACE> \
   -f custom-iq-values.yaml
 ```
 
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository FQDN and path to the chart.
 - `<IQ_HELM_CHART_VERSION>`: The Helm chart version (for example, `hcl-dx-iq-v1.0.0_20260518-2104.tgz`).
 - `<YOUR_NAMESPACE>`: The target Kubernetes namespace.
@@ -170,7 +171,7 @@ kubectl create secret generic iq-litellm-api-secret \
 For complete instructions on creating and rotating the key, refer to [Preparing LiteLLM access](../../../../../../build_sites/iq/installation/prepare-litellm-access.md).
 
 !!! warning
-    - Do not set the `MCP_SERVER_LIST` environment variable in `environment.pod.integrator`. It has no effect, because the chart configures the Integrator to connect to the MCP Server deployed by the same release (`<RELEASE_NAME>-mcp-server`, where `<RELEASE_NAME>` is the name you pass to `helm install`). Custom MCP Server lists are not supported. For more information, refer to [IQ limitations](../../../../../../build_sites/iq/limitations.md#deployment).
+    - Do not set the `MCP_SERVER_LIST` environment variable in `environment.pod.integrator`. It has no effect, because the chart configures the Integrator to connect to the MCP Server deployed by the same release (`<RELEASE_NAME>-mcp-server`, where `<RELEASE_NAME>` is the name you pass to `helm install`). Custom MCP Server lists are not supported. For more information, refer to [DX IQ limitations](../../../../../../build_sites/iq/limitations.md#deployment).
     - While the `helm install` command completes successfully without the `iq-litellm-api-secret` secret or `configuration.litellm.liteLlmUrl`, the Integrator pod does not enter a `Ready` state. Health checks fail and the service remains non-operational.
         - For production deployments, create the `iq-litellm-api-secret` secret and set `configuration.litellm.liteLlmUrl` before the initial installation.
         - For deferred configuration, set `maintenanceMode.integrator` to `true` in the values file. This setting allows pods to start but keeps services non-functional.
@@ -201,49 +202,51 @@ For example, if you are using an AWS Bedrock Claude model that requires a maximu
 2. Run the `helm install` or `upgrade` command with your updated values file:
 
     ```bash
-    helm install dx-iq <chart> -f custom-iq-values.yaml
+    helm install <IQ_RELEASE_NAME> <chart> -f custom-iq-values.yaml
     # or
-    helm upgrade dx-iq <chart> -f custom-iq-values.yaml
+    helm upgrade <IQ_RELEASE_NAME> <chart> -f custom-iq-values.yaml
     ```
 
-For configuration details, refer to [IQ environment variables - LiteLLM](../../../../../../build_sites/iq/installation/environment-variables.md#litellm).
+For configuration details, refer to [DX IQ environment variables - LiteLLM](../../../../../../build_sites/iq/installation/environment-variables.md#litellm).
 
 ### Verifying the deployment
 
 Follow these steps to verify the pods, deployments, and logs. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
 
-1. Verify that the IQ backend pods are running:
+1. Verify that the DX IQ backend pods are running:
 
     ```bash
-    kubectl get pods -n <YOUR_NAMESPACE> | grep dx-iq
+    kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
     ```
+
+    `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
     The output must show both the Integrator and MCP Server pods with a status of `Running` and a `READY` count of `1/1`:
 
     ```text
     NAME                                 READY   STATUS    RESTARTS   AGE
-    dx-iq-integrator-67bf98c9d8-abc12    1/1     Running   0          2m
-    dx-iq-mcp-server-54cd76d8b9-xyz34       1/1     Running   0          2m
+    <IQ_RELEASE_NAME>-integrator-67bf98c9d8-abc12    1/1     Running   0          2m
+    <IQ_RELEASE_NAME>-mcp-server-54cd76d8b9-xyz34       1/1     Running   0          2m
     ```
 
 2. Verify the readiness of the underlying Kubernetes deployments. The output must display the deployments as fully available and matching the desired replica count.
 
     ```bash
-    kubectl get deployment -n <YOUR_NAMESPACE> | grep dx-iq
+    kubectl get deployment -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
     ```
 
 3. If the pods do not become `Ready`, fetch the container logs to check for configuration errors or connectivity issues with the LiteLLM proxy:
 
     ```bash
-    kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-integrator
-    kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-mcp-server
+    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator
+    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server
     ```
 
     To resolve Integrator pod startup issues, refer to [Troubleshooting - Backend services](../../../../../../build_sites/iq/troubleshooting.md#backend-services).
 
-## Upgrading and maintaining the IQ backend components
+## Upgrading and maintaining the DX IQ backend components
 
-Upgrade and maintain the IQ backend services by updating your configuration values file and running the `helm upgrade` command. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
+Upgrade and maintain the DX IQ backend services by updating your configuration values file and running the `helm upgrade` command. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
 
 1. List the current deployments within the namespace:
 
@@ -269,37 +272,40 @@ Upgrade and maintain the IQ backend services by updating your configuration valu
 3. Run the `upgrade` command with the path to the new chart version and your updated values file:
 
     ```bash
-    helm upgrade dx-iq \
+    helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<NEW_IQ_HELM_CHART_VERSION>.tgz \
       --namespace <YOUR_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
+    - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
     - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository FQDN and path to the chart.
     - `<NEW_IQ_HELM_CHART_VERSION>`: The new Helm chart version (for example, `hcl-dx-iq-v1.0.1_20260601-1234.tgz`).
 
-## Uninstalling the IQ backend server
+## Uninstalling the DX IQ backend server
 
-To remove the IQ backend server and verify the component cleanup, complete the following steps. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
+To remove the DX IQ backend server and verify the component cleanup, complete the following steps. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
 
 1. Remove the Helm deployment from the namespace:
 
     ```bash
-    helm uninstall dx-iq --namespace <YOUR_NAMESPACE>
+    helm uninstall <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
     ```
+
+    `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 2. Verify that the associated pods are completely terminated:
 
     ```bash
-    kubectl get pods -n <YOUR_NAMESPACE> | grep dx-iq
+    kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
     ```
 
 ## Next step
 
-After deploying the IQ backend services, [configure the MCP Server](../../../../../../build_sites/iq/installation/configuring-mcp.md).
+After deploying the DX IQ backend services, [configure the MCP Server](../../../../../../build_sites/iq/installation/configuring-mcp.md).
 
 ???+ info "Related information"
     - [Configuring the MCP Server](../../../../../../build_sites/iq/installation/configuring-mcp.md)
-    - [IQ environment variables](../../../../../../build_sites/iq/installation/environment-variables.md)
+    - [DX IQ environment variables](../../../../../../build_sites/iq/installation/environment-variables.md)
     - [Preparing the database](../../../../../../build_sites/iq/installation/prepare-database.md)
     - [Troubleshooting - Backend services](../../../../../../build_sites/iq/troubleshooting.md#backend-services)

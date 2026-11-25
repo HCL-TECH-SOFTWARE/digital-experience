@@ -1,9 +1,9 @@
 # Backing up and restoring data
 
 !!! note "Database configuration required"
-    These procedures apply only if you completed the [Preparing the database](prepare-database.md) step. If you deploy the IQ backend server without a database, skip this section. For deployment options without a database, refer to [Limitations](../limitations.md).
+    These procedures apply only if you completed the [Preparing the database](prepare-database.md) step. If you deploy the HCL Digital Experience (DX) IQ backend server without a database, skip this section. For deployment options without a database, refer to [Limitations](../limitations.md).
 
-If you [configured a PostgreSQL database](prepare-database.md), the IQ backend server stores session and conversation data in that instance. Run regular backups to ensure data recovery if a failure occurs.
+If you [configured a PostgreSQL database](prepare-database.md), the DX IQ backend server stores session and conversation data in that instance. Run regular backups to ensure data recovery if a failure occurs.
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ dx-deployment-persistence-node-2     2/2     Running   0          3h48m
 
 ## Backing up persistence data
 
-Backing up persistence data secures the session information and chat history data managed by the IQ backend server. Regular backups prevent data loss during unexpected system failures, cluster migrations, or application upgrades.
+Backing up persistence data secures the session information and chat history data managed by the DX IQ backend server. Regular backups prevent data loss during unexpected system failures, cluster migrations, or application upgrades.
 
 1. Identify the primary `persistence-node` pod:
 
@@ -97,7 +97,7 @@ Backing up persistence data secures the session information and chat history dat
 Restoring persistence data reconstructs session information and conversation history from a saved database dump file. This procedure is required during system recovery, database failures, or cluster migrations.
 
 !!! warning "Cross-session memory and restored dumps"
-    An `iqdb` database dump includes the `rag_chunks` and `rag_embedding_metadata` tables. If you restore a dump whose RAG configuration does not match the active deployment, IQ detects the mismatch at startup and enters graceful degradation mode. IQ continues serving requests, but disables cross-session memory and stops storing new conversation chunks until the configuration mismatch is resolved.
+    An `iqdb` database dump includes the `rag_chunks` and `rag_embedding_metadata` tables. If you restore a dump whose RAG configuration does not match the active deployment, DX IQ detects the mismatch at startup and enters graceful degradation mode. DX IQ continues serving requests, but disables cross-session memory and stops storing new conversation chunks until the configuration mismatch is resolved.
 
     Before restoring a database dump, ensure that the following configuration values in your `custom-iq-values.yaml` file match the values used when the dump was created: `EMBEDDING_DIMENSIONS`, `USE_MULTILINGUAL_EMBEDDINGS`, `RAG_CHUNK_SIZE`, `RAG_CHUNK_OVERLAP`, and `RAG_CHUNK_SEPARATORS`. For more information, refer to [Changing RAG and embedding configuration](enable-rag.md#changing-rag-and-embedding-configuration).
 
@@ -216,24 +216,26 @@ Restoring persistence data reconstructs session information and conversation his
 
 ### Completing post-restore recovery
 
-The persistence connection pool restarts after the database restoration completes. If the IQ service fails to recover automatically, perform these steps to restart the service components:
+The persistence connection pool restarts after the database restoration completes. If the DX IQ service fails to recover automatically, perform these steps to restart the service components:
 
-1. Delete the IQ integrator pod to trigger a restart:
+1. Delete the DX IQ integrator pod to trigger a restart:
 
     ```bash
-    kubectl delete pod -n <YOUR_NAMESPACE> -l app=dx-iq-integrator
+    kubectl delete pod -n <YOUR_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
     ```
+
+    `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
     Kubernetes automatically recreates the pod.
 
 2. Verify the operational status of the new pod:
 
     ```bash
-    kubectl get pods -n <YOUR_NAMESPACE> | grep dx-iq-integrator
+    kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>-integrator
     ```
 
     Ensure that the pod status reaches the `Running` state and displays `1/1` in the `Ready` column.
 
 ## Next step
 
-After configuring your database, [validate your deployment](validation.md#verifying-database-connectivity) to verify that the IQ pod can connect to the database successfully.
+After configuring your database, [validate your deployment](validation.md#verifying-database-connectivity) to verify that the DX IQ pod can connect to the database successfully.

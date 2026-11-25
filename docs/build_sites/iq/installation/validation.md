@@ -1,27 +1,29 @@
 # Validating the deployment
 
-This section provides instructions for verifying that your deployment is healthy and operational at any stage of the installation process. Use these steps to confirm that IQ services are running, pods are healthy, and communication is established with external systems, including HCL Digital Experience (DX) Core, DX Compose, and the LiteLLM Proxy. This validation applies to all IQ installations, regardless of your database configuration.
+This section provides instructions for verifying that your deployment is healthy and operational at any stage of the installation process. Use these steps to confirm that HCL Digital Experience (DX) IQ services are running, pods are healthy, and communication is established with external systems, including DX Core, DX Compose, and the LiteLLM Proxy. This validation applies to all DX IQ installations, regardless of your database configuration.
 
 ## Verifying pod health
 
-Check that all IQ pods are running:
+Check that all DX IQ pods are running:
 
 ```bash
-kubectl get pods -n <YOUR_NAMESPACE> | grep dx-iq
+kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
 ```
+
+`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 Expected output:
 
 ```text
 NAME                                    READY   STATUS    RESTARTS   AGE
-dx-iq-integrator-xxxxxxxxxx-xxxxx       1/1     Running   0          5m
-dx-iq-mcp-server-xxxxxxxxxx-xxxxx       1/1     Running   0          5m
+<IQ_RELEASE_NAME>-integrator-xxxxxxxxxx-xxxxx       1/1     Running   0          5m
+<IQ_RELEASE_NAME>-mcp-server-xxxxxxxxxx-xxxxx       1/1     Running   0          5m
 ```
 
 If the pods are not running, check the pod description:
 
 ```bash
-kubectl describe pod -n <YOUR_NAMESPACE> -l app=dx-iq-integrator
+kubectl describe pod -n <YOUR_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
 ```
 
 ## Checking pod logs
@@ -30,19 +32,23 @@ Examine the logs to verify successful initialization and check for configuration
 
 ```bash
 # Integrator logs
-kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-integrator --tail=50
+kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=50
 
 # MCP Server logs
-kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-mcp-server --tail=50
+kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server --tail=50
 ```
+
+`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 ## Verifying database connectivity
 
-Verify that the IQ service can connect to its database:
+Verify that the DX IQ service can connect to its database:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-integrator | grep -i "database"
+kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator | grep -i "database"
 ```
+
+`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 Expected output (persistent PostgreSQL database):
 
@@ -58,27 +64,31 @@ Expected output (SQLite fallback):
 Using database: In-memory SQLite
 ```
 
-If the initial command returns errors such as `Connection refused` or `Password authentication failed`, the IQ Integrator cannot reach the database. For steps on troubleshooting database connection issues, refer to [Troubleshooting - Connection failures](../troubleshooting.md#connection-failures).
+If the initial command returns errors such as `Connection refused` or `Password authentication failed`, the DX IQ Integrator cannot reach the database. For steps on troubleshooting database connection issues, refer to [Troubleshooting - Connection failures](../troubleshooting.md#connection-failures).
 
 ## Testing WebSocket connectivity
 
-Verify that the client can establish a WebSocket connection to the IQ backend:
+Verify that the client can establish a WebSocket connection to the DX IQ backend:
 
-1. Retrieve the IQ service endpoint:
+1. Retrieve the DX IQ service endpoint:
 
     ```bash
-    kubectl get service -n <YOUR_NAMESPACE> | grep dx-iq
+    kubectl get service -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
     ```
 
-2. Open your DX environment in a browser and navigate to a page with the IQ chatbot integration. The chatbot should be visible and interactive. For detailed instructions on accessing your DX environment and configuring IQ UI components, refer to [Accessing the DX environment](../access.md).
+    `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+
+2. Open your DX environment in a browser and navigate to a page with the DX IQ chatbot integration. The chatbot should be visible and interactive. For detailed instructions on accessing your DX environment and configuring DX IQ UI components, refer to [Accessing the DX environment](../access.md).
 
 ## Verifying MCP Server integration
 
 Check the Model Context Protocol (MCP) Server logs to confirm tool registration status:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-mcp-server | grep -i "Registering\|disabled"
+kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server | grep -i "Registering\|disabled"
 ```
+
+`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 Expected output (tools enabled):
 
@@ -99,7 +109,7 @@ If tools are unexpectedly disabled, verify that `mcpServer.enableWcm` and `mcpSe
 
 ## Testing end-to-end functionality
 
-1. Open the HCL IQ user interface in your DX environment.
+1. Open the HCL DX IQ user interface in your DX environment.
 2. Submit a test query (for example, "What is HCL Digital Experience?").
 3. Verify the following:
 
@@ -134,9 +144,9 @@ If tools are unexpectedly disabled, verify that `mcpServer.enableWcm` and `mcpSe
 
 ## Next step
 
-After deploying IQ services and validating your deployment, [enable and configure](../enable.md) the IQ assistant.
+After deploying DX IQ services and validating your deployment, [enable and configure](../enable.md) the DX IQ assistant.
 
 ???+ info "Related information"
-    - [Accessing IQ](../access.md)
-    - [Enabling IQ](../enable.md)
+    - [Accessing DX IQ](../access.md)
+    - [Enabling DX IQ](../enable.md)
     - [Troubleshooting - Backend services](../troubleshooting.md#backend-services)

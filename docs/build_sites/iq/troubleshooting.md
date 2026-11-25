@@ -1,6 +1,6 @@
-# Troubleshooting IQ
+# Troubleshooting DX IQ
 
-This section provides guidance on resolving common issues and capturing diagnostic information while using IQ. HCL Digital Experience (DX) log files and browser developer tools help isolate and analyze interface and connection errors.
+This section provides guidance on resolving common issues and capturing diagnostic information while using HCL Digital Experience (DX) IQ. DX log files and browser developer tools help isolate and analyze interface and connection errors.
 
 Before investigating specific errors, perform these basic checks:
 
@@ -9,9 +9,9 @@ Before investigating specific errors, perform these basic checks:
 - Turn on JavaScript in your browser settings.
 - Verify your network connection is stable.
 - Confirm your corporate firewall or proxy allows WebSocket connections.
-- Verify that IQ is installed and enabled on your deployment.
+- Verify that DX IQ is installed and enabled on your deployment.
 
-If the issue appears to be MCP-related, also verify that the `dx-iq-mcp-server` service is deployed, reachable, and matched to the IQ chart version you installed.
+If the issue appears to be MCP-related, also verify that the `<IQ_RELEASE_NAME>-mcp-server` service is deployed, reachable, and matched to the DX IQ chart version you installed. In this topic, `<IQ_RELEASE_NAME>` is the DX IQ Helm release name (for example, `dx-iq`).
 
 ## User interface
 
@@ -21,9 +21,9 @@ If interface or display issues occur, clear the browser cache and perform a hard
 
 If the sparkle icon or floating action button (FAB) does not appear:
 
-- Verify that IQ is installed and enabled. For instructions, refer to [Enabling IQ](enable.md).
-- Confirm that all IQ components upgraded successfully and the deployment is healthy after a DX Core Helm upgrade.
-- Verify your account permissions with a system administrator. While IQ is optimized for the Practitioner persona, any authorized DX user can access it.
+- Verify that DX IQ is installed and enabled. For instructions, refer to [Enabling DX IQ](enable.md).
+- Confirm that all DX IQ components upgraded successfully and the deployment is healthy after a DX Core Helm upgrade.
+- Verify your account permissions with a system administrator. While DX IQ is optimized for the Practitioner persona, any authorized DX user can access it.
 
 **Incorrect message display**
 
@@ -39,36 +39,36 @@ If responses appear garbled, lack formatting, or fail to render code blocks:
 If the interface opens but messages receive no response, or the "Thinking..." indicator runs indefinitely:
 
 - Select **Start a new conversation** in the header, close and reopen the interface, or refresh the page to clear an expired session.
-- Temporarily disable your VPN to rule out network routing interference. If connectivity is restored, configure the VPN to allow WebSocket connections to the IQ endpoint.
+- Temporarily disable your VPN to rule out network routing interference. If connectivity is restored, configure the VPN to allow WebSocket connections to the DX IQ endpoint.
 - Check if a corporate proxy or firewall is blocking the WebSocket connection to `/dx/api/iq/v1/ws`. Refer to [Client-side tracing](#enabling-client-side-tracing) for instructions on inspecting this connection in your browser.
-- If the network connection is valid but the interface remains frozen, contact your DX administrator to verify that the `dx-iq-integrator` backend service is running and reachable.
-- If IQ was recently upgraded, confirm that the `dx-iq-mcp-server` service was upgraded at the same time and that the endpoint is responding.
+- If the network connection is valid but the interface remains frozen, contact your DX administrator to verify that the `<IQ_RELEASE_NAME>-integrator` backend service is running and reachable.
+- If DX IQ was recently upgraded, confirm that the `<IQ_RELEASE_NAME>-mcp-server` service was upgraded at the same time and that the endpoint is responding.
 
 **Slow response times**
 
-If IQ is consistently slow to respond:
+If DX IQ is consistently slow to respond:
 
 - Break complex or multi-part questions into shorter, more specific prompts.
 - Test the connection from an alternate network to isolate local network latency.
 - Temporarily disable your VPN to determine if the network tunnel is introducing latency.
-- Contact your system administrator to check the backend load. High usage may require scaling the IQ container service.
+- Contact your system administrator to check the backend load. High usage may require scaling the DX IQ container service.
 
 ### Error messages
 
-When a backend operation fails, the IQ interface displays a generic alert banner to the user:
+When a backend operation fails, the DX IQ interface displays a generic alert banner to the user:
 
-![IQ Error Message Display](../../assets/HCL_IQ_With_Error_Message.png "IQ error message display"){: style="width: 400px; display: block; margin: 0 auto;"}
+![DX IQ Error Message Display](../../assets/HCL_IQ_With_Error_Message.png "DX IQ error message display"){: style="width: 400px; display: block; margin: 0 auto;"}
 
 To identify the underlying cause behind this banner, review the backend response payloads within the browser developer tools or examine the container logs to classify the issue:
 
 | Error | Description | Solution |
 |-------|-------------|----------|
-| Communication error | An error occurred while communicating with the core DX server during a backend operation. | Make sure the core HCL DX server is active and reachable from the IQ integrator container. |
-| Connection error | The client-side WebSocket connection between the browser and the IQ backend failed to establish. | Check local network connectivity. Make sure corporate firewalls, VPNs, or reverse proxies allow WebSocket traffic on `/dx/api/iq/v1/ws`. |
-| Invalid format | The core DX server responded, but the data payload was in an unexpected or invalid format. | Make sure the HCL DX base platform and IQ components are running compatible versions. Check logs for API contract mismatches. |
+| Communication error | An error occurred while communicating with the core DX server during a backend operation. | Make sure the core HCL DX server is active and reachable from the DX IQ integrator container. |
+| Connection error | The client-side WebSocket connection between the browser and the DX IQ backend failed to establish. | Check local network connectivity. Make sure corporate firewalls, VPNs, or reverse proxies allow WebSocket traffic on `/dx/api/iq/v1/ws`. |
+| Invalid format | The core DX server responded, but the data payload was in an unexpected or invalid format. | Make sure the HCL DX base platform and DX IQ components are running compatible versions. Check logs for API contract mismatches. |
 | No response or timeout | A backend request took too long, or the core DX server failed to return a response. | Try a shorter or simpler prompt. Check backend logs for connection drops or high resource utilization on the core platform. |
-| Unable to connect to AI service | The IQ backend is active but cannot establish a connection to the external LLM provider. | Wait and try the request again. Contact a system administrator to check the LLM provider credentials, API keys, and outbound network connectivity. |
-| Unauthorized | The active user session does not have the necessary roles or permissions to access IQ. | Contact your HCL DX system administrator to check your user persona configuration and role assignments. |
+| Unable to connect to AI service | The DX IQ backend is active but cannot establish a connection to the external LLM provider. | Wait and try the request again. Contact a system administrator to check the LLM provider credentials, API keys, and outbound network connectivity. |
+| Unauthorized | The active user session does not have the necessary roles or permissions to access DX IQ. | Contact your HCL DX system administrator to check your user persona configuration and role assignments. |
 | Unsupported operation | The AI assistant does not have the capability required to perform the action requested by your prompt. | Rephrase the prompt. If the operation is supported on your system, make sure the required backend modules or integrations are fully configured and enabled. |
 
 ## LiteLLM
@@ -109,7 +109,7 @@ If the readiness probe fails and the pod does not accept traffic:
 
 **Models not available**
 
-If IQ cannot locate the `iq-general-purpose` or `iq-summary` models:
+If DX IQ cannot locate the `iq-general-purpose` or `iq-summary` models:
 
 - Check for upstream API errors and startup failures:
 
@@ -128,11 +128,11 @@ If IQ cannot locate the `iq-general-purpose` or `iq-summary` models:
 - Confirm LLM provider credentials exist in Kubernetes secrets.
 - Verify the upstream provider account has access to the specified models.
 
-**Connection refused from IQ**
+**Connection refused from DX IQ**
 
-If the IQ backend service cannot establish network communication with LiteLLM:
+If the DX IQ backend service cannot establish network communication with LiteLLM:
 
-- Test endpoint accessibility from the IQ pod:
+- Test endpoint accessibility from the DX IQ pod:
 
     ```bash
     kubectl exec -it <iq-integrator-pod> -n dxns -- \
@@ -145,7 +145,7 @@ If the IQ backend service cannot establish network communication with LiteLLM:
     kubectl get svc -n dxns litellm
     ```
 
-- Check Kubernetes network policies to ensure traffic is allowed between IQ and LiteLLM pods.
+- Check Kubernetes network policies to ensure traffic is allowed between DX IQ and LiteLLM pods.
 - Verify cluster DNS resolution:
 
     ```bash
@@ -162,14 +162,16 @@ If [validation](./installation/validation.md) fails, use this table to isolate t
 | Database connection fails | Incorrect credentials or host | Verify database secret and configuration in [Preparing the database](./installation/prepare-database.md). |
 | WebSocket errors | Network policy restrictions | Check Kubernetes network policies. |
 | Model Context Protocol (MCP) integration issues | Web Content Manager (WCM) or Digital Asset Management (DAM) not enabled | Verify `mcpServer.enableWcm` and `mcpServer.enableDam` settings in Helm values. |
-| No AI responses | LiteLLM configuration issue | Verify that the `iq-litellm-api-secret` Kubernetes secret exists and contains the correct `virtualKey`, that `configuration.litellm.liteLlmUrl` is set in your `custom-iq-values.yaml`, and that `LITELLM_BASE_URL` is set to the same URL in `environment.pod.integrator`. Refer to [Deploying IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md) and [Preparing LiteLLM access](./installation/prepare-litellm-access.md). |
+| No AI responses | LiteLLM configuration issue | Verify that the `iq-litellm-api-secret` Kubernetes secret exists and contains the correct `virtualKey`, that `configuration.litellm.liteLlmUrl` is set in your `custom-iq-values.yaml`, and that `LITELLM_BASE_URL` is set to the same URL in `environment.pod.integrator`. Refer to [Deploying DX IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md) and [Preparing LiteLLM access](./installation/prepare-litellm-access.md). |
 
 To inspect pod configurations and system logs:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-integrator --tail=200
-kubectl describe pod -n <YOUR_NAMESPACE> -l app=dx-iq-integrator
+kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=200
+kubectl describe pod -n <YOUR_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
 ```
+
+`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 ### Integrator pod startup failures
 
@@ -189,12 +191,14 @@ kubectl run -it --rm debug --image=curlimages/curl --restart=Never -n <YOUR_NAME
 # Expected output: "MCP server live" with "HTTP Status: 200"
 ```
 
+`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+
 !!!note
     If `configuration.mcpServer.httpsEnabled` is `true`, the MCP Server uses HTTPS, so use `https://` in the URL and adjust the command for your certificate.
 
 **`MCP_SERVER_LIST` set in the values file**
 
-The chart configures the Integrator to connect to the MCP Server deployed by the same release (`<IQ_RELEASE_NAME>-mcp-server`). Setting `MCP_SERVER_LIST` in `environment.pod.integrator` has no effect and cannot redirect the Integrator to another MCP Server. If your values file contains this entry, remove it. For more information, refer to [IQ limitations](./limitations.md#deployment).
+The chart configures the Integrator to connect to the MCP Server deployed by the same release (`<IQ_RELEASE_NAME>-mcp-server`). Setting `MCP_SERVER_LIST` in `environment.pod.integrator` has no effect and cannot redirect the Integrator to another MCP Server. If your values file contains this entry, remove it. For more information, refer to [DX IQ limitations](./limitations.md#deployment).
 
 **LiteLLM connectivity**
 
@@ -202,7 +206,7 @@ Verify that the Integrator can reach the LiteLLM proxy using the API key provide
 
 ### Connection failures
 
-If you encounter errors such as `Connection refused` or `Password authentication failed` while [verifying your database connectivity](./installation/validation.md#verifying-database-connectivity), the IQ Integrator cannot reach the database. Use the verification steps for your database type to locate the root cause.
+If you encounter errors such as `Connection refused` or `Password authentication failed` while [verifying your database connectivity](./installation/validation.md#verifying-database-connectivity), the DX IQ Integrator cannot reach the database. Use the verification steps for your database type to locate the root cause.
 
 #### Internal database
 
@@ -254,30 +258,32 @@ If the logs show `IQ database setup failed.`, verify that the `custom-credential
 
 Before investigating MCP-related errors, perform these basic checks:
 
-1. Confirm IQ is installed and enabled.
-2. Confirm `dx-iq-integrator` and `dx-iq-mcp-server` services are running and healthy.
-3. Confirm network routing and DNS resolution between DX, IQ, and MCP services.
-4. Confirm no recent release mismatch between IQ and MCP server components.
+1. Confirm DX IQ is installed and enabled.
+2. Confirm `<IQ_RELEASE_NAME>-integrator` and `<IQ_RELEASE_NAME>-mcp-server` services are running and healthy.
+3. Confirm network routing and DNS resolution between DX, DX IQ, and MCP services.
+4. Confirm no recent release mismatch between DX IQ and MCP server components.
 5. Confirm MCP endpoint reachability for your deployment path (`/mcp` or `/dx/api/iq/v1/mcp`).
 6. Confirm probe endpoint status (`/probe/live` healthy and `/probe/ready` ready). For readiness pass or fail behavior, refer to [Managing endpoints and security](./installation/configuring-mcp.md#managing-endpoints-and-security).
 
 | Issue | Possible cause | Solution |
 |-------|----------------|----------|
-| IQ request does not return a response | MCP Server is unreachable, unhealthy, or routed incorrectly | Validate service health, route configuration, and MCP endpoint reachability. |
-| Repeated timeout behavior | Network latency, backend load, or upstream dependency delay | Test from an alternate network path, review backend load, and inspect IQ and MCP logs. |
+| DX IQ request does not return a response | MCP Server is unreachable, unhealthy, or routed incorrectly | Validate service health, route configuration, and MCP endpoint reachability. |
+| Repeated timeout behavior | Network latency, backend load, or upstream dependency delay | Test from an alternate network path, review backend load, and inspect DX IQ and MCP logs. |
 | Intermittent failures in scaled environments | Pod-level instability or routing inconsistency | Check pod health, replica status, and restart patterns. |
 | Payload-related request failures | Request body exceeds configured size limit | Validate payload size and review the `BODY_PARSER_JSON_LIMIT` configuration. |
 | Unable to connect to AI service | MCP Server cannot reach configured AI provider dependencies | Check provider credentials, secrets, and outbound connectivity from cluster services. |
-| Invalid format or protocol errors | Service version mismatch or contract mismatch across components | Verify compatible DX, IQ integrator, and MCP Server versions, and then review logs for parsing or schema failures. |
-| Version incompatibility | IQ and HCL DX Core versions fall outside the supported compatibility window. | Check MCP Server logs for the detected HCL DX Core version, and update components to within two CF releases. |
+| Invalid format or protocol errors | Service version mismatch or contract mismatch across components | Verify compatible DX, DX IQ integrator, and MCP Server versions, and then review logs for parsing or schema failures. |
+| Version incompatibility | DX IQ and HCL DX Core versions fall outside the supported compatibility window. | Check MCP Server logs for the detected HCL DX Core version, and update components to within two CF releases. |
 
 ## Cross-session memory
 
-When [cross-session memory](./installation/enable-rag.md) fails to initialize, IQ enters graceful degradation mode. Since cross-session memory is an optional feature, IQ continues to operate normally if it fails. The Integrator pod stays healthy and continues to answer questions, but it silently stops storing and retrieving context from past conversations. Because there is no visible error in the user interface, check the Integrator logs to confirm whether cross-session memory is active.
+When [cross-session memory](./installation/enable-rag.md) fails to initialize, DX IQ enters graceful degradation mode. Since cross-session memory is an optional feature, DX IQ continues to operate normally if it fails. The Integrator pod stays healthy and continues to answer questions, but it silently stops storing and retrieving context from past conversations. Because there is no visible error in the user interface, check the Integrator logs to confirm whether cross-session memory is active.
 
 ```bash
 kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=500 | grep -E "\[RAG\]|\[Embedding\]"
 ```
+
+`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 All related entries are prefixed with `[RAG]` or `[Embedding]`. A healthy startup produces these entries:
 
@@ -295,7 +301,7 @@ Use the following table to interpret failure entries:
 | `[RAG] backend init failed; RAG will be inactive this run` | The vector database failed to initialize. | Verify that the database is reachable and the `pgvector` extension is enabled. For setup instructions, refer to [Preparing the database](./installation/prepare-database.md) and Step 6 of [Configuring an external database](./installation/prepare-database.md#configuring-an-external-database). |
 | `[RAG] RAG disabled due to embedding model/schema drift.` | The stored configuration no longer matches the current embedding or chunking settings. | Recreate the RAG tables. For instructions, refer to [Changing RAG and embedding configuration](./installation/enable-rag.md#changing-rag-and-embedding-configuration). |
 | `[RAG] initialization failure handled; continuing without RAG context` | An earlier initialization failure occurred, causing the pod to operate in graceful degradation mode. | Resolve the preceding `[RAG]` error entry. The system retries initialization the next time it attempts to ingest or retrieve context. |
-| `[RAG] Vector DB not initialized!` | IQ attempted to retrieve context before initialization succeeded. | Resolve the preceding initialization error. |
+| `[RAG] Vector DB not initialized!` | DX IQ attempted to retrieve context before initialization succeeded. | Resolve the preceding initialization error. |
 | `[RAG] RETRIEVAL FAILED: <error>` | The vector search query failed in the database. | Check database connectivity and confirm the `rag_chunks` table exists. |
 | `[RAG] ingest failed (sessionId=<id>, messageId=<id>)` | A message could not be chunked, embedded, or stored. | Check the accompanying `[Embedding]` entries and confirm the LiteLLM proxy is reachable. |
 | `[Embedding] LITELLM_API_KEY is required for the LiteLLM embedding adapter.` | The Integrator has no LiteLLM API key. | Configure the key. For instructions, refer to [Preparing LiteLLM access](./installation/prepare-litellm-access.md). |
@@ -312,22 +318,22 @@ Use advanced diagnostics to isolate complex network, interface, or server-side i
 Capture detailed diagnostic information using browser developer tools to investigate WebSocket and interface issues.
 
 1. Open browser Developer Tools by pressing **F12** or right-clicking the page and selecting **Inspect**.
-2. Select the **Console** tab and check for error logs or warnings related to IQ.
-3. Select the **Network** tab and filter by **WS** to inspect the active WebSocket connection. Ensure the connection to `/dx/api/iq/v1/ws` shows a status code of `200`. Select the connection string to view the individual JSON-RPC messages exchanged between the browser and IQ.
+2. Select the **Console** tab and check for error logs or warnings related to DX IQ.
+3. Select the **Network** tab and filter by **WS** to inspect the active WebSocket connection. Ensure the connection to `/dx/api/iq/v1/ws` shows a status code of `200`. Select the connection string to view the individual JSON-RPC messages exchanged between the browser and DX IQ.
 
-    ![IQ WebSocket Message Trace](../../assets/HCL_IQ_Debug_Network_Tab.png "WebSocket JSON-RPC frames in the browser Network tab")
+    ![DX IQ WebSocket Message Trace](../../assets/HCL_IQ_Debug_Network_Tab.png "WebSocket JSON-RPC frames in the browser Network tab")
 
 4. To export a full trace for [HCL Support](#contacting-hcl-support), right-click inside the **Console** tab and select **Save as** to export the log file.
 
 ### Enabling server-side logging and tracing
 
-To isolate deployment issues, enable debug logs for the IQ Integrator and MCP Server. Comparing timestamps across both logs helps pinpoint where processing failures occur.
+To isolate deployment issues, enable debug logs for the DX IQ Integrator and MCP Server. Comparing timestamps across both logs helps pinpoint where processing failures occur.
 
-The `logging` block in the Helm values sets logging levels. The deployment writes these settings to a shared `ConfigMap ({{ .Release.Name }}-global-iq)` and mounts the configuration into each pod at `/etc/global-config/`. The Integrator reads its log settings from the file path defined by `LOG_SETTINGS_FILE` (default: `/etc/global-config/log.integrator`).
+The `logging` block in the Helm values sets logging levels. The deployment writes these settings to a shared `ConfigMap (<IQ_RELEASE_NAME>-global-iq)` and mounts the configuration into each pod at `/etc/global-config/`. The Integrator reads its log settings from the file path defined by `LOG_SETTINGS_FILE` (default: `/etc/global-config/log.integrator`).
 
 | Helm values key | Type | Default | Description |
 |-----------------|------|---------|-------------|
-| `logging.integrator.level` | Array of strings | `["api:server-v1:*=info"]` | Log rules for the IQ Integrator pod. |
+| `logging.integrator.level` | Array of strings | `["api:server-v1:*=info"]` | Log rules for the DX IQ Integrator pod. |
 | `logging.mcpServer.level` | Array of strings | `["api:server-v1:*=info"]` | Log rules for the DX MCP Server pod. |
 
 Each entry in the array follows the internal logger package format: `namespace=level`. The runtime joins multiple rules with commas. Both pods initialize logging with `LOG_CONTEXT=api`, so the root namespace prefix for all log rules is `api:server-v1`.
@@ -357,7 +363,7 @@ logging:
       - "api:server-v1:*=info"
 ```
 
-To apply these configurations during a troubleshooting session, update your `custom-iq-values.yaml` file (the same file you created in [Deploying IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md#preparing-configuration-values)) and upgrade the Helm release.
+To apply these configurations during a troubleshooting session, update your `custom-iq-values.yaml` file (the same file you created in [Deploying DX IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md#preparing-configuration-values)) and upgrade the Helm release.
 
 1. Add the `logging` configuration to your `custom-iq-values.yaml` file:
 
@@ -386,15 +392,16 @@ To apply these configurations during a troubleshooting session, update your `cus
 2. Apply the updated settings by upgrading with your `custom-iq-values.yaml` file:
 
     ```bash
-    helm upgrade dx-iq \
+    helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
       --namespace <YOUR_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
+    - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+    - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and chart path.
     - `<IQ_HELM_CHART_VERSION>`: The Helm chart version (for example, `hcl-dx-iq-v1.0.0_20260518-2104.tgz`).
     - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
-    - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and chart path.
 
     !!! tip "Reverting debug logging"
         After troubleshooting, reset the log level to `info` in your `custom-iq-values.yaml` file and run the `upgrade` command again.
@@ -402,8 +409,8 @@ To apply these configurations during a troubleshooting session, update your `cus
 3. Reproduce the issue, then pull the logs from both services:
 
     ```bash
-    kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-integrator --tail=200
-    kubectl logs -n <YOUR_NAMESPACE> deployment/dx-iq-mcp-server --tail=200
+    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=200
+    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server --tail=200
     ```
 
 ### Reviewing past sessions
@@ -417,9 +424,9 @@ Without a persistent database, session data is stored in memory and is lost when
 If you encounter issues that cannot be resolved using these steps, open a ticket through the [HCL Support portal](https://support.hcl-software.com/csm){target="_blank"}.
 
 !!! tip
-    Collect your Helm deployment values for both your HCL DX and IQ releases before opening a ticket. Support engineers require both datasets to diagnose configuration issues effectively.
+    Collect your Helm deployment values for both your HCL DX and DX IQ releases before opening a ticket. Support engineers require both datasets to diagnose configuration issues effectively.
 
-Collect your DX and IQ deployment values:
+Collect your DX and DX IQ deployment values:
 
 ```bash
 helm get values <DX_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
@@ -427,7 +434,7 @@ helm get values <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
 ```
 
 - `<DX_RELEASE_NAME>`: The DX Helm release name (for example, `dx-deployment`).
-- `<IQ_RELEASE_NAME>`: The IQ Helm release name (for example, `dx-iq`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 !!! warning "Sensitive values"
     The output might contain passwords and secrets. Review and redact all sensitive credentials before sharing the data.
@@ -444,16 +451,16 @@ If you are [using an external database](./installation/prepare-database.md#confi
       psql "host=<DB_HOST> port=<DB_PORT> dbname=<DB_NAME> user=<DB_USER> sslmode=require" -c "\conninfo"
     ```
 
-- Relevant database connection error segments from the IQ Integrator pod logs.
+- Relevant database connection error segments from the DX IQ Integrator pod logs.
 
 ???+ info "Related information"
-    - [Deploying IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
+    - [Deploying DX IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
     - [Configuring the MCP Server](./installation/configuring-mcp.md)
     - [Preparing the database](./installation/prepare-database.md)
     - [Configuring cross-session memory](./installation/enable-rag.md)
     - [Validating the deployment](./installation/validation.md)
-    - [Enabling IQ](enable.md)
-    - [Using IQ](usage.md)
-    - [Updating IQ](updating.md)
-    - [IQ limitations](limitations.md)
+    - [Enabling DX IQ](enable.md)
+    - [Using DX IQ](usage.md)
+    - [Updating DX IQ](updating.md)
+    - [DX IQ limitations](limitations.md)
     - [HCL Support portal](https://support.hcl-software.com/csm){target="_blank"}
