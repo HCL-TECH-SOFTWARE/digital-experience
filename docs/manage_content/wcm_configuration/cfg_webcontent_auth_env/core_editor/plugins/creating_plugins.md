@@ -13,22 +13,16 @@ You can add your own toolbar buttons and editor features to Core Editor by creat
 
 ## How plugins work
 
-1. A plugin is a JavaScript file in the plugin directory.
-2. When an editor opens, the browser requests the manifest of the Plugin Manifest Server. The manifest lists every plugin file in the plugin directory.
-3. The browser loads each file with a `script` element. The file registers a factory function with the name `window.RtePlugins['<file name without .js>']`.
-4. The editor calls the factory function and adds the toolbar buttons and extensions that it returns to the editor.
+When an editor opens, the browser loads the plugin files that the Plugin Manifest Server lists. For the steps, refer to [How it works](../plugin_manifest_server.md#how-it-works). Each plugin file registers a factory function with the name `window.RtePlugins['<file name without .js>']`. The editor calls the factory function and adds the toolbar buttons and extensions that it returns to the editor.
 
 ## Rules for plugin files
 
-- The file name can contain only letters, digits, dots, hyphens, and underscores. It must end in `.js`.
-- A file whose name matches `core-editor-config-<context>.js`, where `<context>` has only lowercase letters, digits, and hyphens, is a configuration file and is never loaded as a plugin. Any other `.js` name is a plugin.
-- Store the file directly in the plugin directory. Subdirectories are ignored.
+- The file name can contain only letters, digits, dots, hyphens, and underscores, and it must end in `.js`. Store the file directly in the plugin directory. For the other rules of the plugin directory, refer to [Plugin directory](../plugin_manifest_server.md#plugin-directory).
 - The name of the factory function is the file name without `.js`. For example, the file `acme-insert-date.js` registers `window.RtePlugins['acme-insert-date']`.
-- Use a unique prefix of your own for the file name, the factory function, the plugin name, and the names of TipTap extensions. Nothing stops two plugins from using the same name. If two plugins have the same plugin name, the editor writes a warning to the browser console and keeps both plugins. The editor can then behave unpredictably.
-- Do not use the names of the plugins that are included with Core Editor, for example `wcm-image`, `wcm-link`, `word-count`, or `code-view`. For the names, refer to [Plugins included with Core Editor](index.md). Do not use the names of the editor's own features, for example `image`, `link`, or `table`.
-- The plugins `font-color` and `background-color` replace the built-in color pickers. No other plugin name replaces a built-in control.
-- Do not use the file name `core-rte-plugins.js` or the names of configuration files. `core-rte-plugins.js` is ignored, and a configuration file is never loaded as a plugin.
-- Every `.js` file in the plugin directory is treated as a plugin. Do not store other scripts in the directory.
+- Use a unique prefix of your own for the file name, the factory function, the plugin name, and the names of TipTap extensions. Nothing stops two plugins from using the same name. If two plugins have the same plugin name, the editor writes a warning to the browser console and keeps both plugins. A button can then appear twice.
+- Do not use the names of the plugins that are included with Core Editor, for example `wcm-image`, `wcm-link`, `word-count`, or `code-view`. For the names, refer to [Plugins included with Core Editor](index.md). Do not use the names of the editor's own features, for example `image`, `link`, or `bold`.
+- The plugins `font-color` and `background-color` replace the built-in color pickers, and `wcm-link` replaces the built-in link dialog. No other plugin name replaces a built-in control.
+- Do not use the file name `core-rte-plugins.js` or a name of the form `core-editor-config-<context>.js`. The server ignores the first name, and it treats the second as a configuration file, never as a plugin.
 - To replace a plugin that is included with Core Editor, exclude it in the configuration file and add your own plugin with a different name. For example, set `plugins.exclude` to `['wcm-image']`. For more information, refer to [Configuring Core Editor for authoring applications](../configuring_applications.md).
 
 ## Creating a plugin
@@ -185,8 +179,8 @@ You deploy a plugin by placing the file in the plugin directory of every Core po
 
     The following table describes the values of each entry under `customConfigMaps`:
 
-    | Value | Description |
-    |-------|-------------|
+    | Key | Description |
+    |-----|-------------|
     | `rte-plugins` | A name that you choose for the entry. Use lowercase letters, digits, and hyphens. The name must start and end with a letter or digit. |
     | `configMapName` | Required. The name of the ConfigMap in the namespace of the release. |
     | `mountPath` | Required. The plugin directory, `/opt/HCL/core-editor-plugins` by default, or the value of `core.editor.plugins.root`. |
@@ -197,6 +191,7 @@ You deploy a plugin by placing the file in the plugin directory of every Core po
     - A ConfigMap is limited to 1 MiB in total.
     - A ConfigMap can also contain configuration files, for example `core-editor-config-authoring.js`. List each one in `items`.
     - The Helm value is available with the HCL DX Helm chart for CF240 and later.
+    - For the WebEngine, use `configuration.webEngine.customConfigMaps` with the same values.
 
     For a quick test, you can copy a file into a pod instead. A file that you copy this way is not kept when the pod is re-created. Copy the file to a temporary name that starts with a dot, and then rename it. The server serves only names that end in `.js`, so a file with the temporary name `.<file>.js.tmp` is never served. Do not use a temporary name that ends in `.js`. Run the commands from a system that has `kubectl` access to the cluster:
 
@@ -276,10 +271,8 @@ A changed file gets a new `integrity` value and manifest `ETag`. A changed plugi
 ## Security considerations
 
 - **A plugin is not isolated from the page:** Plugin code can access everything that the page can access, including the content of the field that the author edits. Anyone who can write to the plugin directory can therefore run code in the browser of every author. Allow only administrators to write to the plugin directory.
-- Do not store secrets in a plugin file or a configuration file. Anyone who can reach the Plugin Manifest Server can read the files, unless `core.editor.plugins.requireAuth` is `true`, and the files are not a secret store even then.
-- The browser checks the integrity value of each file against the manifest. This does not protect against a person who can write to the plugin directory.
 
-For more information, refer to [Understanding the Plugin Manifest Server](../plugin_manifest_server.md#security).
+For the other security considerations, including secrets and integrity values, refer to [Understanding the Plugin Manifest Server](../plugin_manifest_server.md#security).
 
 ## Limitations
 
@@ -293,6 +286,7 @@ For more information, refer to [Understanding the Plugin Manifest Server](../plu
 For help with problems, refer to [Troubleshooting and logging for Core Editor](../troubleshooting.md).
 
 ???+ info "Related information"
+    - [Overview of Core Editor](../index.md)
     - [Plugins included with Core Editor](index.md)
     - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)
     - [Configuring Core Editor for authoring applications](../configuring_applications.md)

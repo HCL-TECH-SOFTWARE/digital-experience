@@ -12,7 +12,7 @@ Plugins are identified by their name, for example `table`. Use this name in the 
 
 In the following image, a blue box and a label mark the toolbar button of each plugin that is included with Core Editor. The label is the name of the plugin. The buttons without a box are built-in features of Core Editor. The image shows the toolbar with the `page-embed` plugin enabled. This plugin is disabled until an administrator enables it. The plugins `edit-image`, `word-count`, `power-paste`, and `block-cursors` have no toolbar button, so they are not in the image. The buttons that an application shows depend on the plugins that are available in it and on the `plugins` setting of its configuration file.
 
-![Core Editor toolbar with a blue box and the plugin name at the button of each plugin that is included with Core Editor](../../../../../images/hcl_core_editor_toolbar_plugins.png){ width="1000" }
+![Core Editor toolbar with a blue box and the plugin name at the button of each plugin that is included with Core Editor](../../../../../images/core_editor_toolbar_plugins.png){ width="1000" }
 
 ## Availability in the applications
 
@@ -20,14 +20,14 @@ In the following image, a blue box and a label mark the toolbar button of each p
 |-------------|-----------------------------|
 | WCM authoring portlet | The plugins are available. The WCM plugins use functions of the authoring page. |
 | Site Manager | The plugins are available. The WCM plugins use functions of the page. |
-| Content Composer | The plugins are available, with the following exceptions. A read-only editor does not use `word-count`. If **Disable Source Mode** is selected for an element, `code-view` is not used. For an element with **Hide font/size/color** selected, `font-color` and `background-color` are not used. |
+| Content Composer (container deployments only) | The plugins are available, with a few exceptions that depend on the element. For the exceptions, refer to [Configuring Content Composer](../configuring_applications.md#configuring-content-composer). |
 | Presentation Designer | The plugins are loaded and filtered in the same way as in the other applications. The configuration file is `core-editor-config-presentation.js`. |
 
 ## Plugin settings
 
 Some plugins have settings that you can change for each application. You supply the settings in the configuration file of the application, so that you can configure the same plugin differently in the WCM authoring portlet, in Site Manager, in Content Composer, and in Presentation Designer. For the configuration files, refer to [Configuring Core Editor for authoring applications](../configuring_applications.md). The settings of each plugin are described in the section of the plugin.
 
-The following plugins have settings: [`spellcheck`](#spellcheck), [`visual-blocks`](#visual-blocks), [`visual-chars`](#visual-chars), [`accessibility-checker`](#accessibility-checker), [`code-authoring-styles`](#code-authoring-styles), [`font-color` and `background-color`](#font-color-and-background-color), [`table`](#table), [`nonbreaking`](#nonbreaking), [`insertdatetime`](#insertdatetime), [`code-view`](#code-view), and [`page-embed`](#page-embed). A plugin that is not listed has no settings. You can remove it with `plugins.exclude`.
+The following plugins have settings: [`spellcheck`](#spellcheck), [`visual-blocks`](#visual-blocks), [`visual-chars`](#visual-chars), [`accessibility-checker`](#accessibility-checker), [`code-authoring-styles`](#code-authoring-styles), [`font-color` and `background-color`](#font-color-and-background-color), [`table`](#table), [`nonbreaking`](#nonbreaking), [`insertdatetime`](#insertdatetime), [`code-view`](#code-view), and [`page-embed`](#page-embed). A plugin that is not listed has no settings. To remove it, use `plugins.exclude`.
 
 Settings are part of the `plugins` object of `window.DxCoreEditorConfig`, in the `settings` key. The first key is the bundle key, which is `core-rte-plugins` for the plugins that are included with Core Editor. The second key is the name of the plugin, which is the same name that `plugins.include` and `plugins.exclude` use. The following example switches off the spell check and sets the size of the source code dialog:
 
@@ -48,7 +48,7 @@ If a value is not valid, the plugin uses the default value. Settings can contain
 
 ## WCM plugins
 
-The WCM plugins connect Core Editor with the dialogs and pickers of HCL Web Content Manager. Each plugin calls a function of the page that contains the editor. If the page does not provide the function, the button does nothing. The plugins have no settings. To remove one, add its name to `plugins.exclude`.
+The WCM plugins connect Core Editor with the dialogs and pickers of HCL Web Content Manager. Each plugin calls a function of the page that contains the editor. If the page does not provide the function, the button does nothing. Content Composer shows a message that the dialog is not available. The plugins have no settings. To remove one, add its name to `plugins.exclude`.
 
 ### ![wcm-image toolbar icon](../../../../../images/core_editor_icon_wcm_image.png){ width="24" style="vertical-align: middle;" } wcm-image
 
@@ -72,22 +72,19 @@ Inserts a WCM tag with the **Insert a Tag** dialog of HCL DX.
 
 Inserts a link to a remote document with the **Remote Documents** wizard of the portal. The plugin requires Federated Documents. If Federated Documents is not configured, the wizard shows its own error message.
 
-## Images
+## Images and tables
 
 ### edit-image
 
 Edits the selected image. The plugin has no toolbar button of its own and no settings. Its actions and dialogs appear when an image is selected.
 
-- **Crop, resize, rotate, flip, brightness, contrast, and invert:** These edits are stored as short CSS in the image and are rebuilt when the content is loaded. The image file is not changed, an image from a WCM library stays linked, and the edits work for every image, including SVG images, animated images, and images from other sites.
+- **Crop, resize, rotate, flip, brightness, contrast, and invert:** These edits are stored as short CSS in the image and are rebuilt when the content is loaded. The image file is not changed, an image from a WCM library stays linked, and the edits work for every image, including SVG images (crop needs an SVG image that has a width and height), animated images, and images from other sites.
 - **Sharpen, color levels, and gamma:** These edits change the pixels. The plugin saves the result as an embedded `data:` image. JPEG and WebP images keep their format, and other images become PNG. The edits are not available for SVG images, animated images, and images whose pixels cannot be read, such as images from another site without CORS headers or the DX image proxy. A pixel edit replaces a WCM library image with an embedded copy of the image.
 - WCM does not accept an image edit or style attribute that is longer than 250 bytes. The plugin keeps the CSS short, and it refuses an edit that would still be too long and shows a message.
-- Crop is not available for an SVG image that has no width and height.
-
-## Tables
 
 ### ![table toolbar icon](../../../../../images/core_editor_icon_table.png){ width="24" style="vertical-align: middle;" } table
 
-Inserts and edits tables. The plugin replaces the tables of the Enhanced Editor (TinyMCE).
+Inserts and edits tables. The plugin provides table editing, as the Enhanced Editor (TinyMCE) does.
 
 - The toolbar button opens a menu with a size grid and the actions **Cell**, **Row**, **Column**, **Sort**, **Table properties**, and **Delete table**.
 - When the cursor is in a table, a floating toolbar and a frame to resize the table appear.
@@ -226,7 +223,7 @@ Inserts special characters from a searchable list. The list includes the charact
 
 ### ![nonbreaking toolbar icon](../../../../../images/core_editor_icon_nonbreaking.png){ width="24" style="vertical-align: middle;" } nonbreaking
 
-Inserts a non-breaking space at the cursor. The space is saved in the same markup as in the Enhanced Editor (`<span class="mce-nbsp-wrap" contenteditable="false">`), so existing content is kept.
+Inserts a non-breaking space at the cursor. The space is saved in the same markup as in the Enhanced Editor (`<span class="mce-nbsp-wrap" contenteditable="false">`), so that existing content in this markup stays compatible.
 
 The plugin has the following setting:
 
@@ -378,3 +375,4 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
     - [Creating and deploying a Core Editor plugin](creating_plugins.md)
     - [Configuring Core Editor for authoring applications](../configuring_applications.md)
     - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)
+    - [Troubleshooting and logging for Core Editor](../troubleshooting.md)

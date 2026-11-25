@@ -12,7 +12,7 @@ Collect the information in the browser, and then look up the messages in [Messag
 
 1. Open the developer tools of the browser (F12 or Ctrl+Shift+I), and then open the **Console** tab.
 2. Reload the page, reproduce the issue, and note the JavaScript exceptions and the messages that start with `[CoreEditor]`, `[WCMCoreEditor]`, or `[DxRtePluginLoader]`.
-3. Open the **Network** tab and check that the following requests succeed with the status `200`:
+3. Open the **Network** tab and check that the following requests succeed with the status `200`, or `304` when the browser reuses a cached file:
 
     - `/wps/core-editor-plugins/v1/manifest`
     - The files in `/wps/core-editor-plugins/v1/assets/`
@@ -53,7 +53,7 @@ Messages of the loader of plugins and configuration files start with `[DxRtePlug
 |-------|-----------------|---------|
 | Warning | `Plugin manifest returned HTTP <status>` | The request for the manifest returned an error status. For `404`, the Plugin Manifest Server is not installed, `core.editor.enabled` is `false`, or the context root is wrong. Open `https://<host>/wps/core-editor-plugins/v1/manifest` to check the response. |
 | Warning | `Failed to fetch plugin manifest from <URL>` | The Plugin Manifest Server cannot be reached, for example because the connection is refused. |
-| Warning | `Plugin manifest request failed: stall timeout after <n> ms` | The Plugin Manifest Server did not send data for 10 seconds, which is the default. |
+| Warning | `Plugin manifest request failed: stall timeout after <n> ms` | The Plugin Manifest Server did not send data for 10 seconds. |
 | Error | `Failed to parse plugin manifest: <error>` | The response is not JSON, for example a page of the portal or an error page of a proxy. Open the manifest URL in the browser and check the response. |
 | Warning | `Degrading after <request> failed (<reason>)` | `core.editor.plugins.on.load.failure` is `degrade`. The editor starts without the resources that failed. Fix the cause that `<request>` names. |
 
@@ -161,9 +161,9 @@ The first message is from the browser.
 
 | Symptom | Cause and action |
 |---------|------------------|
-| No manifest entry for your file | The file name is not valid, the file is in a subdirectory, the file is a configuration file, the Portal server process cannot read the file, the file is a symbolic link that points outside the plugin directory, or the file is named `core-rte-plugins.js`. For the reason, check the [log of the Plugin Manifest Server](#plugin-manifest-server). |
+| No manifest entry for your file | The file name is not valid, the file is in a subdirectory, the file is a configuration file, which the manifest lists in `configFiles` and not in `plugins`, the Portal server process cannot read the file, the file is a symbolic link that points outside the plugin directory, or the file is named `core-rte-plugins.js`. For the reason, check the [log of the Plugin Manifest Server](#plugin-manifest-server). |
 | A plugin loaded but no button appears | The plugin was left out by the `plugins` setting of the configuration file. Or its descriptor lacks `toolbarIconLabel` or `onToolbarActionClick`, so that the editor ignores the button. Or the message about an older cached copy appears. |
-| A plugin button does nothing | The page does not provide a function that the plugin calls: `performInsertImgIntoRTF` for `wcm-image`, `performInsertLinkIntoRTF` for `wcm-link`, `performInsertTagIntoField` for `wcm-tag`, and `insertEcmLink` for `wcm-remote-doc-link`. |
+| A plugin button does nothing | The page does not provide a function that the plugin calls: `performInsertImgIntoRTF` for `wcm-image`, `performInsertLinkIntoRTF` for `wcm-link`, `performInsertTagIntoField` for `wcm-tag`, and `insertEcmLink` for `wcm-remote-doc-link`. In Content Composer, a message says that the dialog is not available. |
 | Content Composer shows **The rich text editor was not started because its plugins or configuration could not be loaded from <URL>. Reload the page to try again.** | The Plugin Manifest Server answers with an error (for example `core.editor.enabled` is `false` or the server is not installed), a plugin or the configuration file failed its integrity check, or loading took too long. Content Composer does not start Core Editor without its plugins, and it has no **Retry** button. Open `https://<host>/wps/core-editor-plugins/v1/manifest`, fix the cause, and reload the page. |
 | `core-editor-config-cc.js` has no effect in Content Composer | The manifest does not list the file, or the file has a mistake. Check `configFiles` in the manifest and the console messages that start with `[DxRtePluginLoader]`. Copy the file into the plugin directory and reload the page. |
 | A feature such as tables, WCM links, WCM images, or the source code view is missing | The plugin is not loaded. Check that the manifest lists `core-rte-plugins.js`, and check `plugins.include`, `plugins.exclude`, `plugins.includeBundles`, and `plugins.excludeBundles` in the configuration file of the application. Some plugins are not offered in every application. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). |
@@ -178,7 +178,7 @@ For more information, refer to [Understanding the Plugin Manifest Server](plugin
 The Plugin Manifest Server writes messages with the logger names of the package `com.hcl.dx.wcm.core.editor.plugin`. The messages at the levels INFO and WARNING are in the log of the server:
 
 - **HCL DX Core:** `SystemOut.log`, which is by default in `/opt/HCL/wp_profile/logs/WebSphere_Portal`. A message has the following parts: the time stamp, the ID of the thread, the logger name that is shortened to 13 characters, the level (`I` for INFO and `W` for WARNING), and the text.
-- **WebEngine:** The log of the WebEngine has the time stamp, the ID of the thread, the full class name of the logger, the level, and the text.
+- **WebEngine (container deployments):** The log of the WebEngine has the time stamp, the ID of the thread, the full class name of the logger, the level, and the text.
 
 In container deployments, logging sidecar containers show the logs of the server. To read the messages, run `kubectl logs <pod> -n <namespace> -c system-out-log`. The pod of the WebEngine also has the sidecar container `trace-log`, which shows the trace log.
 
@@ -248,6 +248,9 @@ kubectl logs <pod> -n <namespace> -c system-out-log | grep -E "com.hcl.dx.wcm.co
 
 ???+ info "Related information"
     - [Overview of Core Editor](index.md)
+    - [Configuring Core Editor](configuration.md)
+    - [Configuring Core Editor for authoring applications](configuring_applications.md)
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
+    - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
     - [WCM logging and tracing](../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md)

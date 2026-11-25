@@ -19,7 +19,7 @@ For information about how to select Core Editor as the rich text editor in the W
 ## How configuration files work
 
 - Each configuration file is optional and applies to one application only. A file for one application never changes another application.
-- The file names are fixed. A file with a different name is not read as a configuration file.
+- The file names are fixed. A file with a different name is not read as a configuration file. A `.js` file with a different name in the plugin directory is loaded as a plugin.
 - If a configuration file does not exist, the editor starts with its default settings, and nothing is logged. The editor requests only the file that the manifest lists for its application.
 - If a file is empty, contains a script error, or does not set `window.DxCoreEditorConfig`, the editor starts with its default settings and writes one warning to the browser console.
 - The browser loads the file once for each page. A change is applied when the page is reloaded. Use a hard reload if the browser cached the page. Editors that are already open are not changed. You do not need to restart the server.
@@ -127,19 +127,6 @@ A configuration file can also provide settings to plugins, in `plugins.settings`
 
 ### Examples
 
-The following file hides the built-in **Bold** control and excludes the `media` and `visual-chars` plugins in the authoring portlet:
-
-```javascript
-window.DxCoreEditorConfig = {
-  props: {
-    enableBold: false
-  },
-  plugins: {
-    exclude: ['visual-chars', 'media']
-  }
-};
-```
-
 The following file, `core-editor-config-inplace.js`, hides the built-in **Font size** control in Site Manager:
 
 ```javascript
@@ -150,7 +137,7 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-The following file hides the built-in **Find and replace**, **Emoji**, and **Emoji dialog** controls:
+The following file, `core-editor-config-authoring.js`, hides the built-in **Find and replace**, **Emoji**, and **Emoji dialog** controls in the authoring portlet:
 
 ```javascript
 window.DxCoreEditorConfig = {
@@ -179,7 +166,7 @@ window.DxCoreEditorConfig = {
 ## Configuring Content Composer
 
 - **Availability:** Content Composer is available only in container deployments.
-- **Select the editor:** Core Editor is the only rich text editor of Content Composer, so there is no setting to select it. Content Composer ignores `core.editor.enabled`.
+- **Select the editor:** Core Editor is the only rich text editor of Content Composer, so there is no setting to select it. Content Composer does not read `core.editor.enabled`.
 - **Configuration file:** `core-editor-config-cc.js`.
 - **Loading failure:** Content Composer does not use `core.editor.plugins.on.load.failure`. If the Plugin Manifest Server, the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The field shows an error message that contains the URL of the manifest, and the stored value is not changed. This also applies to read-only editors. If `core.editor.enabled` is `false` or the Plugin Manifest Server is not installed, every rich text field in Content Composer shows this error.
 - **Rules that a configuration file cannot change:** Content Composer applies the following rules after it reads the configuration file.
@@ -198,28 +185,19 @@ window.DxCoreEditorConfig = {
 - **Configuration file:** `core-editor-config-presentation.js`. It has the same format and rules as the other configuration files. Presentation Designer loads the file from the Plugin Manifest Server and applies the `props` and `plugins` settings that it contains.
 - **Independent configuration:** Use a separate file for each application, so that you can configure Presentation Designer without changing the WCM authoring portlet, Site Manager, or Content Composer.
 
-## Differences between the WCM authoring portlet, Site Manager, and Content Composer
-
-| | WCM authoring portlet | Site Manager | Content Composer |
-|---|---|---|---|
-| Configuration file | `core-editor-config-authoring.js` | `core-editor-config-inplace.js` | `core-editor-config-cc.js` |
-| Selected by | Portlet setting or `authoring.defaultRichTextEditor` | `inplaceEdit.defaultRichTextEditor` | Not selectable. Core Editor is the only editor. |
-| `core.editor.plugins.on.load.failure` applies | Yes | Yes | No. The editor does not start if loading fails. |
-| `enableFullscreen` default | On | Off | On |
-| `enablePlaceholder` default | On | Off | On |
-| Style-driven setting applies | Yes | No | Yes |
-
 ## Limitations
 
 - Each application has one configuration file, and there are no override layers.
 - You cannot modify the toolbar layout, button order, or editor appearance through configuration. You can show or hide built-in controls with `props`, and you can load or exclude plugins with `plugins`.
 - Only the flags in the table of [Show or hide controls](#show-or-hide-controls-props) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
-- A configuration file is served to the browser. Settings are client-side configuration and not a security boundary. Do not store secrets in a configuration file.
+- A configuration file is served to the browser. Settings are client-side configuration and not a security boundary.
 - In Content Composer, a configuration file cannot override the rules for **Hide font/size/color**, **Disable Source Mode**, and read-only editors. For the loading failure behavior and for image upload, refer to [Configuring Content Composer](#configuring-content-composer).
 
 ???+ info "Related information"
     - [Overview of Core Editor](index.md)
     - [Configuring Core Editor](configuration.md)
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
+    - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
+    - [Authoring template fields](../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md)
     - [Troubleshooting and logging for Core Editor](troubleshooting.md)

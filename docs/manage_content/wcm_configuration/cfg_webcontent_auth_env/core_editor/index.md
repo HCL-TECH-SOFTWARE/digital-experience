@@ -4,7 +4,7 @@ This topic describes Core Editor in HCL Web Content Manager (WCM), including its
 
 Core Editor is a rich text editor (RTE) available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE) and Advanced Editor (CKEditor).
 
-![Core Editor with the toolbar of the included plugins and sample content](../../../../images/hcl_core_editor.png){ width="900" }
+![Core Editor with the toolbar of the included plugins and sample content](../../../../images/core_editor_banner.png){ width="900" }
 
 Core Editor is available in the following applications:
 
@@ -18,7 +18,7 @@ Many of the features that are described in this topic are provided by plugins. T
 !!! warning "Content can change when it is opened in Core Editor"
     Content that does not match the editor schema is removed when the content is loaded or saved. Opening and saving a rich text element or a rich text component that was created with another editor (Enhanced or Advanced) in Core Editor therefore transforms the saved markup, even if no visible changes are made.
 
-    Use Core Editor only for new content. Before you switch editors for existing content, read [Content security](#content-security) and the [Limitations](#limitations).
+    Use Core Editor for new content, or test existing content in it first. Core Editor is the only rich text editor of Content Composer, so test existing content before you open it there. For more information, refer to [Content security](#content-security) and [Limitations](#limitations).
 
 ## Using Core Editor in the WCM authoring portlet
 
@@ -108,18 +108,21 @@ Core Editor keeps only the HTML elements and attributes that match its schema, i
 !!! danger "Content that does not match the editor schema is removed when the content is loaded or saved"
     Core Editor keeps only the HTML elements and attributes that its schema and the loaded plugins support. It removes everything else, and the removed markup is not restored when the content is saved. Removed content can include tables (which need the `table` plugin), iframes (which need the `page-embed` plugin), custom markup, and styling that other editors allow.
 
-    Before you use Core Editor for existing content, or exclude a plugin with `plugins.exclude`, check the content that is affected. Use Core Editor only for new content, unless you tested the existing content in it.
+    Before you exclude a plugin with `plugins.exclude`, check the content that needs it.
 
 - **Pasted content:** The `power-paste` plugin removes Office-specific markup, event handlers, and JavaScript URLs from content that is pasted from Microsoft Word and Excel. When authors paste Markdown in the Markdown dialog, raw HTML is escaped, and `javascript:` and non-image `data:` URLs are removed.
-- **iframes:** An `<iframe>` element cannot be created in Core Editor unless an administrator enables the `page-embed` plugin and lists the allowed source hosts in the configuration file of the application. By default, only HTTPS addresses are allowed, and hosts that are not listed are denied. While the `page-embed` plugin is loaded, an `<iframe>` that already exists in content is kept unchanged. If you exclude `page-embed`, existing iframes are removed when the content is edited and saved. An `<iframe>` that is pasted from another source is removed if it is not allowed. For the settings, refer to [page-embed](plugins/index.md#page-embed).
+- **iframes:** An `<iframe>` element cannot be created in Core Editor unless an administrator enables the `page-embed` plugin and lists the allowed source hosts. While the `page-embed` plugin is loaded, even if it is disabled, an `<iframe>` that already exists in content is kept unchanged, and an `<iframe>` that is pasted from another source is removed if it is not allowed. If you exclude `page-embed`, existing iframes are removed when the content is edited and saved. For the settings, refer to [page-embed](plugins/index.md#page-embed).
 - **Policy is not enforcement:** The allowed sources are enforced in the browser of the author. They are not enforced on the server. Allow each source in the `frame-src` directive of the content security policy of the authoring pages and of the delivery pages, and validate content on the server if you need an enforcement boundary.
 
 ## Limitations
 
-The limitations of Core Editor are described in the topic of the area that they apply to. Refer to the Limitations sections of [the plugins](plugins/index.md#limitations-of-the-plugins), [the configuration for the applications](configuring_applications.md#limitations), [custom plugins](plugins/creating_plugins.md#limitations), and [the Plugin Manifest Server](plugin_manifest_server.md#limitations).
+The limitations of Core Editor are described in the topic of the area that they apply to. Refer to the Limitations sections of [enabling and setting the default editor](configuration.md#limitations), [the plugins](plugins/index.md#limitations-of-the-plugins), [the configuration for the applications](configuring_applications.md#limitations), [custom plugins](plugins/creating_plugins.md#limitations), and [the Plugin Manifest Server](plugin_manifest_server.md#limitations).
 
 ???+ info "Related information"
     - [Configuring Core Editor](configuration.md)
+    - [Configuring Core Editor for authoring applications](configuring_applications.md)
+    - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
     - [Plugins included with Core Editor](plugins/index.md)
+    - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
     - [Troubleshooting and logging for Core Editor](troubleshooting.md)
     - [Editor options](../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)
