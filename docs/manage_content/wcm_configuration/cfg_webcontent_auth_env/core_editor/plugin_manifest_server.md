@@ -5,7 +5,7 @@ The Plugin Manifest Server serves the plugins and the configuration files of Cor
 The Plugin Manifest Server is installed with HCL DX Core as the `CoreEditorPluginServer` application. In container deployments, the WebEngine also runs the Plugin Manifest Server. By default, its context root is `/wps/core-editor-plugins`, below the Portal context root.
 
 !!! note
-    The procedures in this topic are written for HCL DX Core, in container and on-premises deployments. For the WebEngine in a container deployment, use the Helm value `configuration.webEngine.customConfigMaps` instead of `configuration.core.customConfigMaps`, and read the logs of the WebEngine pod. For more information, refer to [Plugin directory](#plugin-directory) and [Plugin Manifest Server](troubleshooting.md#plugin-manifest-server).
+    The procedures in this topic are written for HCL DX Core, in container and on-premises deployments. For the WebEngine in a container deployment, use the Helm value `configuration.webEngine.customConfigMaps` instead of `configuration.core.customConfigMaps`, and read the logs of the WebEngine pod. For more information, refer to [Plugin directory](#plugin-directory) and [Plugin Manifest Server](logging_and_tracing.md#plugin-manifest-server).
 
 ## How it works
 
@@ -152,7 +152,7 @@ A configuration file that is loaded but sets no configuration, and a plugin that
     - Each listed `url` returns `200`.
     - A `404` without a JSON body, which is an error page of the application server, means that `core.editor.enabled` is `false` or that the Plugin Manifest Server is not installed. On-premises, also check that the `CoreEditorPluginServer` application is started. A `404` with a JSON body that has the `code` `NOT_FOUND` or `ASSET_NOT_FOUND` comes from the Plugin Manifest Server and means that the endpoint or the file does not exist.
 
-For the log messages and the trace strings of the Plugin Manifest Server, and for problems in the browser, refer to [Troubleshooting and logging for Core Editor](troubleshooting.md#logging-and-tracing).
+For the log messages and the trace strings of the Plugin Manifest Server, and for problems in the browser, refer to [Logging and tracing for Core Editor](logging_and_tracing.md#plugin-manifest-server).
 
 ## Limitations
 
@@ -167,4 +167,4 @@ For the log messages and the trace strings of the Plugin Manifest Server, and fo
     - [Configuring Core Editor for authoring applications](configuring_applications.md)
     - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
-    - [Troubleshooting and logging for Core Editor](troubleshooting.md)
+    - [Logging and tracing for Core Editor](logging_and_tracing.md)

@@ -283,11 +283,11 @@ For the other security considerations, including secrets and integrity values, r
 - A plugin is not isolated from the page. For more information, refer to [Security considerations](#security-considerations).
 - Each pod or node must have its own copy of the file. A ConfigMap provides the files to every Core pod.
 
-For help with problems, refer to [Troubleshooting and logging for Core Editor](../troubleshooting.md).
+For help with problems, refer to [Logging and tracing for Core Editor](../logging_and_tracing.md).
 
 ???+ info "Related information"
     - [Overview of Core Editor](../index.md)
     - [Plugins included with Core Editor](index.md)
     - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)
     - [Configuring Core Editor for authoring applications](../configuring_applications.md)
-    - [Troubleshooting and logging for Core Editor](../troubleshooting.md)
+    - [Logging and tracing for Core Editor](../logging_and_tracing.md)

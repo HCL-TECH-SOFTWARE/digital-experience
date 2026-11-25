@@ -48,7 +48,7 @@ If a value is not valid, the plugin uses the default value. Settings can contain
 
 ## WCM plugins
 
-The WCM plugins connect Core Editor with the dialogs and pickers of HCL Web Content Manager. Each plugin calls a function of the page that contains the editor. If the page does not provide the function, the button does nothing. Content Composer shows a message that the dialog is not available. The plugins have no settings. To remove one, add its name to `plugins.exclude`.
+The WCM plugins connect Core Editor with the dialogs and pickers of HCL Web Content Manager. Each plugin calls a function of the page that contains the editor. If the page does not provide the function, the button does nothing. In Content Composer, the button shows an error message instead. The plugins have no settings. To remove one, add its name to `plugins.exclude`.
 
 ### ![wcm-image toolbar icon](../../../../../images/core_editor_icon_wcm_image.png){ width="24" style="vertical-align: middle;" } wcm-image
 
@@ -56,7 +56,7 @@ Inserts an image with the WCM image picker, which gives access to WCM libraries 
 
 - The plugin marks WCM images with the attribute `data-wcm-image="true"`. It also recognizes images that were inserted with the `wcmsrc` attribute.
 - The toolbar button appears pressed when a WCM image is selected. It is disabled when a selected image is not a WCM image, and the plugin cannot edit that image.
-- In Content Composer, the button opens the **Insert Image** dialog of HCL DX, or the media library when that dialog cannot be read and DAM is enabled. If neither can be opened, Content Composer shows a message that the dialog is not available.
+- In Content Composer, the button opens the **Insert Image** dialog. If the Web Content Authoring page cannot be read and DAM is enabled, the button opens the media library instead. If the dialog cannot be opened, Content Composer shows an error message.
 
 ### ![wcm-link toolbar icon](../../../../../images/core_editor_icon_wcm_link.png){ width="24" style="vertical-align: middle;" } wcm-link
 
@@ -365,7 +365,7 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
 
 - If a plugin is excluded or does not load, its feature is not available. Content that needs the plugin, for example a table, may be removed when the content is saved.
 - Only the plugins that are listed in [Plugin settings](#plugin-settings) have settings. Settings accept only plain data, within the limits that are described there. They are applied in the browser of the author and are not a security boundary. Do not store secrets in them.
-- The WCM plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` call a function of the page. If the page does not provide the function, the button does nothing. An editable editor in Content Composer has the buttons of the WCM plugins. If the author selects a button and the dialog cannot be opened, Content Composer shows a message that the dialog is not available.
+- The WCM plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` call a function of the page. If the page does not provide the function, the button does nothing. Content Composer shows the buttons of the WCM plugins in the toolbar of an editable field. If the author selects a button and the dialog cannot be opened, Content Composer shows an error message.
 - A dedicated spell check service (such as TinyMCEServices for the Enhanced Editor) is not included. Browser-native spell checking is supported, and the `spellcheck` plugin switches it on or off.
 - Plugin labels, dialogs, messages, and accessible names are provided in English unless a translation is available. Missing messages use English text. Right-to-left languages set the matching direction in the plugin dialogs. Host editor controls are not translated by the plugins.
 - Limitations that apply to one plugin are described in the section of that plugin, for example [edit-image](#edit-image), [page-embed](#page-embed), [code-block](#code-block), [markdown](#markdown), [accessibility-checker](#accessibility-checker), and [word-count](#word-count).
@@ -375,4 +375,4 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
     - [Creating and deploying a Core Editor plugin](creating_plugins.md)
     - [Configuring Core Editor for authoring applications](../configuring_applications.md)
     - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)
-    - [Troubleshooting and logging for Core Editor](../troubleshooting.md)
+    - [Logging and tracing for Core Editor](../logging_and_tracing.md)

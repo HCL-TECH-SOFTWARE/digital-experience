@@ -124,5 +124,5 @@ The limitations of Core Editor are described in the topic of the area that they 
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
     - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
-    - [Troubleshooting and logging for Core Editor](troubleshooting.md)
+    - [Logging and tracing for Core Editor](logging_and_tracing.md)
     - [Editor options](../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)

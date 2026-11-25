@@ -173,7 +173,7 @@ window.DxCoreEditorConfig = {
     - For an element with **Hide font/size/color** selected (Style driven), the controls for font family, font size, font color, background color, and formatting style are off, and the `font-color` and `background-color` plugins are not used.
     - If **Disable Source Mode** is selected for an element, the `code-view` plugin is not used.
     - A read-only editor does not use the `word-count` plugin.
-- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` open dialogs of HCL DX. An editable editor in Content Composer has the buttons of these plugins. If the author selects a button and the dialog cannot be opened, Content Composer shows a message that the dialog is not available. `wcm-link` and `wcm-tag` need the Web Content Authoring page of the portal, and `wcm-image` opens the **Insert Image** dialog of that page, or the media library (DAM) when the page cannot be read and DAM is enabled. `wcm-remote-doc-link` needs the remote document dialog of the portal. Content Composer must run on the same origin as the portal.
+- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` add toolbar buttons that open dialogs of HCL DX. Content Composer shows these buttons in the toolbar of an editable field. If the author selects a button and the dialog cannot be opened, Content Composer shows an error message. For example, the author cannot open the Web Content Authoring page, or the browser blocks the pop-up window of the dialog. `wcm-link` and `wcm-tag` need the Web Content Authoring page of the portal. `wcm-image` opens the **Insert Image** dialog of that page. If that page cannot be read and DAM is enabled, it opens the media library instead. `wcm-remote-doc-link` needs the remote document dialog of the portal. Content Composer must run on the same origin as the portal.
 - **Image upload:** Image upload is off in Content Composer.
 
 !!! note
@@ -200,4 +200,4 @@ window.DxCoreEditorConfig = {
     - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
     - [Authoring template fields](../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md)
-    - [Troubleshooting and logging for Core Editor](troubleshooting.md)
+    - [Logging and tracing for Core Editor](logging_and_tracing.md)

@@ -5,4 +5,4 @@ nav:
     - Understanding the Plugin Manifest Server: plugin_manifest_server.md
     - Configuring Core Editor for authoring applications: configuring_applications.md
     - plugins
-    - Troubleshooting and logging for Core Editor: troubleshooting.md
+    - Logging and tracing for Core Editor: logging_and_tracing.md

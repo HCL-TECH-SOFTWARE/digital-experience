@@ -100,4 +100,4 @@ Content Composer needs the Plugin Manifest Server, and Core Editor is its only r
     - [Web content authoring options](../wcm_config_prop_authoring.md)
     - [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
     - [Overview of Core Editor](index.md)
-    - [Troubleshooting and logging for Core Editor](troubleshooting.md)
+    - [Logging and tracing for Core Editor](logging_and_tracing.md)
