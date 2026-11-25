@@ -12,7 +12,7 @@ Core Editor is available in two contexts:
 - **[Site Manager](../../wcm_authoring/inline_editing/index.md)**: Used for in-place editing of rich text content directly on the rendered page.
 
 !!! warning
-    Opening and saving rich text elements or rich text components that were originally created using another editor (Enhanced or Advanced) in Core Editor will transform the saved markup, even if no visible changes are made. HTML elements and styling that are unsupported by Core Editor (such as tables, images, iframes, and custom markup) may be removed.
+    Opening and saving rich text elements or rich text components originally created using another editor (Enhanced) in Core Editor transform the saved markup, even if no visible changes are made. HTML elements and styling that are unsupported by Core Editor (such as tables, images, iframes, and custom markup) may be removed.
 
     It is recommended to use Core Editor only for new content. For existing content, review the [Limitations](#limitations) and [Content security](#content-security) sections before switching editors to avoid unintended markup and styling changes.
 
@@ -51,8 +51,8 @@ Core Editor is an optional RTE that is available by default. It is not set as th
         | Property | Default | Description |
         |----------|---------|-------------|
         | `core.editor.enabled` | `true` | If `true`, Core Editor appears as an RTE option in the authoring portlet and is accepted as a valid in-place RTE. If `false`, Core Editor is hidden and any existing selections fall back silently to the platform default. |
-        | `authoring.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for new or unconfigured authoring portlet instances. Other supported value: `TinyMCE`. |
-        | `inplaceEdit.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for in-place editing in Site Manager. Other supported value: `TinyMCE`. |
+        | `authoring.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for new or unconfigured authoring portlet instances. Set to `TinyMCE` to use TinyMCE instead. |
+        | `inplaceEdit.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for in-place editing in Site Manager. Set to `TinyMCE` to use TinyMCE instead. |
 
     2. Restart the Portal server.
 
@@ -111,7 +111,7 @@ To hide Core Editor from the RTE dropdown:
     1. Set `core.editor.enabled` to `false` in the **WCM WCMConfigService** REP.
     2. Restart the Portal server.
 
-When Core Editor is disabled, Core Editor does not appear in the authoring portlet RTE dropdown. Any authoring portlet instances previously configured to use Core Editor revert to the Enhanced Editor (TinyMCE). Site Manager in-place editing falls back to the Enhanced Editor (TinyMCE) if `inplaceEdit.defaultRichTextEditor` was set to `CoreEditor`.
+When Core Editor is disabled, Core Editor does not appear in the authoring portlet RTE dropdown. Any authoring portlet instances previously configured to use Core Editor revert to the Enhanced Editor (TinyMCE). Site Manager in-place editing falls back to the Enhanced Editor (TinyMCE) if `inplaceEdit.defaultRichTextEditor` is set to `CoreEditor`.
 
 ## Supported features
 
