@@ -8,6 +8,8 @@ Core Editor includes a set of plugins that add editing features. The plugins are
 
 Plugins are identified by their name, for example `table`. Use this name in the `plugins.include` and `plugins.exclude` settings.
 
+If a plugin is excluded or does not load, its feature is not available. Content that needs the plugin, for example a table, can be removed when the content is saved. Check the content before you exclude a plugin. For more information, refer to [Content security](../index.md#content-security).
+
 ## Locating the plugins in the toolbar
 
 In the following image, a blue box and a label mark the toolbar button of each plugin that is included with Core Editor. The label is the name of the plugin. The buttons without a box are built-in features of Core Editor. The image shows the toolbar with the `page-embed` plugin enabled. This plugin is disabled until an administrator enables it. The plugins `edit-image`, `word-count`, `power-paste`, and `block-cursors` have no toolbar button, so they are not in the image. The buttons that an application shows depend on the plugins that are available in it and on the `plugins` setting of its configuration file.
@@ -46,6 +48,9 @@ window.DxCoreEditorConfig = {
 
 If a value is not valid, the plugin uses the default value. Settings can contain strings, finite numbers, Booleans, `null`, arrays, and plain objects. The maximum depth is 8. Each plugin can have at most 1,000 values, and a string can have at most 4,096 characters. Invalid values and keys are dropped, and a warning in the browser console names the path, not the value.
 
+!!! note
+    Settings are applied in the browser of the author and are not a security boundary. Do not store secrets in them.
+
 ## WCM plugins
 
 The WCM plugins connect Core Editor with the dialogs and pickers of HCL Web Content Manager. Each plugin calls a function of the page that contains the editor. If the page does not provide the function, the button does nothing. In Content Composer, the button shows an error message instead. The plugins have no settings. To remove one, add its name to `plugins.exclude`.
@@ -56,7 +61,7 @@ Inserts an image with the WCM image picker, which gives access to WCM libraries 
 
 - The plugin marks WCM images with the attribute `data-wcm-image="true"`. It also recognizes images that were inserted with the `wcmsrc` attribute.
 - The toolbar button appears pressed when a WCM image is selected. It is disabled when a selected image is not a WCM image, and the plugin cannot edit that image.
-- In Content Composer, the button opens the **Insert Image** dialog. If the Web Content Authoring page cannot be read and DAM is enabled, the button opens the media library instead. If the dialog cannot be opened, Content Composer shows an error message.
+- In Content Composer, the button is shown only when Digital Asset Management (DAM) is enabled.
 
 ### ![wcm-link toolbar icon](../../../../../images/core_editor_icon_wcm_link.png){ width="24" style="vertical-align: middle;" } wcm-link
 
@@ -363,12 +368,9 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
 
 ## Limitations of the plugins
 
-- If a plugin is excluded or does not load, its feature is not available. Content that needs the plugin, for example a table, may be removed when the content is saved.
-- Only the plugins that are listed in [Plugin settings](#plugin-settings) have settings. Settings accept only plain data, within the limits that are described there. They are applied in the browser of the author and are not a security boundary. Do not store secrets in them.
-- The WCM plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` call a function of the page. If the page does not provide the function, the button does nothing. Content Composer shows the buttons of the WCM plugins in the toolbar of an editable field. If the author selects a button and the dialog cannot be opened, Content Composer shows an error message.
+- Only the plugins that are listed in [Plugin settings](#plugin-settings) have settings. You can only include or exclude the other plugins.
 - A dedicated spell check service (such as TinyMCEServices for the Enhanced Editor) is not included. Browser-native spell checking is supported, and the `spellcheck` plugin switches it on or off.
 - Plugin labels, dialogs, messages, and accessible names are provided in English unless a translation is available. Missing messages use English text. Right-to-left languages set the matching direction in the plugin dialogs. Host editor controls are not translated by the plugins.
-- Limitations that apply to one plugin are described in the section of that plugin, for example [edit-image](#edit-image), [page-embed](#page-embed), [code-block](#code-block), [markdown](#markdown), [accessibility-checker](#accessibility-checker), and [word-count](#word-count).
 
 ???+ info "Related information"
     - [Overview of Core Editor](../index.md)

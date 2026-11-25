@@ -157,8 +157,9 @@ For the log messages and the trace strings of the Plugin Manifest Server, and fo
 ## Limitations
 
 - The Plugin Manifest Server is read-only. You add, change, and remove files by placing files in the plugin directory.
-- The server reads the local file system of each pod or node. For more information, refer to [Plugin directory](#plugin-directory).
 - The server serves only `.js` files and `.nls.<locale>.json` translation files. A plugin cannot use style sheets or other files from the plugin directory.
+- The server serves only files that are directly in the plugin directory. It ignores subdirectories.
+- The file `core-rte-plugins.js` cannot be replaced. To replace an included plugin, exclude it and add your own plugin with a different name.
 - The server does not send CORS headers. An application on a different origin needs a reverse proxy.
 
 ???+ info "Related information"

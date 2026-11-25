@@ -278,10 +278,8 @@ For the other security considerations, including secrets and integrity values, r
 
 - A plugin is one `.js` file. A plugin cannot use style sheets or other files from the plugin directory. Use inline SVG for icons.
 - The `action.isActive` field is ignored.
-- The manifest is read once for each page. A new or changed plugin is available the next time that a page is loaded.
+- The toolbar shows the icon of a plugin as an image, so the icon cannot change its color.
 - A plugin that uses TipTap must contain its own TipTap runtime.
-- A plugin is not isolated from the page. For more information, refer to [Security considerations](#security-considerations).
-- Each pod or node must have its own copy of the file. A ConfigMap provides the files to every Core pod.
 
 For help with problems, refer to [Logging and tracing for Core Editor](../logging_and_tracing.md).
 

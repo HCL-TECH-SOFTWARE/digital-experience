@@ -27,6 +27,7 @@ For information about how to select Core Editor as the rich text editor in the W
 - Settings that Core Editor does not recognize are ignored. Each one is reported once in the browser console as `Ignored in <file>: ...`, and the editor still starts.
 - Flags with the prefix `DEVenable` are for internal testing. They are ignored in a configuration file.
 - Anyone who can reach the Plugin Manifest Server can read a configuration file, unless `core.editor.plugins.requireAuth` is `true`. Do not store secrets in it.
+- A configuration file is served to the browser. Its settings are client-side configuration and are not a security boundary.
 
 To add or change a configuration file, copy it into the plugin directory the same way as a plugin. For the steps, refer to [Deploy the plugin](plugins/creating_plugins.md#deploying-the-plugin). To return to the default settings, remove the file and reload the page.
 
@@ -173,7 +174,7 @@ window.DxCoreEditorConfig = {
     - For an element with **Hide font/size/color** selected (Style driven), the controls for font family, font size, font color, background color, and formatting style are off, and the `font-color` and `background-color` plugins are not used.
     - If **Disable Source Mode** is selected for an element, the `code-view` plugin is not used.
     - A read-only editor does not use the `word-count` plugin.
-- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` add toolbar buttons that open dialogs of HCL DX. Content Composer shows these buttons in the toolbar of an editable field. If the author selects a button and the dialog cannot be opened, Content Composer shows an error message. For example, the author cannot open the Web Content Authoring page, or the browser blocks the pop-up window of the dialog. `wcm-link` and `wcm-tag` need the Web Content Authoring page of the portal. `wcm-image` opens the **Insert Image** dialog of that page. If that page cannot be read and Digital Asset Management (DAM) is enabled, it opens the media library instead. `wcm-remote-doc-link` needs the remote document dialog of the portal. Content Composer must run on the same origin as the portal.
+- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` add toolbar buttons that open dialogs of HCL DX. Content Composer shows these buttons in the toolbar of an editable field, except the `wcm-image` button, which it shows only when Digital Asset Management (DAM) is enabled.
 - **Image upload:** Image upload is off in Content Composer.
 
 !!! note
@@ -187,11 +188,10 @@ window.DxCoreEditorConfig = {
 
 ## Limitations
 
+- A configuration file cannot show the controls for formatting style, font family, font size, font color, and background color in a field that has **Hide font/size/color** selected. In Content Composer, it also cannot change the rules for **Disable Source Mode** and for read-only editors. For more information, refer to [Configuring the WCM authoring portlet](#configuring-the-wcm-authoring-portlet) and [Configuring Content Composer](#configuring-content-composer).
 - Each application has one configuration file, and there are no override layers.
 - You cannot modify the toolbar layout, button order, or editor appearance through configuration. You can show or hide built-in controls with `props`, and you can load or exclude plugins with `plugins`.
 - Only the flags in the table of [Show or hide controls](#show-or-hide-controls-props) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
-- A configuration file is served to the browser. Settings are client-side configuration and not a security boundary.
-- In Content Composer, a configuration file cannot override the rules for **Hide font/size/color**, **Disable Source Mode**, and read-only editors. For the loading failure behavior and for image upload, refer to [Configuring Content Composer](#configuring-content-composer).
 
 ???+ info "Related information"
     - [Overview of Core Editor](index.md)

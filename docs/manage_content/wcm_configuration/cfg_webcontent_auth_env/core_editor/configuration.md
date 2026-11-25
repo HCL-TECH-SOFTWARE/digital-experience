@@ -2,6 +2,8 @@
 
 This topic describes how to enable Core Editor, set it as the in-place editor for Site Manager, set it as the default rich text editor (RTE), and disable it. For the supported features and limitations, refer to [Overview of Core Editor](index.md).
 
+The settings in this topic apply to the WCM authoring portlet and to Site Manager. Core Editor is the only rich text editor of Content Composer, so Content Composer does not use them. For the effect of `core.editor.enabled` on Content Composer, refer to [Disabling Core Editor](#disabling-core-editor).
+
 To change which controls and plugins Core Editor offers in each application, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). To add your own plugins, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md) and [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md).
 
 ## Enabling Core Editor
@@ -90,7 +92,6 @@ Content Composer needs the Plugin Manifest Server, and Core Editor is its only r
 
 ## Limitations
 
-- The settings in this topic apply to the WCM authoring portlet and to Site Manager. Core Editor is the only rich text editor of Content Composer, so Content Composer does not use them. For the effect of `core.editor.enabled`, refer to [Disabling Core Editor](#disabling-core-editor).
 - On containers, `coreEditor.default` sets the default editor of the authoring portlet and of Site Manager together. You cannot set only one of them.
 
 ???+ info "Related information"
