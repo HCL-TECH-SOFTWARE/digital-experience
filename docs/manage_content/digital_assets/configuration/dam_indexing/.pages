@@ -3,3 +3,4 @@ nav:
     - index.md
     - configure_dam_indexing.md
     - using_dam_indexing.md
+    - dam_indexing_limitations.md
