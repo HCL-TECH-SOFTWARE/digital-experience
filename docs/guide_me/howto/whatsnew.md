@@ -20,7 +20,7 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
-||||
+|Migrated|Themes|[How to add a logout link to your site theme](./themes/AddLogoutLinkToSite.md)|
 
 ## CF239
 

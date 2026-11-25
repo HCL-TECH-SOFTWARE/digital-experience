@@ -1,4 +1,4 @@
-# How to add a logout link to your site / theme
+# How to add a logout link to your site theme
 
 ## Applies to
 
@@ -6,23 +6,27 @@
 
 ## Introduction
 
-This document describes how to add a logout link to the page. The logout link is best added through the theme header. This way it will appear on the header for every page that uses your theme.  
+You can display a logout link across every page of your site by adding to your custom HCL Digital Experience (DX) theme. Placing the link inside a dynamic content spot applies the change globally to all pages using that theme. This article explains how to add a logout link to your custom theme.
 
 ## Instructions
 
-You can add a logout link in your custom theme (dynamic content spot) in e.g. the header.
+To add a logout link to the header of your theme, perform the following steps:
 
-For example, in the **commonActions.jsp** file in your theme add code like the following:  
+1. Open the JSP file mapped to your theme's header dynamic spot.
+    - For example, `commonActions.jsp` which is found in the standard HCL DX themes.
 
-```html
-<a id="logoutlink" href="<portal-navigation:url command='LogoutUser' keepNavigationalState='false'/>"><portal-fmt:text key="link.logout" bundle="nls.engine"/></a>
-```
+2. Add the following code to the file:
 
-After making the change:
+    ```html
+    <a id="logoutlink" href="<portal-navigation:url command='LogoutUser' keepNavigationalState='false'/>"><portal-fmt:text key="link.logout" bundle="nls.engine"/></a>
+    ```
 
-1. Redeploy your theme.
-2. Invalidate the Cache using the theme analyzer.
-3. Clear the browser cache.
-4. Load a page that uses your custom theme to see the logout link.
+    - `<portal-navigation:url>`: Generates the portal action URL for the anchor tag's `href` attribute.
+    - `command='LogoutUser'`: Triggers the portal logout command to end the current user session.
+    - `keepNavigationalState='false'`: Clears the user's current navigational state upon logging out so session data does not persist.
+    - `<portal-fmt:text>`: Retrieves the localized display text for the logout link using the link.logout key from the nls.engine resource bundle.
 
-The page should display your logout link in the header.  
+3. Save the file and redeploy your theme.
+4. Invalidate the cache with the theme analyzer. Alternatively, select **Themes** \> **Analyzer** \> **Utilities** \> **Control Center** \> **Invalidate cache**. <!--should we expand the instructions? for step 4 can't test out the theme analyzer, can you assist where i can find this? I found the steps in another article-->
+5. Clear the browser cache.
+6. Load a page that uses your custom theme to see the logout link.
