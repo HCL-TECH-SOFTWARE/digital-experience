@@ -174,19 +174,19 @@ window.DxCoreEditorConfig = {
 - **Select the editor:** Set `inplaceEdit.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Configuring Core Editor](configuration.md).
 - **Configuration file:** `core-editor-config-inplace.js`.
 - **Loading failure:** The value of `core.editor.plugins.on.load.failure` applies, as in the authoring portlet.
-- **Use stylesheet, hide fonts/size/color:** This option of an authoring template is not applied in Site Manager. The formatting controls are always available.
+- **Use stylesheet, hide fonts/size/color:** This option of an authoring template is not applied in Site Manager. The formatting controls remain available.
 
 ## Configuring Content Composer
 
 - **Availability:** Content Composer is available only in container deployments.
-- **Select the editor:** Content Composer always uses Core Editor. There is no setting to select it. Content Composer ignores `core.editor.enabled`.
+- **Select the editor:** Core Editor is the only rich text editor of Content Composer, so there is no setting to select it. Content Composer ignores `core.editor.enabled`.
 - **Configuration file:** `core-editor-config-cc.js`.
 - **Loading failure:** Content Composer does not use `core.editor.plugins.on.load.failure`. If the Plugin Manifest Server, the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The field shows an error message that contains the URL of the manifest, and the stored value is not changed. This also applies to read-only editors. If `core.editor.enabled` is `false` or the Plugin Manifest Server is not installed, every rich text field in Content Composer shows this error.
 - **Rules that a configuration file cannot change:** Content Composer applies the following rules after it reads the configuration file.
     - For an element with **Hide font/size/color** selected (Style driven), the controls for font family, font size, font color, background color, and formatting style are off, and the `font-color` and `background-color` plugins are not used.
     - If **Disable Source Mode** is selected for an element, the `code-view` plugin is not used.
     - A read-only editor does not use the `word-count` plugin.
-- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` open dialogs of HCL DX. Content Composer offers each plugin only when it can open the matching dialog. A plugin whose dialog is not available is left out of the toolbar, so there is no button that does nothing. `wcm-link` and `wcm-tag` are offered when the Web Content Authoring page of the portal can be opened. `wcm-image` is offered when the **Insert Image** dialog of that page can be opened, or else when the media library (DAM) is enabled. `wcm-remote-doc-link` is offered when the portal provides the remote document dialog. Content Composer must run on the same origin as the portal.
+- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` open dialogs of HCL DX. An editable editor in Content Composer has the buttons of these plugins. If the author selects a button and the dialog cannot be opened, Content Composer shows a message that the dialog is not available. `wcm-link` and `wcm-tag` need the Web Content Authoring page of the portal, and `wcm-image` opens the **Insert Image** dialog of that page, or the media library (DAM) when the page cannot be read and DAM is enabled. `wcm-remote-doc-link` needs the remote document dialog of the portal. Content Composer must run on the same origin as the portal.
 - **Image upload:** Image upload is off in Content Composer.
 
 !!! note
@@ -203,7 +203,7 @@ window.DxCoreEditorConfig = {
 | | WCM authoring portlet | Site Manager | Content Composer |
 |---|---|---|---|
 | Configuration file | `core-editor-config-authoring.js` | `core-editor-config-inplace.js` | `core-editor-config-cc.js` |
-| Selected by | Portlet setting or `authoring.defaultRichTextEditor` | `inplaceEdit.defaultRichTextEditor` | Always |
+| Selected by | Portlet setting or `authoring.defaultRichTextEditor` | `inplaceEdit.defaultRichTextEditor` | Not selectable. Core Editor is the only editor. |
 | `core.editor.plugins.on.load.failure` applies | Yes | Yes | No. The editor does not start if loading fails. |
 | `enableFullscreen` default | On | Off | On |
 | `enablePlaceholder` default | On | Off | On |

@@ -89,7 +89,7 @@ When Core Editor is disabled, Core Editor does not appear in the authoring portl
 
 ## Limitations
 
-- The settings in this topic apply to the WCM authoring portlet and to Site Manager. Content Composer always uses Core Editor and ignores them. For more information, refer to [Configuring Content Composer](configuring_applications.md#configuring-content-composer).
+- The settings in this topic apply to the WCM authoring portlet and to Site Manager. Core Editor is the only rich text editor of Content Composer, so Content Composer ignores them. For more information, refer to [Configuring Content Composer](configuring_applications.md#configuring-content-composer).
 
 ???+ info "Related information"
     - [Configuring Core Editor for authoring applications](configuring_applications.md)

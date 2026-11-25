@@ -20,7 +20,7 @@ In the following image, a blue box and a label mark the toolbar button of each p
 |-------------|-----------------------------|
 | WCM authoring portlet | The plugins are available. The WCM plugins use functions of the authoring page. |
 | Site Manager | The plugins are available. The WCM plugins use functions of the page. |
-| Content Composer | The plugins are available, with the following exceptions. Content Composer offers a WCM plugin only when it can open the matching dialog. A read-only editor does not use `word-count`. If **Disable Source Mode** is selected for an element, `code-view` is not used. For an element with **Hide font/size/color** selected, `font-color` and `background-color` are not used. |
+| Content Composer | The plugins are available, with the following exceptions. A read-only editor does not use `word-count`. If **Disable Source Mode** is selected for an element, `code-view` is not used. For an element with **Hide font/size/color** selected, `font-color` and `background-color` are not used. |
 | Presentation Designer | The plugins are loaded and filtered in the same way as in the other applications. The configuration file is `core-editor-config-presentation.js`. |
 
 ## Plugin settings
@@ -56,7 +56,7 @@ Inserts an image with the WCM image picker, which gives access to WCM libraries 
 
 - The plugin marks WCM images with the attribute `data-wcm-image="true"`. It also recognizes images that were inserted with the `wcmsrc` attribute.
 - The toolbar button appears pressed when a WCM image is selected. It is disabled when a selected image is not a WCM image, and the plugin cannot edit that image.
-- In Content Composer, the button opens the **Insert Image** dialog of HCL DX, or the media library when only DAM is available. Content Composer offers the plugin only when one of them can be opened.
+- In Content Composer, the button opens the **Insert Image** dialog of HCL DX, or the media library when that dialog cannot be read and DAM is enabled. If neither can be opened, Content Composer shows a message that the dialog is not available.
 
 ### ![wcm-link toolbar icon](../../../../../images/core_editor_icon_wcm_link.png){ width="24" style="vertical-align: middle;" } wcm-link
 
@@ -159,7 +159,9 @@ Inserts a named anchor at the cursor, or wraps the selected text in one when the
 
 ### ![media toolbar icon](../../../../../images/core_editor_icon_media.png){ width="24" style="vertical-align: middle;" } media
 
-Inserts a video or audio file from a URL. The dialog asks for the media type, the source URL, a poster image URL (video only), and the options **Autoplay**, **Loop**, and **Muted**. The playback controls are always shown. Files are not uploaded.
+Inserts a video or audio file from a URL. The dialog asks for the media type, the source URL, a poster image URL (video only), and the options **Autoplay**, **Loop**, and **Muted**. The playback controls are shown. Files are not uploaded.
+
+- The plugin keeps only the `<video>` and `<audio>` elements that it created. It marks them with the attribute `data-dx-media`. A `<video>` or `<audio>` element in existing content that does not have this attribute, for example one that was created in another editor, is removed when the content is loaded.
 
 ### ![page-embed toolbar icon](../../../../../images/core_editor_icon_page_embed.png){ width="24" style="vertical-align: middle;" } page-embed
 
@@ -366,7 +368,7 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
 
 - If a plugin is excluded or does not load, its feature is not available. Content that needs the plugin, for example a table, may be removed when the content is saved.
 - Only the plugins that are listed in [Plugin settings](#plugin-settings) have settings. Settings accept only plain data, within the limits that are described there. They are applied in the browser of the author and are not a security boundary. Do not store secrets in them.
-- The WCM plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` call a function of the page. If the page does not provide the function, the button does nothing. Content Composer offers a WCM plugin only when it can open the matching dialog.
+- The WCM plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` call a function of the page. If the page does not provide the function, the button does nothing. An editable editor in Content Composer has the buttons of the WCM plugins. If the author selects a button and the dialog cannot be opened, Content Composer shows a message that the dialog is not available.
 - A dedicated spell check service (such as TinyMCEServices for the Enhanced Editor) is not included. Browser-native spell checking is supported, and the `spellcheck` plugin switches it on or off.
 - Plugin labels, dialogs, messages, and accessible names are provided in English unless a translation is available. Missing messages use English text. Right-to-left languages set the matching direction in the plugin dialogs. Host editor controls are not translated by the plugins.
 - Limitations that apply to one plugin are described in the section of that plugin, for example [edit-image](#edit-image), [page-embed](#page-embed), [code-block](#code-block), [markdown](#markdown), [accessibility-checker](#accessibility-checker), and [word-count](#word-count).

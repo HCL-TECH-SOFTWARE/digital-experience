@@ -4,13 +4,13 @@ This topic describes Core Editor in HCL Web Content Manager (WCM), including its
 
 Core Editor is a rich text editor (RTE) available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE) and Advanced Editor (CKEditor).
 
-![Core Editor with the toolbar of the included plugins](../../../../images/hcl_core_editor.png){ width="900" }
+![Core Editor with the toolbar of the included plugins and sample content](../../../../images/hcl_core_editor.png){ width="900" }
 
 Core Editor is available in the following applications:
 
 - **[WCM Authoring Portlet](../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md)**: Used for editing rich text elements in the traditional authoring form.
 - **[Site Manager](../../../wcm_authoring/inline_editing/index.md)**: Used for in-place editing of rich text content directly on the rendered page.
-- **[Content Composer](../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Content Composer always uses Core Editor. Content Composer is available only in container deployments.
+- **[Content Composer](../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Core Editor is the only rich text editor of Content Composer. Content Composer is available only in container deployments.
 - **[Presentation Designer](../../../wcm_authoring/presentation_designer/index.md)**: Used by the **Rich text** element.
 
 Many of the features that are described in this topic are provided by plugins. The plugins and the configuration files are served to the editors by the Plugin Manifest Server. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md).
@@ -66,40 +66,40 @@ Core Editor includes the following plugins. The plugins are loaded from the Plug
 
 | Plugin | Description |
 |--------|-------------|
-| `wcm-image` | Inserts an image with the WCM image picker, which gives access to WCM libraries and to Digital Asset Management (DAM). |
-| `wcm-link` | Inserts or edits a link with the WCM link picker, which can link to managed content. |
-| `wcm-tag` | Inserts a WCM tag. |
-| `wcm-remote-doc-link` | Inserts a link to a remote document. |
-| `edit-image` | Crops, resizes, rotates, and flips the selected image, and applies filters such as brightness, contrast, and invert. |
-| `table` | Inserts and edits tables, including cell, row, and column actions, sorting, table properties, and resizing. |
-| `code-view` | Opens a dialog in which authors view and edit the HTML source of the content. |
-| `accordion` | Inserts an expandable section that uses the `details` and `summary` elements. |
-| `anchor` | Inserts a named anchor or wraps content in one. |
-| `media` | Inserts video or audio. |
-| `page-embed` | Embeds a page in an `iframe`. Disabled until an administrator enables it. |
-| `insertdatetime` | Inserts the date or time in a format that the author selects. |
-| `charmap` | Inserts special characters from a searchable list that includes recently used characters. |
-| `nonbreaking` | Inserts a non-breaking space. |
-| `page-break` | Inserts a page break for printing. |
-| `case-change` | Changes the selected text to upper case, lower case, title case, or sentence case. |
-| `format-painter` | Copies the formatting of one text and applies it to another. |
-| `font-color`, `background-color` | Provide the color pickers. |
-| `adv-list` | Provides menus for the list styles. |
-| `directionality` | Switches the text direction of a block, for example for right-to-left languages. |
-| `inline-code` | Marks text as inline code. |
-| `code-block` | Converts text blocks to a code block. |
-| `markdown` | Copies the selected content as Markdown and inserts content that is pasted as Markdown. |
-| `power-paste` | Cleans content that is pasted from Microsoft Word and Excel. |
-| `spellcheck` | Switches the spell check of the browser on or off. |
-| `accessibility-checker` | Checks the content in the editor against a subset of WCAG 2.2 AA. |
-| `visual-blocks` | Outlines the block elements in the editor. |
-| `visual-chars` | Marks non-breaking spaces and soft hyphens in the editor. |
-| `code-authoring-styles` | Applies editor-only styles to code blocks and inline code. No styles are saved in the content. |
-| `word-count` | Shows the word count below the editor. |
-| `help` | Shows the keyboard shortcuts. |
-| `block-cursors` | Lets the cursor sit between blocks and shows a drop indicator while a block is dragged. |
+| [`wcm-image`](plugins/index.md#wcm-image) | Inserts an image with the WCM image picker, which gives access to WCM libraries and to Digital Asset Management (DAM). |
+| [`wcm-link`](plugins/index.md#wcm-link) | Inserts or edits a link with the WCM link picker, which can link to managed content. |
+| [`wcm-tag`](plugins/index.md#wcm-tag) | Inserts a WCM tag. |
+| [`wcm-remote-doc-link`](plugins/index.md#wcm-remote-doc-link) | Inserts a link to a remote document. |
+| [`edit-image`](plugins/index.md#edit-image) | Crops, resizes, rotates, and flips the selected image, and applies filters such as brightness, contrast, and invert. |
+| [`table`](plugins/index.md#table) | Inserts and edits tables, including cell, row, and column actions, sorting, table properties, and resizing. |
+| [`code-view`](plugins/index.md#code-view) | Opens a dialog in which authors view and edit the HTML source of the content. |
+| [`accordion`](plugins/index.md#accordion) | Inserts an expandable section that uses the `details` and `summary` elements. |
+| [`anchor`](plugins/index.md#anchor) | Inserts a named anchor or wraps content in one. |
+| [`media`](plugins/index.md#media) | Inserts video or audio. |
+| [`page-embed`](plugins/index.md#page-embed) | Embeds a page in an `iframe`. Disabled until an administrator enables it. |
+| [`insertdatetime`](plugins/index.md#insertdatetime) | Inserts the date or time in a format that the author selects. |
+| [`charmap`](plugins/index.md#charmap) | Inserts special characters from a searchable list that includes recently used characters. |
+| [`nonbreaking`](plugins/index.md#nonbreaking) | Inserts a non-breaking space. |
+| [`page-break`](plugins/index.md#page-break) | Inserts a page break for printing. |
+| [`case-change`](plugins/index.md#case-change) | Changes the selected text to upper case, lower case, title case, or sentence case. |
+| [`format-painter`](plugins/index.md#format-painter) | Copies the formatting of one text and applies it to another. |
+| [`font-color`](plugins/index.md#font-color-and-background-color), [`background-color`](plugins/index.md#font-color-and-background-color) | Provide the color pickers. |
+| [`adv-list`](plugins/index.md#adv-list) | Provides menus for the list styles. |
+| [`directionality`](plugins/index.md#directionality) | Switches the text direction of a block, for example for right-to-left languages. |
+| [`inline-code`](plugins/index.md#inline-code) | Marks text as inline code. |
+| [`code-block`](plugins/index.md#code-block) | Converts text blocks to a code block. |
+| [`markdown`](plugins/index.md#markdown) | Copies the selected content as Markdown and inserts content that is pasted as Markdown. |
+| [`power-paste`](plugins/index.md#power-paste) | Cleans content that is pasted from Microsoft Word and Excel. |
+| [`spellcheck`](plugins/index.md#spellcheck) | Switches the spell check of the browser on or off. |
+| [`accessibility-checker`](plugins/index.md#accessibility-checker) | Checks the content in the editor against a subset of WCAG 2.2 AA. |
+| [`visual-blocks`](plugins/index.md#visual-blocks) | Outlines the block elements in the editor. |
+| [`visual-chars`](plugins/index.md#visual-chars) | Marks non-breaking spaces and soft hyphens in the editor. |
+| [`code-authoring-styles`](plugins/index.md#code-authoring-styles) | Applies editor-only styles to code blocks and inline code. No styles are saved in the content. |
+| [`word-count`](plugins/index.md#word-count) | Shows the word count below the editor. |
+| [`help`](plugins/index.md#help) | Shows the keyboard shortcuts. |
+| [`block-cursors`](plugins/index.md#block-cursors) | Lets the cursor sit between blocks and shows a drop indicator while a block is dragged. |
 
-Some plugins are not available in every application. For example, Content Composer offers a `wcm-*` plugin only when it can open the matching dialog. For more information, refer to [Availability in the applications](plugins/index.md#availability-in-the-applications).
+Some plugins are not available in every application. For example, Content Composer does not use `word-count` in a read-only editor. For more information, refer to [Availability in the applications](plugins/index.md#availability-in-the-applications).
 
 ## Content security
 
