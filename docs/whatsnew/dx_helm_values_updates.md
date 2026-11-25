@@ -11,8 +11,8 @@ This page summarizes Helm values updates across DX releases. Each table below de
 
 | Key | Default Value |
 |-----|---------------|
-| configuration.core.customConfigMaps | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
-| configuration.webEngine.customConfigMaps | {} | <!-- Commit: 540d3ac0, Author: Ronald Angelo Reyes, Date: 2026-10-28 -->
+| configuration.core.customConfigMaps | {} |
+| configuration.webEngine.customConfigMaps | {} |
 
 ### CF239
 
