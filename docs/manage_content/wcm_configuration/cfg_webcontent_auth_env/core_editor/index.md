@@ -8,7 +8,7 @@ Core Editor is a rich text editor (RTE) available in HCL Digital Experience (DX)
 
 Core Editor is available in the following applications:
 
-- **[WCM Authoring Portlet](../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md)**: Used for editing rich text elements in the traditional authoring form.
+- **[WCM authoring portlet](../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md)**: Used for editing rich text elements in the traditional authoring form.
 - **[Site Manager](../../../wcm_authoring/inline_editing/index.md)**: Used for in-place editing of rich text content directly on the rendered page.
 - **[Content Composer](../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Core Editor is the only rich text editor of Content Composer. Content Composer is available only in container deployments.
 - **[Presentation Designer](../../../wcm_authoring/presentation_designer/index.md)**: Used by the **Rich text** element.
@@ -82,7 +82,7 @@ Core Editor includes the following plugins. The plugins are loaded from the Plug
 | [`nonbreaking`](plugins/index.md#nonbreaking) | Inserts a non-breaking space. |
 | [`page-break`](plugins/index.md#page-break) | Inserts a page break for printing. |
 | [`case-change`](plugins/index.md#case-change) | Changes the selected text to upper case, lower case, title case, or sentence case. |
-| [`format-painter`](plugins/index.md#format-painter) | Copies the formatting of one text and applies it to another. |
+| [`format-painter`](plugins/index.md#format-painter) | Copies the formatting of one piece of text and applies it to another. |
 | [`font-color`](plugins/index.md#font-color-and-background-color), [`background-color`](plugins/index.md#font-color-and-background-color) | Provide the color pickers. |
 | [`adv-list`](plugins/index.md#adv-list) | Provides menus for the list styles. |
 | [`directionality`](plugins/index.md#directionality) | Switches the text direction of a block, for example for right-to-left languages. |

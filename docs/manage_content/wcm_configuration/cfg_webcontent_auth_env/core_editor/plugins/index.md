@@ -146,7 +146,7 @@ The plugin has the following setting:
 Inserts an expandable section that uses the native `<details>` and `<summary>` elements. The section is inserted open, with the starter text **Accordion summary...** and **Accordion body...**. The starter text is available in English only.
 
 - Authors edit the summary and the body. Enter in a summary opens or closes the section instead of splitting the block. Shift+Enter keeps the normal behavior of the editor.
-- When the cursor is in an accordion, a popup offers **Toggle** and **Delete**. The arrow beside the summary opens or closes its own section.
+- When the cursor is in an accordion, a pop-up offers **Toggle** and **Delete**. The arrow beside the summary opens or closes its own section.
 - The **Insert accordion** action is not available in a summary, because a summary accepts only inline content. It is available in a body, so that authors can create nested accordions.
 - In the editor, the active accordion has a light blue outline. The outline is not saved.
 
@@ -272,7 +272,7 @@ Changes the selected text to upper case, lower case, title case, or sentence cas
 
 ### ![format-painter toolbar icon](../../../../../images/core_editor_icon_format_painter.png){ width="24" style="vertical-align: middle;" } format-painter
 
-Copies the character formatting, such as bold, italic, color, and font, of the selected text or of the cursor position. While the toolbar button is pressed, every text that the author selects gets this formatting. Select the button again to stop. Block formatting such as headings, lists, and alignment is not copied.
+Copies the character formatting, such as bold, italic, color, and font, of the selected text or of the cursor position. While the toolbar button is pressed, all text that the author selects gets this formatting. Select the button again to stop. Block formatting such as headings, lists, and alignment is not copied.
 
 ## Paragraphs and lists
 

@@ -21,7 +21,7 @@ Core Editor is an optional RTE that is available by default. It is not set as th
               default: false
         ```
 
-        | Helm Value | Type | Default | Description |
+        | Helm value | Type | Default | Description |
         |------------|------|---------|-------------|
         | `incubator.configuration.coreEditor.enabled` | boolean | `true` | If `true`, Core Editor appears as an RTE option in the authoring portlet and is accepted as a valid in-place RTE. If `false`, Core Editor is hidden and any existing selections fall back silently to the platform default. |
         | `incubator.configuration.coreEditor.default` | boolean | `false` | If `true` (and `enabled` is also `true`), Core Editor is set as the default RTE for both the authoring portlet and Site Manager in-place editing. |

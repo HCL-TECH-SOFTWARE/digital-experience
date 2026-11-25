@@ -4,9 +4,9 @@ Use the messages that Core Editor writes in the browser and on the server to fin
 
 ## Core Editor is not available
 
-If Core Editor does not appear in the rich text editor dropdown, or the platform default editor is used although Core Editor is set as the default, check that `core.editor.enabled` is not set to `false`. When `core.editor.enabled` is `false`, Core Editor is hidden and the default setting is ignored. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor) and [Setting Core Editor as the default RTE](configuration.md#setting-core-editor-as-the-default-rte).
+If Core Editor does not appear in the rich text editor (RTE) dropdown, or the platform default editor is used although Core Editor is set as the default, check that `core.editor.enabled` is not set to `false`. When `core.editor.enabled` is `false`, Core Editor is hidden and the default setting is ignored. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor) and [Setting Core Editor as the default RTE](configuration.md#setting-core-editor-as-the-default-rte).
 
-## Core Editor does not load or behaves unexpectedly
+## Core Editor does not load or behave unexpectedly
 
 Collect the information in the browser, and then look up the messages in [Messages in the browser console](#messages-in-the-browser-console).
 
@@ -112,8 +112,8 @@ The first message is from the browser. It reports the failed request. The warnin
 
 The Plugin Manifest Server writes messages with the logger names of the package `com.hcl.dx.wcm.core.editor.plugin`. The messages at the levels INFO and WARNING are in the log of the server:
 
-- **HCL DX Core:** `SystemOut.log`, which is by default in `/opt/HCL/wp_profile/logs/WebSphere_Portal`. A message has the following parts: the time stamp, the ID of the thread, the logger name that is shortened to 13 characters, the level (`I` for INFO and `W` for WARNING), and the text.
-- **WebEngine (container deployments):** The log of the WebEngine has the time stamp, the ID of the thread, the full class name of the logger, the level, and the text.
+- **HCL DX Core:** `SystemOut.log`, which is by default in `/opt/HCL/wp_profile/logs/WebSphere_Portal`. A message has the following parts: the timestamp, the ID of the thread, the logger name that is shortened to 13 characters, the level (`I` for INFO and `W` for WARNING), and the text.
+- **WebEngine (container deployments):** The log of the WebEngine has the timestamp, the ID of the thread, the full class name of the logger, the level, and the text.
 
 In container deployments, logging sidecar containers show the logs of the server. To read the messages, run `kubectl logs <pod> -n <namespace> -c system-out-log`.
 
