@@ -49,6 +49,30 @@ To set the `href` attribute, click the **Configure** button and enter the URL.
 !!! note
     When you click a static link element on the canvas, you are not redirected to the configured URL. To test the link, preview the presentation template in the Authoring portlet.
 
+### Display the link as an image
+
+By default, a static link shows text. You can also change it to an image link, so that the user clicks on an image instead of text. In the markup, the image comes inside the link, for example `<a href="https://example.com"><img src="image-url.jpg" alt="Description"/></a>`.
+
+1. Select the static link element on the canvas, and then select **Configure** on the element toolbar.
+2. Enter the URL in the **Add Link** field.
+3. Click the **Display as text** button at the end of the **Add Link** field, and then select **Display as image**.
+
+    ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Link_Display_As_Image.png)
+    <!-- TODO: Add a screenshot of the Display as dropdown in the Link configuration. -->
+
+4. Select an option from the **Asset source** dropdown:
+
+    - **Add image from URL:** Enter the image path directly in the **Add URL** field. For example: `https://picsum.photos/id/106/300/200`.
+
+    - **HCL DAM:** Click the **Open picker** icon button, browse and select an asset in the DAM Picker dialog, and then choose **Select**.
+
+        !!!note
+            If the DAM picker is not configured or available in the environment, the **HCL DAM** option appears disabled.
+
+5. (Optional) Enter an alternate text for the image in the **Alternate text** field.
+6. (Optional) Select the **Open link in new tab** check box, if you want the link to open in a new browser tab.
+
+
 ## Button
 
 The Button element (for example, `<a href="..." class="pd-button-defclass">`) functions as a pre-styled link configured as a button. Use it to add call-to-action links without writing markup manually.
@@ -213,3 +237,25 @@ To add and edit your markup, select **Configure** on the element toolbar to open
 - On the canvas, the element renders inside a shadow DOM host so custom `<style>` rules do not leak into the document layout.
 - Scripts and event handlers are disabled during authoring but run normally in saved output.
 - The editor also wraps orphaned closing tags in HTML comments to prevent structural breaks in your layout.
+
+## Rich text
+
+The Rich text element displays formatted content, such as headings, lists, links, and styled text, in a single element. Use it when a Text element is not enough and you want to format parts of the content differently without adding separate elements to the layout.
+
+![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Rich_Text.png)
+<!-- TODO: Add a screenshot of the Rich text element on the canvas. -->
+
+You can edit the content in two ways:
+
+- **Inline on the canvas:** Click the element and type the content. Use `Ctrl/Cmd + B`, `Ctrl/Cmd + I`, and `Ctrl/Cmd + U` to apply bold, italic, and underline. Pasted content is inserted as plain text, so formatting from the source is not carried over. To turn existing text into a link, select the text and paste a URL.
+- **In the editor dialog:** Select **Edit** icon on the element toolbar to open the **Static rich text** dialog, which contains the Core Editor with its full formatting toolbar.
+
+![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Rich_Text_Editor.png)
+<!-- TODO: Add a screenshot of the Static rich text editor dialog. -->
+
+To edit the content in the dialog:
+
+1. Drag a **Rich text** element onto the canvas.
+2. Select **Edit** on the element toolbar.
+3. Wait for the editor to load, and then enter and format your content using the editor toolbar.
+4. Select **Apply** to save your changes to the element, or **Cancel** to discard them.
