@@ -183,7 +183,7 @@ Restoring persistence data reconstructs session information and conversation his
 
     ```bash
     kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
-      /bin/bash -c "createdb -O dxuser iqdb"
+      /bin/bash -c "createdb -O dx_iq_db_user iqdb"
     ```
 
 8. Restore the database from the backup file:

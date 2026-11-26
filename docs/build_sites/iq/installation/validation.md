@@ -105,7 +105,7 @@ WCM tools are disabled
 DAM tools are disabled
 ```
 
-If tools are unexpectedly disabled, verify that `mcpServer.enableWcm` and `mcpServer.enableDam` are set to `true` in your Helm values.
+If tools are unexpectedly disabled, verify that `configuration.mcpServer.enableWcm` and `configuration.mcpServer.enableDam` are set to `true` in your Helm values.
 
 ## Testing end-to-end functionality
 
@@ -117,7 +117,7 @@ If tools are unexpectedly disabled, verify that `mcpServer.enableWcm` and `mcpSe
 
         1. In your browser developer tools, open the **Network** tab.
         2. Select **Socket** (Chrome), **WS** (Firefox), or **WebSockets** (Safari).
-        3. Confirm the `ws` connection is established (`status: "open"`).
+        3. Confirm the `ws` connection is established and `session.status` is `"open"`.
 
             ![HCL Doc IQ WebSocket connection established](../../../assets/hcl_doc_iq_websocket_connection_established.png)
 

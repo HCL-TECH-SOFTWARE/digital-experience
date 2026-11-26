@@ -2,11 +2,11 @@
 
 This page describes the configuration model, parameter properties, and capability constraints for the Model Context Protocol (MCP) Server in HCL Digital Experience (DX) IQ deployments.
 
-The MCP Server establishes the communication layer that enables DX IQ services to exchange structured requests and responses with supported AI capabilities. It centralizes tool execution and maintain consistent data exchange patterns across the backend environment.
+The MCP Server establishes the communication layer that enables DX IQ services to exchange structured requests and responses with supported AI capabilities. It centralizes tool execution and maintains consistent data exchange patterns across the backend environment.
 
 The configuration architecture delivers these capabilities through the following features:
 
-- A single MCP entry point for enabled DX capabilities, including authentication, DAM Digital Asset Management (DAM), Web Content Manager (WCM), and Core tools.
+- A single MCP entry point for enabled DX capabilities, including authentication, Digital Asset Management (DAM), Web Content Manager (WCM), and Core tools.
 - Consistent request handling behavior across all registered tools.
 - Token-Oriented Object Notation (TOON) response encoding for JSON tool payloads, with a standard JSON text fallback.
 - Support for brief and detailed response modes (`summary` and `full`) on many DAM and WCM tools.
@@ -96,6 +96,9 @@ HTTPS is disabled by default in the DX IQ Helm chart (`hcl-dx-iq`). To secure co
         --key=<PATH_TO_PRIVATE_KEY> \
         --namespace <YOUR_NAMESPACE>
     ```
+
+    - `<PATH_TO_CERTIFICATE>`: The path to the TLS certificate file.
+    - `<PATH_TO_PRIVATE_KEY>`: The path to the private key file for the certificate.
 
 2. Set `httpsEnabled` to `true` and set `tlsCertSecret` to the name of the TLS Secret. 
 

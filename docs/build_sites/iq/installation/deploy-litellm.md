@@ -1,8 +1,8 @@
 # Deploying LiteLLM
 
-This page provides instructions for deploying LiteLLM as a prerequisite service for IQ. LiteLLM acts as a unified proxy and gateway to manage access to LLM providers such as AWS Bedrock, OpenAI, and Anthropic while abstracting provider differences into a unified API. It handles API key rotation and authentication, supports multiple concurrent model configurations, and tracks usage for observability.
+This page provides instructions for deploying LiteLLM as a prerequisite service for HCL Digital Experience (DX) IQ. LiteLLM acts as a unified proxy and gateway to manage access to LLM providers such as AWS Bedrock, OpenAI, and Anthropic while abstracting provider differences into a unified API. It handles API key rotation and authentication, supports multiple concurrent model configurations, and tracks usage for observability.
 
-Before you can [install the IQ backend services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md), you must configure the following LiteLLM proxy models:
+Before you can [install the DX IQ backend services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md), you must configure the following LiteLLM proxy models:
 
 | Alias | Description |
 | ----- | ----------- |
@@ -10,10 +10,12 @@ Before you can [install the IQ backend services](../../../deployment/install/con
 | `iq-summary` | A cost-efficient model (such as Claude Haiku) for conversation summarization. |
 
 !!! note "Tested models"
-    IQ is tested and validated with the following models:
+    DX IQ is tested and validated with the following models:
 
     - Claude Sonnet 4.6 and Claude Sonnet 5.5 for `iq-general-purpose`
     - Claude Haiku 4.5 for `iq-summary`
+
+    The examples in this topic use Claude Sonnet 4.6, which performed better in testing.
 
     While alternative LLM models may work, compatibility is not guaranteed. Due to the rapidly evolving nature of AI model releases, newer models may introduce parameter changes or tool calling behavior incompatibilities. Thoroughly test any alternative configuration before production use. Update the `proxy_config.model_list` in your `litellm-values.yaml` file with the appropriate `model` identifier and `api_key` environment variable for your provider. Refer to [LiteLLM Proxy - Model Management](https://docs.litellm.ai/docs/proxy/model_management){target="_blank"} for syntax details for each provider.
 
@@ -27,7 +29,7 @@ Before deploying LiteLLM, ensure:
 - `kubectl` is configured to access your cluster.
 - Helm 3.8 or later is installed. The LiteLLM chart is published to an OCI registry (`ghcr.io`), so you do not need to run `helm repo add`.
 
-If your IQ deployment requires persistence, ensure:
+If your DX IQ deployment requires persistence, ensure:
 
 - An external PostgreSQL database (such as an AWS RDS instance) is available.
 - Database connection details are available, including username, password, endpoint, port, and database name.
@@ -37,7 +39,7 @@ If your IQ deployment requires persistence, ensure:
 LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic for IQ. This standard architecture routes requests through an internal gateway, maintaining prompt data within the cluster perimeter and securing API credentials through Kubernetes secrets. 
 
 !!! note
-    IQ transmits conversation history to LiteLLM to enable proper context and functionality. User authentication credentials (cookies) remain within your Kubernetes cluster and are never transmitted to external LLM services. You control the LiteLLM proxy server and determine where conversation data is routed.
+    DX IQ transmits conversation history to LiteLLM to enable proper context and functionality. User authentication credentials (cookies) remain within your Kubernetes cluster and are never transmitted to external LLM services. You control the LiteLLM proxy server and determine where conversation data is routed.
 
 1. Select the deployment mode and corresponding Docker image variant for your environment:
 
@@ -67,6 +69,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
               -n dxns
             ```
 
+            - `<GENERATED_RANDOM_KEY>`: The random key that you generated in the previous step.
+
         3. Create the LLM provider credentials secret. To reduce the number of secrets to manage, combine the provider credentials and master key into a single `litellm-env` secret. For example:
 
             - AWS Bedrock:
@@ -78,6 +82,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                   -n dxns
                 ```
 
+                `<YOUR_AWS_BEARER_TOKEN>`: Your AWS Bedrock bearer token.
+
             - OpenAI:
 
                 ```bash
@@ -87,6 +93,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                   -n dxns
                 ```
 
+                `<YOUR_OPENAI_KEY>`: Your OpenAI API key.
+
             - Anthropic:
 
                 ```bash
@@ -95,6 +103,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
                   -n dxns
                 ```
+
+                `<YOUR_ANTHROPIC_KEY>`: Your Anthropic API key.
 
     === "Production"
 
@@ -112,6 +122,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
               -n dxns
             ```
 
+            `<GENERATED_RANDOM_KEY>`: The random key that you generated in the previous step.
+
         3. Create the LLM provider credentials secret. To reduce the number of secrets to manage, combine the provider credentials and master key into a single `litellm-env` secret. For example:
 
             - AWS Bedrock:
@@ -123,6 +135,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                   -n dxns
                 ```
 
+                `<YOUR_AWS_BEARER_TOKEN>`: Your AWS Bedrock bearer token.
+
             - OpenAI:
 
                 ```bash
@@ -132,6 +146,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                   -n dxns
                 ```
 
+                `<YOUR_OPENAI_KEY>`: Your OpenAI API key.
+
             - Anthropic:
 
                 ```bash
@@ -140,6 +156,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
                   -n dxns
                 ```
+
+                `<YOUR_ANTHROPIC_KEY>`: Your Anthropic API key.
 
         4. Create the database credentials secret:
 
@@ -173,7 +191,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
         Save the following configuration to the `litellm-values.yaml` file:
 
         !!! warning "Model compatibility"
-            Do not use OpenAI reasoning model variants (for example, GPT-5.x decimal-versioned models such as `gpt-5.4`, `gpt-5.5`, or `gpt-5.6-sol`) with IQ. These models automatically inject a `reasoning_effort` parameter to every request, which conflicts with IQ's function tools, and returns the following error: `Function tools with reasoning_effort are not supported`. The base models (`gpt-5` and `gpt-5-mini`) do not inject `reasoning_effort`, but are not validated for production use. AWS Bedrock Claude models, such as Sonnet or Haiku, are recommended for production deployments.
+            Do not use OpenAI reasoning model variants (for example, GPT-5.x decimal-versioned models such as `gpt-5.4`, `gpt-5.5`, or `gpt-5.6-sol`) with DX IQ. These models automatically inject a `reasoning_effort` parameter to every request, which conflicts with DX IQ's function tools, and returns the following error: `Function tools with reasoning_effort are not supported`. The base models (`gpt-5` and `gpt-5-mini`) do not inject `reasoning_effort`, but are not validated for production use. AWS Bedrock Claude models, such as Sonnet or Haiku, are recommended for production deployments.
 
         ```yaml
         replicaCount: 1
@@ -226,7 +244,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
         1. Save the following configuration to the `litellm-values.yaml` file:
 
             !!! warning "Model compatibility"
-                Do not use OpenAI reasoning model variants (for example, GPT-5.x decimal-versioned models such as `gpt-5.4`, `gpt-5.5`, or `gpt-5.6-sol`) with IQ. These models automatically inject a `reasoning_effort` parameter to every request, which conflicts with IQ's function tools, and returns the following error: `Function tools with reasoning_effort are not supported`. The base models (`gpt-5` and `gpt-5-mini`) do not inject `reasoning_effort`, but are not validated for production use. AWS Bedrock Claude models, such as Sonnet or Haiku, are recommended for production deployments.
+                Do not use OpenAI reasoning model variants (for example, GPT-5.x decimal-versioned models such as `gpt-5.4`, `gpt-5.5`, or `gpt-5.6-sol`) with DX IQ. These models automatically inject a `reasoning_effort` parameter to every request, which conflicts with DX IQ's function tools, and returns the following error: `Function tools with reasoning_effort are not supported`. The base models (`gpt-5` and `gpt-5-mini`) do not inject `reasoning_effort`, but are not validated for production use. AWS Bedrock Claude models, such as Sonnet or Haiku, are recommended for production deployments.
 
             ```yaml
             replicaCount: 1
@@ -270,16 +288,16 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
               prometheus.io/port: "4000"
               prometheus.io/path: "/metrics/"
 
-            # LiteLLM Proxy configuration - Define IQ-required models
+            # LiteLLM Proxy configuration - Define the models that DX IQ requires
             proxy_config:
               model_list:
-                # IQ General Purpose Model (Premium - for inquiries and tool execution)
+                # DX IQ General Purpose Model (Premium - for inquiries and tool execution)
                 - model_name: iq-general-purpose
                   litellm_params:
                     model: "bedrock/us.anthropic.claude-sonnet-4-6-20250514-v1:0"
                     api_key: os.environ/AWS_BEARER_TOKEN_BEDROCK
                 
-                # IQ Summary Model (Cost-efficient - for context summarization)
+                # DX IQ Summary Model (Cost-efficient - for context summarization)
                 - model_name: iq-summary
                   litellm_params:
                     model: "bedrock/us.anthropic.claude-haiku-4-5-20251001-v1:0"
@@ -355,7 +373,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
             ```
 
             !!! important "Discard unsupported parameters"
-                Set `drop_params` to `true` for IQ deployments to automatically discard parameters unsupported by an LLM provider and ensure cross-provider compatibility. Disabling this setting causes API errors when IQ forwards parameters that are not supported by providers such as AWS Bedrock, OpenAI, or Anthropic.
+                Set `drop_params` to `true` for DX IQ deployments to automatically discard parameters unsupported by an LLM provider and ensure cross-provider compatibility. Disabling this setting causes API errors when DX IQ forwards parameters that are not supported by providers such as AWS Bedrock, OpenAI, or Anthropic.
 
         2. (Optional) Validate your Helm configuration:
 
@@ -367,7 +385,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
               --debug
             ```
 
-            Review the output for any syntax errors or misconfigurations. If successful, the command display the rendered Kubernetes manifests without creating resources.
+            Review the output for any syntax errors or misconfigurations. If successful, the command displays the rendered Kubernetes manifests without creating resources.
 
 4. Deploy LiteLLM using Helm:
 
@@ -426,6 +444,8 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
           http://localhost:8000/v1/models
         ```
 
+        `<LITELLM_MASTER_KEY>`: The master key that you stored in the `litellm-masterkey` secret.
+
     4. Test end-to-end chat completion:
 
         ```bash
@@ -443,14 +463,14 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
 
 ## Registering embedding models for cross-session memory
 
-To use [cross-session memory](enable-rag.md), you must register embedding model aliases in addition to your chat models. IQ uses these fixed aliases to generate and store vector embeddings for past conversations.
+To use [cross-session memory](enable-rag.md), you must register embedding model aliases in addition to your chat models. DX IQ uses these fixed aliases to generate and store vector embeddings for past conversations.
 
 | Alias | Description |
 | ----- | ----------- |
 | `iq-multilingual-embed` | The default embedding model. Used when `USE_MULTILINGUAL_EMBEDDINGS` is set to `true`. |
 | `iq-embed` | The alternative embedding model. Used when `USE_MULTILINGUAL_EMBEDDINGS` is set to `false`. |
 
-The alias determines which registered model IQ calls. IQ does not verify whether the model bound to each alias is actually multilingual, so you can bind either alias to any embedding model available from your provider.
+The alias determines which registered model DX IQ calls. DX IQ does not verify whether the model bound to each alias is actually multilingual, so you can bind either alias to any embedding model available from your provider.
 
 1. Register both aliases by adding them to the `proxy_config.model_list` in your `litellm-values.yaml` file. The following example uses AWS Bedrock Cohere embeddings:
 
@@ -475,7 +495,7 @@ The alias determines which registered model IQ calls. IQ does not verify whether
             additional_drop_params: ["output_dimension", "dimensions"]
     ```
 
-    The `dimensions` value must match the `EMBEDDING_DIMENSIONS` environment variable in your IQ configuration. If these values diverge after initial startup, IQ enters graceful degradation mode and disables cross-session memory while continuing to serve requests. The default `EMBEDDING_DIMENSIONS` value is `1024`.
+    The `dimensions` value must match the `EMBEDDING_DIMENSIONS` environment variable in your DX IQ configuration. If these values diverge after initial startup, DX IQ enters graceful degradation mode and disables cross-session memory while continuing to serve requests. The default `EMBEDDING_DIMENSIONS` value is `1024`.
 
 2. Redeploy LiteLLM to apply the updated configuration:
 
@@ -491,14 +511,14 @@ For production deployments at scale, you can configure rate limits per embedding
 
 ## Customizing model aliases
 
-By default, IQ uses four fixed model aliases configured in LiteLLM:
+By default, DX IQ uses four fixed model aliases configured in LiteLLM:
 
 - `iq-general-purpose`
 - `iq-summary`
 - `iq-multilingual-embed`
 - `iq-embed`
 
-Override these defaults only if you want to experiment with different models under different aliases without deleting and recreating models under the same four alias names. To override, set these environment variables in your IQ server deployment:
+Override these defaults only if you want to experiment with different models under different aliases without deleting and recreating models under the same four alias names. To override, set these environment variables in your DX IQ server deployment:
 
 ```env
 LITELLM_GENERAL_PURPOSE_MODEL=my-custom-general-purpose
@@ -507,7 +527,7 @@ LITELLM_MULTILINGUAL_EMBED_MODEL=my-custom-multilingual-embed
 LITELLM_TEXT_EMBED_MODEL=my-custom-embed
 ```
 
-The model names you specify must already be registered in your LiteLLM `proxy_config.model_list`. For most deployments, the default aliases are sufficient and no customization is needed. For a list of all IQ environment variables and their defaults, refer to [IQ environment variables](environment-variables.md).
+The model names you specify must already be registered in your LiteLLM `proxy_config.model_list`. For most deployments, the default aliases are sufficient and no customization is needed. For a list of all DX IQ environment variables and their defaults, refer to [DX IQ environment variables](environment-variables.md).
 
 ## LiteLLM service endpoint
 
@@ -519,11 +539,11 @@ http://litellm.dxns.svc.cluster.local:4000
 
 ## Next step
 
-After deploying and verifying LiteLLM, [deploy the IQ Integrator and MCP Server](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md).
+After deploying and verifying LiteLLM, [deploy the DX IQ Integrator and MCP Server](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md).
 
 ???+ info "Related information"
-    - [Deploying IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
-    - [IQ environment variables](environment-variables.md)
+    - [Deploying DX IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
+    - [DX IQ environment variables](environment-variables.md)
     - [LiteLLM Proxy](https://docs.litellm.ai/docs/proxy/deploy){target="_blank"}
     - [LiteLLM Proxy - Model Management](https://docs.litellm.ai/docs/proxy/model_management){target="_blank"}
     - [LiteLLM GitHub repository](https://github.com/BerriAI/litellm){target="_blank"}

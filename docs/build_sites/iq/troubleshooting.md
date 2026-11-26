@@ -23,7 +23,7 @@ If the sparkle icon or floating action button (FAB) does not appear:
 
 - Verify that DX IQ is installed and enabled. For instructions, refer to [Enabling DX IQ](enable.md).
 - Confirm that all DX IQ components upgraded successfully and the deployment is healthy after a DX Core Helm upgrade.
-- Verify your account permissions with a system administrator. While DX IQ is optimized for the Practitioner persona, any authorized DX user can access it.
+- Verify your account permissions with a system administrator. While DX IQ is optimized for the Practitioner persona, any authorized DX user with the `wps.DX_IQ_INTEGRATOR_API` Virtual Resource permission can access it.
 
 **Incorrect message display**
 
@@ -101,8 +101,11 @@ If the readiness probe fails and the pod does not accept traffic:
 - Test database network accessibility from the pod:
 
     ```bash
-    kubectl exec -it <litellm-pod> -- nc -zv <db-host> 5432
+    kubectl exec -it <LITELLM_POD_NAME> -- nc -zv <LITELLM_DB_HOST> 5432
     ```
+
+    - `<LITELLM_POD_NAME>`: The name of the LiteLLM pod.
+    - `<LITELLM_DB_HOST>`: The hostname or IP address of the database that LiteLLM uses.
 
 - Increase the `failureThreshold` parameter in the startup probe to give database migrations more time to complete.
 - Review LiteLLM pod logs to identify database initialization errors.
@@ -124,6 +127,8 @@ If DX IQ cannot locate the `iq-general-purpose` or `iq-summary` models:
       http://litellm.dxns.svc.cluster.local:4000/v1/models
     ```
 
+    `<LITELLM_MASTER_KEY>`: The master key of your LiteLLM proxy server.
+
 - Verify model names (`iq-general-purpose`, `iq-summary`) match the values defined in proxy_config.
 - Confirm LLM provider credentials exist in Kubernetes secrets.
 - Verify the upstream provider account has access to the specified models.
@@ -138,6 +143,8 @@ If the DX IQ backend service cannot establish network communication with LiteLLM
     kubectl exec -it <iq-integrator-pod> -n dxns -- \
       curl http://litellm.dxns.svc.cluster.local:4000/health/readiness
     ```
+
+    - `<INTEGRATOR_POD_NAME>`: The name of the DX IQ Integrator pod.
 
 - Verify that the LiteLLM service is running:
 
@@ -161,7 +168,7 @@ If [validation](./installation/validation.md) fails, use this table to isolate t
 | Pods not starting | Image pull errors | Verify image tags and repository access. |
 | Database connection fails | Incorrect credentials or host | Verify database secret and configuration in [Preparing the database](./installation/prepare-database.md). |
 | WebSocket errors | Network policy restrictions | Check Kubernetes network policies. |
-| Model Context Protocol (MCP) integration issues | Web Content Manager (WCM) or Digital Asset Management (DAM) not enabled | Verify `mcpServer.enableWcm` and `mcpServer.enableDam` settings in Helm values. |
+| Model Context Protocol (MCP) integration issues | Web Content Manager (WCM) or Digital Asset Management (DAM) not enabled | Verify `configuration.mcpServer.enableWcm` and `configuration.mcpServer.enableDam` settings in Helm values. |
 | No AI responses | LiteLLM configuration issue | Verify that the `iq-litellm-api-secret` Kubernetes secret exists and contains the correct `virtualKey`, that `configuration.litellm.liteLlmUrl` is set in your `custom-iq-values.yaml`, and that `LITELLM_BASE_URL` is set to the same URL in `environment.pod.integrator`. Refer to [Deploying DX IQ services](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md) and [Preparing LiteLLM access](./installation/prepare-litellm-access.md). |
 
 To inspect pod configurations and system logs:
@@ -216,9 +223,11 @@ Check the persistence node logs to confirm the database and user were created au
 kubectl logs -n <YOUR_NAMESPACE> <DX_RELEASE_NAME>-persistence-node-0 -c persistence-node | grep -i "iq"
 ```
 
+- `<DX_RELEASE_NAME>`: The DX Helm release name (for example, `dx-deployment`).
+
 Expected output:
 
-```
+```text
 Creating IQ user "dx_iq_db_user"...
 Creating IQ database "iqdb"...
 ```
@@ -237,6 +246,10 @@ Verify network connectivity from within the cluster to your external database in
 kubectl run pg-test --rm -it --image=postgres:16 --restart=Never -n <YOUR_NAMESPACE> -- \
   psql "host=<DB_HOST> port=5432 dbname=iqdb user=<DB_USERNAME> password=<DB_PASSWORD> sslmode=require"
 ```
+
+- `<DB_HOST>`: The hostname or IP address of the external PostgreSQL server.
+- `<DB_USERNAME>`: The database username.
+- `<DB_PASSWORD>`: The database password.
 
 #### RTC-managed database
 
@@ -329,7 +342,7 @@ Capture detailed diagnostic information using browser developer tools to investi
 
 To isolate deployment issues, enable debug logs for the DX IQ Integrator and MCP Server. Comparing timestamps across both logs helps pinpoint where processing failures occur.
 
-The `logging` block in the Helm values sets logging levels. The deployment writes these settings to a shared `ConfigMap (<IQ_RELEASE_NAME>-global-iq)` and mounts the configuration into each pod at `/etc/global-config/`. The Integrator reads its log settings from the file path defined by `LOG_SETTINGS_FILE` (default: `/etc/global-config/log.integrator`).
+The `logging` block in the Helm values sets logging levels. The deployment writes these settings to a shared `ConfigMap` (`<IQ_RELEASE_NAME>-global-iq`) and mounts the configuration into each pod at `/etc/global-config/`. The Integrator reads its log settings from the file path defined by `LOG_SETTINGS_FILE` (default: `/etc/global-config/log.integrator`).
 
 | Helm values key | Type | Default | Description |
 |-----------------|------|---------|-------------|
@@ -371,7 +384,7 @@ To apply these configurations during a troubleshooting session, update your `cus
     logging:
       integrator:
         level:
-          - "api:*=debug"  # Revert to "info" when done
+          - "api:server-v1:*=debug"  # Revert to "info" when done
       mcpServer:
         level:
           - "api:*=debug"  # Revert to "info" when done
@@ -389,6 +402,8 @@ To apply these configurations during a troubleshooting session, update your `cus
     | `ui:*=info` | Info-level logging for the UI layer |
     | `ui:*=debug` | Debug-level logging for the UI layer |
 
+    <!--Include description for server-v1--> 
+
 2. Apply the updated settings by upgrading with your `custom-iq-values.yaml` file:
 
     ```bash
@@ -400,7 +415,7 @@ To apply these configurations during a troubleshooting session, update your `cus
 
     - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
     - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and chart path.
-    - `<IQ_HELM_CHART_VERSION>`: The Helm chart version (for example, `hcl-dx-iq-v1.0.0_20260518-2104.tgz`).
+    - `<IQ_HELM_CHART_VERSION>`: The Helm chart version (for example, `hcl-dx-iq-v1.0.0_20260518-2104`).
     - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
 
     !!! tip "Reverting debug logging"
@@ -448,8 +463,13 @@ If you are [using an external database](./installation/prepare-database.md#confi
 
     ```bash
     kubectl run -it --rm debug --image=postgres:15 --restart=Never -n <YOUR_NAMESPACE> -- \
-      psql "host=<DB_HOST> port=<DB_PORT> dbname=<DB_NAME> user=<DB_USER> sslmode=require" -c "\conninfo"
+      psql "host=<DB_HOST> port=<DB_PORT> dbname=<DB_NAME> user=<DB_USERNAME> sslmode=require" -c "\conninfo"
     ```
+
+    - `<DB_HOST>`: The database host.
+    - `<DB_PORT>`: The database port.
+    - `<DB_NAME>`: The database name.
+    - `<DB_USERNAME>`: The database username.
 
 - Relevant database connection error segments from the DX IQ Integrator pod logs.
 

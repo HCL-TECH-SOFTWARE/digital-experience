@@ -1,6 +1,6 @@
 # Preparing the database
 
-This section guides you through configuring the optional persistent database storage for your HCL Digital Experience (DX) IQ Integrator.
+This section guides you through configuring the persistent database storage for your HCL Digital Experience (DX) IQ Integrator.
 
 Production deployments require a PostgreSQL database to maintain conversation state and session memory across pod restarts and deployments. Select one of the three persistent storage options based on your deployment environment.
 
@@ -67,7 +67,6 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
 
     - `<SECURE_PASSWORD>`: A secure password for the DX IQ database user.
     - `<IQ_SERVICE_NAME>`: The Kubernetes service name for the DX IQ deployment, which typically follows the `<IQ_RELEASE_NAME>-integrator` format (for example, if the DX IQ release name is `dx-iq`, the service name is `dx-iq-integrator`).
-    - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`). The service name typically follows the `<IQ_RELEASE_NAME>-integrator` format.
 
     !!! important
         Setting `networking.dxIqService` enables the Persistence Node to pass the `IQ_DB_USER` and `IQ_DB_PASSWORD` environment variables to the PostgreSQL initialization script. This is required for automatic database and user creation.
@@ -94,6 +93,9 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
     ```bash
     curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
     ```
+
+    - `<USERNAME>`: The username for your repository.
+    - `<TOKEN>`: The access token for your repository.
 
 3. Monitor the Persistence Node logs to track database and user initialization:
 
@@ -250,7 +252,7 @@ Use this option to connect to an existing PostgreSQL database located outside of
         |Different Kubernetes cluster|The fully qualified DNS name or IP address of the PostgreSQL server accessible from the cluster network|
         |On-premises or external|The reachable hostname or IP address (for example, `postgres.company.internal` or `192.168.1.50`)|
 
-    - `dbName`: The DX IQ database name.
+    - `<DB_NAME>`: The name of the DX IQ database.
     - `<DB_SECRET_NAME>`: The secret name from Step 1.
 
 4. Upgrade your DX IQ deployment with your updated `custom-iq-values.yaml` file:
@@ -282,7 +284,7 @@ Use this option to connect to an existing PostgreSQL database located outside of
           dxIqService: "<IQ_SERVICE_NAME>"
         ```
 
-        `<IQ_SERVICE_NAME>`: The Kubernetes service name for the DX IQ deployment, which typically follows the `<IQ_RELEASE_NAME>-integrator` format (for example, if the release name is `dx-iq`, the service name is `dx-iq-integrator`).
+        `<IQ_SERVICE_NAME>`: The Kubernetes service name for the DX IQ deployment, which typically follows the `<IQ_RELEASE_NAME>-integrator` format (for example, if the DX IQ release name is `dx-iq`, the service name is `dx-iq-integrator`).
 
     3. Upgrade the DX deployment with your updated `custom-values.yaml` file:
 
@@ -304,6 +306,9 @@ Use this option to connect to an existing PostgreSQL database located outside of
         ```bash
         curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
         ```
+
+        - `<USERNAME>`: The username for your repository.
+        - `<TOKEN>`: The access token for your repository.
 
 6. (Optional) Enable the `pgvector` extension on your external PostgreSQL database.
 
@@ -431,6 +436,9 @@ Use this option to automatically provision and manage a PostgreSQL database with
         curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
         ```
 
+        - `<USERNAME>`: The username for your repository.
+        - `<TOKEN>`: The access token for your repository.
+
 4. Monitor the RTC logs to track database creation:
 
     ```bash
@@ -503,7 +511,7 @@ Use this option to automatically provision and manage a PostgreSQL database with
         kubectl exec -n <YOUR_NAMESPACE> $POD_NAME -- cat /conf/pool_passwd
         ```
 
-        Verify that the output includes the DX IQ user entry with the MD5 hash (for example, `<DB_USERNAME>:md5<HASH_VALUE>`).
+        Verify that the output includes the DX IQ user entry with the MD5 hash (for example, `<DB_USERNAME>:md5<HASH_VALUE>`, where `<HASH_VALUE>` is the MD5 hash that the script generates).
 
 6. Verify that the database, user, environment variables, and secrets are successfully created and configured:
 

@@ -105,7 +105,7 @@ environment:
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | `RAG_TOP_K` | `5` | The maximum number of relevant chunks to retrieve per query. |
-| `RAG_MIN_SIMILARITY` | `0` | The minimum cosine similarity score (`0` to `1`) a chunk must reach to be included in the results. Set a value such as `0.6` to filter out low-relevance chunks. |
+| `RAG_MIN_SIMILARITY` | `0.35` | The minimum cosine similarity score (`0` to `1`) a chunk must reach to be included in the results. Set a value such as `0.6` to filter out low-relevance chunks. |
 
 For example, setting `RAG_TOP_K` to `8` and `RAG_MIN_SIMILARITY` to `0.7` retrieves up to eight context chunks per query while discarding any chunk with a cosine similarity score lower than `0.7`.
 
