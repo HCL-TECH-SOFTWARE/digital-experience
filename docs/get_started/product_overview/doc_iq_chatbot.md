@@ -12,9 +12,9 @@ It finds relevant information in documentation and knowledge base (KB) articles.
 
 ![HCL Doc IQ chatbot interface](../../images/doc-iq-chatbot-interface.png){ width=400 }
 
-## Differences between IQ and Doc IQ
+## Differences between DX IQ and Doc IQ
 
-The [HCL IQ assistant](../../build_sites/iq/index.md) in HCL DX provides core backend AI capabilities and integration services across the entire deployment platform. For more information on the capabilities of HCL IQ, refer to [Using IQ](../../build_sites/iq/usage.md).
+The [HCL DX IQ assistant](../../build_sites/iq/index.md) in HCL DX provides core backend AI capabilities and integration services across the entire deployment platform. For more information on the capabilities of HCL DX IQ, refer to [Using DX IQ](../../build_sites/iq/usage.md).
 
 HCL Doc IQ functions specifically as a specialized frontend assistant focused on parsing, searching, and clarifying Help Center documentation and knowledge base articles. It provides the following capabilities:
 
