@@ -41,7 +41,7 @@ To enable full accessibility within the DX IQ interface, turn on keyboard naviga
 ### Service scope
 
 - Traditional, non-containerized deployments, including hybrid configurations where DX Core is deployed on-premises, are not supported.
-- The MCP server in its standalone configuration is the only DX IQ component supported outside a Kubernetes environment. All other DX IQ components must be deployed in Kubernetes.
+- All DX IQ components must be deployed in Kubernetes, together with DX.
 - The DX IQ backend server is designed specifically for WebSocket-based AI integration and session management.
 - The service manages only the session state, conversation messages, and orchestration between the client, LLMs, and Model Context Protocol (MCP) servers.
 - The service does not replace or alter existing DX Core functionality.

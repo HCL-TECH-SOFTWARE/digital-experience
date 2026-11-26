@@ -369,7 +369,8 @@ The following example shows how to enable debug output for all integrator namesp
 logging:
   integrator:
     level:
-      - "api:server-v1:*=debug"
+      - "api:*=debug"
+      - "ui:*=debug"
 ```
 
 The following example shows how to mix levels across namespaces:
@@ -390,7 +391,8 @@ To apply these configurations during a troubleshooting session, update your `cus
     logging:
       integrator:
         level:
-          - "api:server-v1:*=debug"  # Revert to "info" when done
+          - "api:*=debug"  # Revert to "info" when done
+          - "ui:*=debug"  # Revert to "info" when done
       mcpServer:
         level:
           - "api:*=debug"  # Revert to "info" when done
@@ -407,8 +409,6 @@ To apply these configurations during a troubleshooting session, update your `cus
     | `api:*=debug` | Debug-level logging for the API layer |
     | `ui:*=info` | Info-level logging for the UI layer |
     | `ui:*=debug` | Debug-level logging for the UI layer |
-
-    <!--Include description for server-v1--> 
 
 2. Apply the updated settings by upgrading with your `custom-iq-values.yaml` file:
 
