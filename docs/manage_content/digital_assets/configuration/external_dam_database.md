@@ -6,10 +6,13 @@ The Digital Asset Management (DAM) feature of HCL Digital Experience (DX) uses a
 
 Before configuring the external database, ensure the following:
 
-- The external database is running PostgreSQL version 16.
+- The external database is running PostgreSQL version 16 or, starting with CF240, PostgreSQL version 18.
 - There is network access between your DAM application and the external PostgreSQL database.
 - A database is set up for DAM.
 - Roles are created with the necessary permissions to the database For more information, refer to [Step 2 of Setting up a PostgreSQL database](#setting-up-a-postgresql-database).
+
+!!! note
+    Starting with CF240, PostgreSQL 18 is supported as an external database for Digital Asset Management (DAM). This does not change the bundled internal PostgreSQL database version.
 
 ## Configuring DAM to use the external database
 
