@@ -78,6 +78,22 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     In CF219, a feature was introduced where [DX version 9.5 is automatically applied](../../deployment/install/traditional/cf_install/index.md) to an 8.5 or 9.0 installation if the configuration setting `install_95=true` is set. Note that a later CF might apply 9.5 by default unless you set `install_95=false`. This statement is not a guarantee of future releases or their features.
 
+## Digital Experience 9.5 Version
+
+### Presentation Designer - Feature updates
+
+=== "Containers"
+    The following features are now available in Presentation Designer:
+
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog that uses the Core Editor. For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
+    - You can display a static **Link** element as an image so that users click an image instead of text. The image can be added from a URL or selected from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
+
+=== "On-Premises"
+    The following features are now available in Presentation Designer:
+
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog that uses the Core Editor. For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
+    - You can display a static **Link** element as an image so that users click an image instead of text. The image can be added from a URL or selected from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
+
 ## Digital Experience 9.5 Container Version
 
 ### Helm values updates

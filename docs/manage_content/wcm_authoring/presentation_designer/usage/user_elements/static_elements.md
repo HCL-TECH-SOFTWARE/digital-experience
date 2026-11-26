@@ -259,3 +259,7 @@ To edit the content in the dialog:
 2. Select **Edit** on the element toolbar.
 3. Wait for the editor to load, and then enter and format your content using the editor toolbar.
 4. Select **Apply** to save your changes to the element, or **Cancel** to discard them.
+
+### Configure Core Editor plugins for the Rich text element
+
+Administrators can configure the controls and plugins of the Core Editor in this element. For more information, refer to [Configuring Presentation Designer](../../../../wcm_configuration/cfg_webcontent_auth_env/core_editor/configuring_applications.md#configuring-presentation-designer).
