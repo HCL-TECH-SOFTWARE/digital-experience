@@ -24,7 +24,7 @@ Before you can [install the DX IQ backend services](../../../deployment/install/
 Before deploying LiteLLM, ensure:
 
 - Your DX Kubernetes cluster is running and accessible.
-- A valid DX namespace exists (for example, `dxns`).
+- A valid DX namespace (`<DX_NAMESPACE>`) exists. Replace `<DX_NAMESPACE>` in the commands and values in this topic with the name of your DX namespace (for example, `dxns`).
 - Valid credentials or API keys are available for your LLM provider (such as AWS Bedrock or OpenAI).
 - `kubectl` is configured to access your cluster.
 - Helm 3.8 or later is installed. The LiteLLM chart is published to an OCI registry (`ghcr.io`), so you do not need to run `helm repo add`.
@@ -36,7 +36,7 @@ If your DX IQ deployment requires persistence, ensure:
 
 ## Deploying LiteLLM in-cluster
 
-LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic for IQ. This standard architecture routes requests through an internal gateway, maintaining prompt data within the cluster perimeter and securing API credentials through Kubernetes secrets. 
+LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic for DX IQ. This standard architecture routes requests through an internal gateway, maintaining prompt data within the cluster perimeter and securing API credentials through Kubernetes secrets.
 
 !!! note
     DX IQ transmits conversation history to LiteLLM to enable proper context and functionality. User authentication credentials (cookies) remain within your Kubernetes cluster and are never transmitted to external LLM services. You control the LiteLLM proxy server and determine where conversation data is routed.
@@ -66,10 +66,11 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
             ```bash
             kubectl create secret generic litellm-masterkey \
               --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-              -n dxns
+              -n <DX_NAMESPACE>
             ```
 
             - `<GENERATED_RANDOM_KEY>`: The random key that you generated in the previous step.
+            - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
         3. Create the LLM provider credentials secret. To reduce the number of secrets to manage, combine the provider credentials and master key into a single `litellm-env` secret. For example:
 
@@ -79,7 +80,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                 kubectl create secret generic litellm-env \
                   --from-literal=AWS_BEARER_TOKEN_BEDROCK=<YOUR_AWS_BEARER_TOKEN> \
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-                  -n dxns
+                  -n <DX_NAMESPACE>
                 ```
 
                 `<YOUR_AWS_BEARER_TOKEN>`: Your AWS Bedrock bearer token.
@@ -90,7 +91,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                 kubectl create secret generic litellm-env \
                   --from-literal=OPENAI_API_KEY=<YOUR_OPENAI_KEY> \
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-                  -n dxns
+                  -n <DX_NAMESPACE>
                 ```
 
                 `<YOUR_OPENAI_KEY>`: Your OpenAI API key.
@@ -101,7 +102,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                 kubectl create secret generic litellm-env \
                   --from-literal=ANTHROPIC_API_KEY=<YOUR_ANTHROPIC_KEY> \
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-                  -n dxns
+                  -n <DX_NAMESPACE>
                 ```
 
                 `<YOUR_ANTHROPIC_KEY>`: Your Anthropic API key.
@@ -119,7 +120,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
             ```bash
             kubectl create secret generic litellm-masterkey \
               --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-              -n dxns
+              -n <DX_NAMESPACE>
             ```
 
             `<GENERATED_RANDOM_KEY>`: The random key that you generated in the previous step.
@@ -132,7 +133,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                 kubectl create secret generic litellm-env \
                   --from-literal=AWS_BEARER_TOKEN_BEDROCK=<YOUR_AWS_BEARER_TOKEN> \
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-                  -n dxns
+                  -n <DX_NAMESPACE>
                 ```
 
                 `<YOUR_AWS_BEARER_TOKEN>`: Your AWS Bedrock bearer token.
@@ -143,7 +144,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                 kubectl create secret generic litellm-env \
                   --from-literal=OPENAI_API_KEY=<YOUR_OPENAI_KEY> \
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-                  -n dxns
+                  -n <DX_NAMESPACE>
                 ```
 
                 `<YOUR_OPENAI_KEY>`: Your OpenAI API key.
@@ -154,7 +155,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                 kubectl create secret generic litellm-env \
                   --from-literal=ANTHROPIC_API_KEY=<YOUR_ANTHROPIC_KEY> \
                   --from-literal=PROXY_MASTER_KEY=<GENERATED_RANDOM_KEY> \
-                  -n dxns
+                  -n <DX_NAMESPACE>
                 ```
 
                 `<YOUR_ANTHROPIC_KEY>`: Your Anthropic API key.
@@ -165,7 +166,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
             kubectl create secret generic litellm-db-credentials \
               --from-literal=username=<DB_USERNAME> \
               --from-literal=password=<DB_PASSWORD> \
-              -n dxns
+              -n <DX_NAMESPACE>
             ```
 
         5. Verify that your database is accessible from the Kubernetes cluster to prevent `CrashLoopBackOff` errors due to misconfigured credentials.
@@ -174,7 +175,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
             kubectl run db-validator --rm -i --restart=Never \
               --image=postgres:alpine \
               --env="PGPASSWORD=<DB_PASSWORD>" \
-              -n dxns \
+              -n <DX_NAMESPACE> \
               --command -- psql -h <RDS_ENDPOINT> -p 5432 -U <DB_USERNAME> -d litellm -c "SELECT 1;"
             ```
 
@@ -323,7 +324,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
                 nginx.ingress.kubernetes.io/proxy-read-timeout: "300"
                 nginx.ingress.kubernetes.io/proxy-send-timeout: "300"
               hosts:
-                - host: "litellm.dxns.svc.cluster.local"  # Internal DNS name
+                - host: "litellm.<DX_NAMESPACE>.svc.cluster.local"  # Internal DNS name
                   paths:
                     - path: /
                       pathType: Prefix
@@ -380,7 +381,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
             ```bash
             helm upgrade --install litellm oci://ghcr.io/berriai/litellm-helm \
               -f litellm-values.yaml \
-              -n dxns \
+              -n <DX_NAMESPACE> \
               --dry-run \
               --debug
             ```
@@ -389,19 +390,19 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
 
 4. Deploy LiteLLM using Helm:
 
-    1. Deploy LiteLLM to the `dxns` namespace:
+    1. Deploy LiteLLM to the `<DX_NAMESPACE>` namespace:
 
         ```bash
         helm upgrade --install litellm oci://ghcr.io/berriai/litellm-helm \
           -f litellm-values.yaml \
-          -n dxns
+          -n <DX_NAMESPACE>
         ```
 
     2. Monitor the deployment:
 
         ```bash
-        kubectl get pods -n dxns -l app=litellm
-        kubectl logs -n dxns -l app=litellm -f
+        kubectl get pods -n <DX_NAMESPACE> -l app=litellm
+        kubectl logs -n <DX_NAMESPACE> -l app=litellm -f
         ```
 
     3. Verify pod readiness:
@@ -409,7 +410,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
         ```bash
         kubectl wait --for=condition=ready pod \
           -l app=litellm \
-          -n dxns \
+          -n <DX_NAMESPACE> \
           --timeout=300s
         ```
 
@@ -419,7 +420,7 @@ LiteLLM deploys as a container in the DX Kubernetes namespace to manage traffic 
 
         ```bash
         # Port-forward to access LiteLLM locally
-        kubectl port-forward -n dxns svc/litellm 8000:4000
+        kubectl port-forward -n <DX_NAMESPACE> svc/litellm 8000:4000
         ```
 
     2. In a separate terminal session, test the readiness endpoint:
@@ -502,8 +503,10 @@ The alias determines which registered model DX IQ calls. DX IQ does not verify w
     ```bash
     helm upgrade --install litellm oci://ghcr.io/berriai/litellm-helm \
       -f litellm-values.yaml \
-      -n dxns
+      -n <DX_NAMESPACE>
     ```
+
+    `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 ### Configuring rate limits for embedding models
 
@@ -534,8 +537,10 @@ The model names you specify must already be registered in your LiteLLM `proxy_co
 After LiteLLM is deployed and verified, LiteLLM is accessible within your cluster at:
 
 ```url
-http://litellm.dxns.svc.cluster.local:4000
+http://litellm.<DX_NAMESPACE>.svc.cluster.local:4000
 ```
+
+`<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 ## Next step
 

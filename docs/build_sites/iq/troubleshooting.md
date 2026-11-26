@@ -80,12 +80,14 @@ If the LiteLLM pod fails to start and remains in a `CrashLoopBackOff` state:
 - Run the following command to examine recent deployment logs:
 
     ```bash
-    kubectl logs -n dxns -l app=litellm --tail=50
+    kubectl logs -n <DX_NAMESPACE> -l app=litellm --tail=50
     ```
+
+    `<DX_NAMESPACE>`: The namespace of the DX deployment, where LiteLLM is deployed (for example, `dxns`).
 
 - Verify external database endpoints and credentials if database connections fail.
 - Check the `proxy_config` structure in the Helm values file for syntax errors.
-- Confirm all referenced secrets exist in the `dxns` namespace.
+- Confirm all referenced secrets exist in the `<DX_NAMESPACE>` namespace.
 - Verify that Kubernetes nodes have sufficient unallocated CPU and memory resources.
 
 **Health probe failure**
@@ -95,13 +97,13 @@ If the readiness probe fails and the pod does not accept traffic:
 - Diagnose pod deployment issues:
 
     ```bash
-    kubectl describe pod -n dxns -l app=litellm
+    kubectl describe pod -n <DX_NAMESPACE> -l app=litellm
     ```
 
 - Test database network accessibility from the pod:
 
     ```bash
-    kubectl exec -it <LITELLM_POD_NAME> -- nc -zv <LITELLM_DB_HOST> 5432
+    kubectl exec -it <LITELLM_POD_NAME> -n <DX_NAMESPACE> -- nc -zv <LITELLM_DB_HOST> 5432
     ```
 
     - `<LITELLM_POD_NAME>`: The name of the LiteLLM pod.
@@ -117,14 +119,14 @@ If DX IQ cannot locate the `iq-general-purpose` or `iq-summary` models:
 - Check for upstream API errors and startup failures:
 
     ```bash
-    kubectl logs -n dxns -l app=litellm
+    kubectl logs -n <DX_NAMESPACE> -l app=litellm
     ```
 
 - Verify the available proxy models:
 
     ```bash
     curl -H "Authorization: Bearer <LITELLM_MASTER_KEY>" \
-      http://litellm.dxns.svc.cluster.local:4000/v1/models
+      http://litellm.<DX_NAMESPACE>.svc.cluster.local:4000/v1/models
     ```
 
     `<LITELLM_MASTER_KEY>`: The master key of your LiteLLM proxy server.
@@ -140,8 +142,8 @@ If the DX IQ backend service cannot establish network communication with LiteLLM
 - Test endpoint accessibility from the DX IQ pod:
 
     ```bash
-    kubectl exec -it <iq-integrator-pod> -n dxns -- \
-      curl http://litellm.dxns.svc.cluster.local:4000/health/readiness
+    kubectl exec -it <INTEGRATOR_POD_NAME> -n <DX_NAMESPACE> -- \
+      curl http://litellm.<DX_NAMESPACE>.svc.cluster.local:4000/health/readiness
     ```
 
     - `<INTEGRATOR_POD_NAME>`: The name of the DX IQ Integrator pod.
@@ -149,14 +151,14 @@ If the DX IQ backend service cannot establish network communication with LiteLLM
 - Verify that the LiteLLM service is running:
 
     ```bash
-    kubectl get svc -n dxns litellm
+    kubectl get svc -n <DX_NAMESPACE> litellm
     ```
 
 - Check Kubernetes network policies to ensure traffic is allowed between DX IQ and LiteLLM pods.
 - Verify cluster DNS resolution:
 
     ```bash
-    kubectl exec -it <iq-integrator-pod> -n dxns -- nslookup litellm.dxns.svc.cluster.local
+    kubectl exec -it <INTEGRATOR_POD_NAME> -n <DX_NAMESPACE> -- nslookup litellm.<DX_NAMESPACE>.svc.cluster.local
     ```
 
 ## Backend services
@@ -174,11 +176,12 @@ If [validation](./installation/validation.md) fails, use this table to isolate t
 To inspect pod configurations and system logs:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=200
-kubectl describe pod -n <YOUR_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
+kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=200
+kubectl describe pod -n <DX_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
 ```
 
-`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 ### Integrator pod startup failures
 
@@ -189,16 +192,17 @@ If the Integrator pod fails to start, check the container logs and verify these 
 If connection errors to the MCP Server occur in the Integrator logs, run these commands to check the deployment status and network resolution:
 
 ```bash
-kubectl get pod -n <YOUR_NAMESPACE> -o jsonpath='{.items[?(@.metadata.labels.app=="<IQ_RELEASE_NAME>-mcp-server")].metadata.name}' && echo ""
+kubectl get pod -n <DX_NAMESPACE> -o jsonpath='{.items[?(@.metadata.labels.app=="<IQ_RELEASE_NAME>-mcp-server")].metadata.name}' && echo ""
 # Expected output: <IQ_RELEASE_NAME>-mcp-server-<random>
 
 # Verify the service DNS name resolves and responds
-kubectl run -it --rm debug --image=curlimages/curl --restart=Never -n <YOUR_NAMESPACE> -- \
+kubectl run -it --rm debug --image=curlimages/curl --restart=Never -n <DX_NAMESPACE> -- \
   curl -w "\nHTTP Status: %{http_code}\n" http://<IQ_RELEASE_NAME>-mcp-server:3000/probe/live
 # Expected output: "MCP server live" with "HTTP Status: 200"
 ```
 
-`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 !!!note
     If `configuration.mcpServer.httpsEnabled` is `true`, the MCP Server uses HTTPS, so use `https://` in the URL and adjust the command for your certificate.
@@ -220,9 +224,10 @@ If you encounter errors such as `Connection refused` or `Password authentication
 Check the persistence node logs to confirm the database and user were created automatically:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> <DX_RELEASE_NAME>-persistence-node-0 -c persistence-node | grep -i "iq"
+kubectl logs -n <DX_NAMESPACE> <DX_RELEASE_NAME>-persistence-node-0 -c persistence-node | grep -i "iq"
 ```
 
+- `<DX_NAMESPACE>`: The namespace of the DX deployment (for example, `dxns`).
 - `<DX_RELEASE_NAME>`: The DX Helm release name (for example, `dx-deployment`).
 
 Expected output:
@@ -243,7 +248,7 @@ WARNING: No password specified for "dx_iq_db_user". Skipping IQ user and databas
 Verify network connectivity from within the cluster to your external database instance. The correct tool, flags, and command structure depend entirely on your database type and network security configuration. Adjust the connection parameters in this sample command to match your specific database engine:
 
 ```bash
-kubectl run pg-test --rm -it --image=postgres:16 --restart=Never -n <YOUR_NAMESPACE> -- \
+kubectl run pg-test --rm -it --image=postgres:16 --restart=Never -n <DX_NAMESPACE> -- \
   psql "host=<DB_HOST> port=5432 dbname=iqdb user=<DB_USERNAME> password=<DB_PASSWORD> sslmode=require"
 ```
 
@@ -256,7 +261,7 @@ kubectl run pg-test --rm -it --image=postgres:16 --restart=Never -n <YOUR_NAMESP
 Check the Runtime Controller (RTC) logs to confirm the automatic provisioning completed successfully:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller | grep -i "iq database"
+kubectl logs -n <DX_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller | grep -i "iq database"
 ```
 
 Expected output:
@@ -265,7 +270,7 @@ Expected output:
 IQ database setup completed successfully.
 ```
 
-If the logs show `IQ database setup failed.`, verify that the `custom-credentials-iq-db` secret exists in the namespace and that `security.iq.customDbSecret` was defined correctly during deployment.
+If the logs show `IQ database setup failed.`, verify that the `custom-credentials-iq-db` secret exists in the `<DX_NAMESPACE>` namespace and that `security.iq.customDbSecret` was defined correctly during deployment.
 
 ## MCP Server
 
@@ -293,10 +298,11 @@ Before investigating MCP-related errors, perform these basic checks:
 When [cross-session memory](./installation/enable-rag.md) fails to initialize, DX IQ enters graceful degradation mode. Since cross-session memory is an optional feature, DX IQ continues to operate normally if it fails. The Integrator pod stays healthy and continues to answer questions, but it silently stops storing and retrieving context from past conversations. Because there is no visible error in the user interface, check the Integrator logs to confirm whether cross-session memory is active.
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=500 | grep -E "\[RAG\]|\[Embedding\]"
+kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=500 | grep -E "\[RAG\]|\[Embedding\]"
 ```
 
-`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 All related entries are prefixed with `[RAG]` or `[Embedding]`. A healthy startup produces these entries:
 
@@ -349,7 +355,7 @@ The `logging` block in the Helm values sets logging levels. The deployment write
 | `logging.integrator.level` | Array of strings | `["api:server-v1:*=info"]` | Log rules for the DX IQ Integrator pod. |
 | `logging.mcpServer.level` | Array of strings | `["api:server-v1:*=info"]` | Log rules for the DX MCP Server pod. |
 
-Each entry in the array follows the internal logger package format: `namespace=level`. The runtime joins multiple rules with commas. Both pods initialize logging with `LOG_CONTEXT=api`, so the root namespace prefix for all log rules is `api:server-v1`.
+Each entry in the array follows the format `<component>:<pattern>=<log-level>`, the same format used to configure logging for other DX components. For more information, refer to [Log configuration string format](../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md#log-configuration-string-format). In DX IQ, the component is `api` and the pattern starts with `server-v1`. For example, `api:server-v1:*=info` applies the `info` level to all namespaces under `server-v1`, where the wildcard `*` matches any namespace. The runtime joins multiple rules with commas. Both pods initialize logging with `LOG_CONTEXT=api`, so the root namespace prefix for all log rules is `api:server-v1`.
 
 | Level | Description |
 |-------|-------------|
@@ -409,14 +415,14 @@ To apply these configurations during a troubleshooting session, update your `cus
     ```bash
     helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-      --namespace <YOUR_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
     - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
     - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and chart path.
     - `<IQ_HELM_CHART_VERSION>`: The Helm chart version (for example, `hcl-dx-iq-v1.0.0_20260518-2104`).
-    - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
     !!! tip "Reverting debug logging"
         After troubleshooting, reset the log level to `info` in your `custom-iq-values.yaml` file and run the `upgrade` command again.
@@ -424,8 +430,8 @@ To apply these configurations during a troubleshooting session, update your `cus
 3. Reproduce the issue, then pull the logs from both services:
 
     ```bash
-    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=200
-    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server --tail=200
+    kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=200
+    kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server --tail=200
     ```
 
 ### Reviewing past sessions
@@ -444,11 +450,12 @@ If you encounter issues that cannot be resolved using these steps, open a ticket
 Collect your DX and DX IQ deployment values:
 
 ```bash
-helm get values <DX_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
-helm get values <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
+helm get values <DX_RELEASE_NAME> --namespace <DX_NAMESPACE>
+helm get values <IQ_RELEASE_NAME> --namespace <DX_NAMESPACE>
 ```
 
 - `<DX_RELEASE_NAME>`: The DX Helm release name (for example, `dx-deployment`).
+- `<DX_NAMESPACE>`: The namespace of the DX deployment (for example, `dxns`).
 - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 !!! warning "Sensitive values"
@@ -462,7 +469,7 @@ If you are [using an external database](./installation/prepare-database.md#confi
 - Network reachability confirmation, such as the output of this connection test:
 
     ```bash
-    kubectl run -it --rm debug --image=postgres:15 --restart=Never -n <YOUR_NAMESPACE> -- \
+    kubectl run -it --rm debug --image=postgres:15 --restart=Never -n <DX_NAMESPACE> -- \
       psql "host=<DB_HOST> port=<DB_PORT> dbname=<DB_NAME> user=<DB_USERNAME> sslmode=require" -c "\conninfo"
     ```
 

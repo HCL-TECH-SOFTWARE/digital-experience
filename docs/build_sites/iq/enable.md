@@ -20,6 +20,13 @@ The DX IQ backend services, deployed separately with the `hcl-dx-iq` Helm chart,
 
 1. Determine the Kubernetes service name for your DX IQ integrator deployment. The name typically follows the `<IQ_RELEASE_NAME>-integrator` format, where `<IQ_RELEASE_NAME>` is the DX IQ Helm release name. For example, if the release name is `dx-iq`, the service name is `dx-iq-integrator`.
 
+    To list the services, run:
+
+    ```bash
+    kubectl get service -n <DX_NAMESPACE> | grep <IQ_RELEASE_NAME>
+    ```
+
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 2. Add or modify the `networking.dxIqService` parameter in your custom `values.yaml`:
 

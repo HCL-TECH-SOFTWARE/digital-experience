@@ -94,11 +94,12 @@ HTTPS is disabled by default in the DX IQ Helm chart (`hcl-dx-iq`). To secure co
     kubectl create secret tls dx-tls-cert \
         --cert=<PATH_TO_CERTIFICATE> \
         --key=<PATH_TO_PRIVATE_KEY> \
-        --namespace <YOUR_NAMESPACE>
+        --namespace <DX_NAMESPACE>
     ```
 
     - `<PATH_TO_CERTIFICATE>`: The path to the TLS certificate file.
     - `<PATH_TO_PRIVATE_KEY>`: The path to the private key file for the certificate.
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 2. Set `httpsEnabled` to `true` and set `tlsCertSecret` to the name of the TLS Secret. 
 
