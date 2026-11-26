@@ -7,10 +7,11 @@ This section provides instructions for verifying that your deployment is healthy
 Check that all DX IQ pods are running:
 
 ```bash
-kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
+kubectl get pods -n <DX_NAMESPACE> | grep <IQ_RELEASE_NAME>
 ```
 
-`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 Expected output:
 
@@ -23,7 +24,7 @@ NAME                                    READY   STATUS    RESTARTS   AGE
 If the pods are not running, check the pod description:
 
 ```bash
-kubectl describe pod -n <YOUR_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
+kubectl describe pod -n <DX_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
 ```
 
 ## Checking pod logs
@@ -32,23 +33,25 @@ Examine the logs to verify successful initialization and check for configuration
 
 ```bash
 # Integrator logs
-kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=50
+kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator --tail=50
 
 # MCP Server logs
-kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server --tail=50
+kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server --tail=50
 ```
 
-`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 ## Verifying database connectivity
 
 Verify that the DX IQ service can connect to its database:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator | grep -i "database"
+kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator | grep -i "database"
 ```
 
-`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 Expected output (persistent PostgreSQL database):
 
@@ -66,29 +69,16 @@ Using database: In-memory SQLite
 
 If the initial command returns errors such as `Connection refused` or `Password authentication failed`, the DX IQ Integrator cannot reach the database. For steps on troubleshooting database connection issues, refer to [Troubleshooting - Connection failures](../troubleshooting.md#connection-failures).
 
-## Testing WebSocket connectivity
-
-Verify that the client can establish a WebSocket connection to the DX IQ backend:
-
-1. Retrieve the DX IQ service endpoint:
-
-    ```bash
-    kubectl get service -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
-    ```
-
-    `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
-
-2. Open your DX environment in a browser and navigate to a page with the DX IQ chatbot integration. The chatbot should be visible and interactive. For detailed instructions on accessing your DX environment and configuring DX IQ UI components, refer to [Accessing the DX environment](../access.md).
-
 ## Verifying MCP Server integration
 
 Check the Model Context Protocol (MCP) Server logs to confirm tool registration status:
 
 ```bash
-kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server | grep -i "Registering\|disabled"
+kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server | grep -i "Registering\|disabled"
 ```
 
-`<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
 Expected output (tools enabled):
 
@@ -105,7 +95,7 @@ WCM tools are disabled
 DAM tools are disabled
 ```
 
-If tools are unexpectedly disabled, verify that `mcpServer.enableWcm` and `mcpServer.enableDam` are set to `true` in your Helm values.
+If tools are unexpectedly disabled, verify that `configuration.mcpServer.enableWcm` and `configuration.mcpServer.enableDam` are set to `true` in your Helm values.
 
 ## Testing end-to-end functionality
 
@@ -117,7 +107,7 @@ If tools are unexpectedly disabled, verify that `mcpServer.enableWcm` and `mcpSe
 
         1. In your browser developer tools, open the **Network** tab.
         2. Select **Socket** (Chrome), **WS** (Firefox), or **WebSockets** (Safari).
-        3. Confirm the `ws` connection is established (`status: "open"`).
+        3. Confirm the `ws` connection is established and `session.status` is `"open"`.
 
             ![HCL Doc IQ WebSocket connection established](../../../assets/hcl_doc_iq_websocket_connection_established.png)
 

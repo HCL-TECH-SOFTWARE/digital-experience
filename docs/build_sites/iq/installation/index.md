@@ -10,7 +10,7 @@ HCL DX IQ is a core communication and data management layer, referred to as the 
 - Integrates with Model Context Protocol (MCP) servers for enhanced AI capabilities.
 - Ensures robust, scalable, and seamless user experiences.
 
-The `hcl-dx-iq` Helm chart deploys both the DX IQ Integrator service (`<IQ_RELEASE_NAME>-integrator`) and the MCP Server service (`<IQ_RELEASE_NAME>-mcp-server`). `<IQ_RELEASE_NAME>` is the DX IQ Helm release name (for example, `dx-iq`). Depending on the configuration, these services run either as a unified stack or with the MCP Server operating independently in standalone mode. Within this deployment, components divide operational responsibilities across the cluster:
+The `hcl-dx-iq` Helm chart deploys both the DX IQ Integrator service (`<IQ_RELEASE_NAME>-integrator`) and the MCP Server service (`<IQ_RELEASE_NAME>-mcp-server`). `<IQ_RELEASE_NAME>` is the DX IQ Helm release name (for example, `dx-iq`). These services run as a unified stack. Within this deployment, components divide operational responsibilities across the cluster:
 
 - The DX IQ user interface handles the customer-facing chat experience inside HCL DX.
 - The DX IQ Integrator service manages request orchestration and backend integration logic.
@@ -29,8 +29,8 @@ Before deploying the DX IQ backend server, verify that your environment includes
     - External database (cloud-managed or a separate Kubernetes cluster).
     - Runtime Controller (RTC)-managed database.
 - A LiteLLM proxy server configured with two proxy models:
-    - `iq-general-purpose`: A premium model (such as Claude 4.6 Sonnet or 4.8 Opus) for handling general DX inquiries and executing tools.
-    - `iq-summary`: A cost-efficient model (such as Claude 4.5 Haiku) for conversation summarization and context window reduction.
+    - `iq-general-purpose`: A premium model (such as Claude Sonnet 4.6 or Claude Sonnet 5.5) for handling general DX inquiries and executing tools.
+    - `iq-summary`: A cost-efficient model (such as Claude Haiku 4.5) for conversation summarization and context window reduction.
 
     For step-by-step instructions on setting up LiteLLM in your DX Kubernetes cluster or as an external service, refer to [Deploying LiteLLM](deploy-litellm.md).
 
@@ -48,7 +48,7 @@ This section details the steps for deploying the DX IQ backend servers (DX IQ In
 - **[Configuring the MCP Server](configuring-mcp.md)**  
 This section describes the configuration model, parameter properties, endpoint behavior, and security constraints required to manage tool execution and data exchange patterns for the MCP Server.
 - **[Preparing the database](prepare-database.md)**  
-This section describes how to set up an optional PostgreSQL database to save chat histories and user sessions. It covers creating database instances, configuring Kubernetes security secrets, and selecting internal or external database options.
+This section describes how to set up a PostgreSQL database, which is required for production deployments, to save chat histories and user sessions. It covers creating database instances, configuring Kubernetes security secrets, and selecting internal or external database options.
 - **[Preparing LiteLLM access](prepare-litellm-access.md)**  
 This section describes how to configure the DX IQ Integrator to authenticate with your deployed LiteLLM proxy server using a static API key.  
 - **[Configuring cross-session memory](enable-rag.md)**  

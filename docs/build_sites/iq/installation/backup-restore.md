@@ -10,8 +10,10 @@ If you [configured a PostgreSQL database](prepare-database.md), the DX IQ backen
 Verify that `persistence-node` pods are in the `Running` state:
 
 ```bash
-kubectl get pods -n <YOUR_NAMESPACE> | grep persistence-node
+kubectl get pods -n <DX_NAMESPACE> | grep persistence-node
 ```
+
+`<DX_NAMESPACE>`: The namespace of the DX deployment (for example, `dxns`).
 
 Multiple `persistence-node` pods might run:
 
@@ -29,11 +31,11 @@ Backing up persistence data secures the session information and chat history dat
 1. Identify the primary `persistence-node` pod:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
       repmgr cluster show --compact --terse 2>/dev/null | grep "primary" | awk '{split($0,a,"|"); print a[2]}' | xargs
     ```
 
-    - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+    - `<DX_NAMESPACE>`: The namespace of the DX deployment (for example, `dxns`).
     - `<DX_RELEASE_NAME>`: The HCL Digital Experience deployment name.
 
     Example output:
@@ -47,14 +49,14 @@ Backing up persistence data secures the session information and chat history dat
 2. Back up the current database contents by generating a dump file inside the pod:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
       /bin/bash -c "pg_dump iqdb > /tmp/iqdb.dmp"
     ```
 
 3. Verify that the dump file exists in the pod and contains data:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
       ls -lh /tmp/iqdb.dmp
     ```
 
@@ -69,7 +71,7 @@ Backing up persistence data secures the session information and chat history dat
     - To download the uncompressed dump file directly, run this command:
 
         ```bash
-        kubectl cp -n <YOUR_NAMESPACE> -c persistence-node \
+        kubectl cp -n <DX_NAMESPACE> -c persistence-node \
           <PRIMARY_NODE_NAME>:/tmp/iqdb.dmp ./iqdb-backup-$(date +%Y%m%d).dmp
         ```
 
@@ -77,11 +79,11 @@ Backing up persistence data secures the session information and chat history dat
 
         ```bash
         # Compress in the pod
-        kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+        kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
           gzip /tmp/iqdb.dmp
         
         # Download compressed file
-        kubectl cp -n <YOUR_NAMESPACE> -c persistence-node \
+        kubectl cp -n <DX_NAMESPACE> -c persistence-node \
           <PRIMARY_NODE_NAME>:/tmp/iqdb.dmp.gz ./iqdb-backup-$(date +%Y%m%d).dmp.gz
         ```
 
@@ -104,9 +106,11 @@ Restoring persistence data reconstructs session information and conversation his
 1. Identify the primary `persistence-node` pod:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
       repmgr cluster show --compact --terse 2>/dev/null | grep "primary" | awk '{split($0,a,"|"); print a[2]}' | xargs
     ```
+
+    `<DX_NAMESPACE>`: The namespace of the DX deployment (for example, `dxns`).
 
     Example output:
 
@@ -121,7 +125,7 @@ Restoring persistence data reconstructs session information and conversation his
     - To upload an uncompressed dump file, run this command:
 
         ```bash
-        kubectl cp -n <YOUR_NAMESPACE> -c persistence-node \
+        kubectl cp -n <DX_NAMESPACE> -c persistence-node \
           ./iqdb-backup-20260518.dmp <PRIMARY_NODE_NAME>:/tmp/iqdb.dmp
         ```
 
@@ -129,11 +133,11 @@ Restoring persistence data reconstructs session information and conversation his
 
         ```bash
         # Upload compressed file
-        kubectl cp -n <YOUR_NAMESPACE> -c persistence-node \
+        kubectl cp -n <DX_NAMESPACE> -c persistence-node \
           ./iqdb-backup-20260518.dmp.gz <PRIMARY_NODE_NAME>:/tmp/iqdb.dmp.gz
         
         # Decompress in the pod
-        kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+        kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
           gunzip /tmp/iqdb.dmp.gz
         ```
 
@@ -142,14 +146,14 @@ Restoring persistence data reconstructs session information and conversation his
     1. Check that the dump file exists:
 
         ```bash
-        kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+        kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
           ls -lh /tmp/iqdb.dmp
         ```
 
     2. Inspect the first 20 lines of the file to verify the contents:
 
         ```bash
-        kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+        kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
           head -n 20 /tmp/iqdb.dmp
         ```
 
@@ -158,21 +162,21 @@ Restoring persistence data reconstructs session information and conversation his
 4. Set the database connection limit to `0`:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
       psql -c "ALTER DATABASE iqdb CONNECTION LIMIT 0;"
     ```
 
 5. Terminate the existing active connections to the database:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
       psql -c "SELECT pg_terminate_backend(pg_stat_activity.pid) FROM pg_stat_activity WHERE pg_stat_activity.datname = 'iqdb' AND pid <> pg_backend_pid();"
     ```
 
 6. Drop the existing database:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
       dropdb iqdb
     ```
 
@@ -182,14 +186,14 @@ Restoring persistence data reconstructs session information and conversation his
 7. Create a new, empty database:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
-      /bin/bash -c "createdb -O dxuser iqdb"
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+      /bin/bash -c "createdb -O dx_iq_db_user iqdb"
     ```
 
 8. Restore the database from the backup file:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
       /bin/bash -c "psql iqdb < /tmp/iqdb.dmp"
     ```
 
@@ -210,7 +214,7 @@ Restoring persistence data reconstructs session information and conversation his
 9. Restore the database connection limit to the standard configuration:
 
     ```bash
-    kubectl -n <YOUR_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
+    kubectl -n <DX_NAMESPACE> exec pod/<PRIMARY_NODE_NAME> -c persistence-node -- \
       psql -c "ALTER DATABASE iqdb CONNECTION LIMIT 500;"
     ```
 
@@ -221,17 +225,18 @@ The persistence connection pool restarts after the database restoration complete
 1. Delete the DX IQ integrator pod to trigger a restart:
 
     ```bash
-    kubectl delete pod -n <YOUR_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
+    kubectl delete pod -n <DX_NAMESPACE> -l app=<IQ_RELEASE_NAME>-integrator
     ```
 
-    `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+    - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 
     Kubernetes automatically recreates the pod.
 
 2. Verify the operational status of the new pod:
 
     ```bash
-    kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>-integrator
+    kubectl get pods -n <DX_NAMESPACE> | grep <IQ_RELEASE_NAME>-integrator
     ```
 
     Ensure that the pod status reaches the `Running` state and displays `1/1` in the `Ready` column.

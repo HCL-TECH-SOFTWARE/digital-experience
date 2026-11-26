@@ -14,10 +14,10 @@ This section explains how to update HCL Digital Experience (DX) IQ and its integ
     1. List the Helm releases in the namespace:
 
         ```bash
-        helm list --namespace <YOUR_NAMESPACE>
+        helm list --namespace <DX_NAMESPACE>
         ```
 
-        `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+        - `<DX_NAMESPACE>`: The namespace of the DX deployment (for example, `dxns`).
 
     2. Use the [Helm chart and CF versions](../../get_started/download/harbor_container_registry.md#helm-chart-and-cf-versions) table to identify the CF version associated with each chart version.
 
@@ -33,11 +33,11 @@ This section explains how to update HCL Digital Experience (DX) IQ and its integ
 If the original values files were not received or are no longer available, retrieve the current values stored in the DX IQ Helm release before upgrading:
 
 ```bash
-helm get values <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE> --all > current-iq-values.yaml
+helm get values <IQ_RELEASE_NAME> --namespace <DX_NAMESPACE> --all > current-iq-values.yaml
 ```
 
 - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
-- `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 - Review and update this file rather than starting with an empty values file.
 - Preserve environment-specific settings, credentials references, networking, database, image, and storage values.
@@ -55,20 +55,20 @@ helm get values <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE> --all > current-i
     ```bash
     helm upgrade <IQ_RELEASE_NAME> \
       <IQ_CHART_URL_OR_PATH> \
-      --namespace <YOUR_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       --values custom-iq-values.yaml
     ```
 
     - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
     - `<IQ_CHART_URL_OR_PATH>`: The location of the DX IQ Helm chart package.
-    - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 3. Verify both DX IQ services:
 
     ```bash
-    helm status <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
-    kubectl rollout status deployment/<IQ_RELEASE_NAME>-integrator --namespace <YOUR_NAMESPACE>
-    kubectl rollout status deployment/<IQ_RELEASE_NAME>-mcp-server --namespace <YOUR_NAMESPACE>
+    helm status <IQ_RELEASE_NAME> --namespace <DX_NAMESPACE>
+    kubectl rollout status deployment/<IQ_RELEASE_NAME>-integrator --namespace <DX_NAMESPACE>
+    kubectl rollout status deployment/<IQ_RELEASE_NAME>-mcp-server --namespace <DX_NAMESPACE>
     ```
 
 ## Verifying the DX IQ deployment
@@ -76,13 +76,13 @@ helm get values <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE> --all > current-i
 1. After the upgrade, confirm that the DX IQ services are healthy and responding:
 
     ```bash
-    helm status <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
-    kubectl rollout status deployment/<IQ_RELEASE_NAME>-integrator --namespace <YOUR_NAMESPACE>
-    kubectl rollout status deployment/<IQ_RELEASE_NAME>-mcp-server --namespace <YOUR_NAMESPACE>
+    helm status <IQ_RELEASE_NAME> --namespace <DX_NAMESPACE>
+    kubectl rollout status deployment/<IQ_RELEASE_NAME>-integrator --namespace <DX_NAMESPACE>
+    kubectl rollout status deployment/<IQ_RELEASE_NAME>-mcp-server --namespace <DX_NAMESPACE>
     ```
 
     - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
-    - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 2. Confirm that DX IQ opens, connects to the backend, and returns a response.
 

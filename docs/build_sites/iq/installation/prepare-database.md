@@ -1,6 +1,6 @@
 # Preparing the database
 
-This section guides you through configuring the optional persistent database storage for your HCL Digital Experience (DX) IQ Integrator.
+This section guides you through configuring the persistent database storage for your HCL Digital Experience (DX) IQ Integrator.
 
 Production deployments require a PostgreSQL database to maintain conversation state and session memory across pod restarts and deployments. Select one of the three persistent storage options based on your deployment environment.
 
@@ -36,7 +36,7 @@ If your DX deployment was recently provisioned or upgraded with DX IQ database c
       psql -U postgres -c "\l" | grep iq
     ```
 
-    - `<DX_NAMESPACE>`: The DX deployment namespace.
+    - `<DX_NAMESPACE>`: The DX deployment namespace (for example, `dxns`).
     - `<DX_RELEASE_NAME>`: The DX Helm release name.
 
 2. Check for an existing DX IQ user:
@@ -67,7 +67,6 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
 
     - `<SECURE_PASSWORD>`: A secure password for the DX IQ database user.
     - `<IQ_SERVICE_NAME>`: The Kubernetes service name for the DX IQ deployment, which typically follows the `<IQ_RELEASE_NAME>-integrator` format (for example, if the DX IQ release name is `dx-iq`, the service name is `dx-iq-integrator`).
-    - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`). The service name typically follows the `<IQ_RELEASE_NAME>-integrator` format.
 
     !!! important
         Setting `networking.dxIqService` enables the Persistence Node to pass the `IQ_DB_USER` and `IQ_DB_PASSWORD` environment variables to the PostgreSQL initialization script. This is required for automatic database and user creation.
@@ -84,7 +83,7 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
     - `<DX_RELEASE_NAME>`: The DX Helm release name.
     - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and path.
     - `<DX_HELM_CHART_VERSION>`: The DX Helm chart version.
-    - `<DX_NAMESPACE>`: The DX deployment namespace.
+    - `<DX_NAMESPACE>`: The DX deployment namespace (for example, `dxns`).
 
     !!! tip "Configuration management"
         Do not use `--reuse-values` in production environments to prevent configuration drift.
@@ -94,6 +93,9 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
     ```bash
     curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
     ```
+
+    - `<USERNAME>`: The username for your repository.
+    - `<TOKEN>`: The access token for your repository.
 
 3. Monitor the Persistence Node logs to track database and user initialization:
 
@@ -129,7 +131,7 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
         configuration:
           database:
             enabled: true
-            dbHost: "<DX_RELEASE_NAME>-persistence.dxns.svc.cluster.local"
+            dbHost: "<DX_RELEASE_NAME>-persistence.<DX_NAMESPACE>.svc.cluster.local"
             dbPort: 5432
             dbName: "iqdb"
             dbUser: "dx_iq_db_user"
@@ -137,7 +139,7 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
         ```
 
         - `<DX_RELEASE_NAME>`: The DX Helm release name.
-        - `<DX_NAMESPACE>`: The DX deployment namespace.
+        - `<DX_NAMESPACE>`: The DX deployment namespace (for example, `dxns`).
         - `dbUser: "dx_iq_db_user"`: The database user name. This name is fixed for the internal database, so use the same value you set in [Step 1 of Provisioning the database](#provisioning-the-database).
         - `<SECURE_PASSWORD>`: The same `dbPassword` you configured in [Step 1 of Provisioning the database](#provisioning-the-database).
 
@@ -149,14 +151,13 @@ If both exist, you can go directly to [Deploying DX IQ with database configurati
         configuration:
           database:
             enabled: true
-            dbHost: "<DX_RELEASE_NAME>-persistence.dxns.svc.cluster.local"
+            dbHost: "<DX_RELEASE_NAME>-persistence.<DX_NAMESPACE>.svc.cluster.local"
             dbPort: 5432
             dbName: "iqdb"
             dbCustomSecret: "custom-credentials-iq-db"
         ```
 
         - `<DX_RELEASE_NAME>`: The DX Helm release name.
-        - `<DX_NAMESPACE>`: The DX deployment namespace.
 
         !!! important "Same namespace required"
             This option only works when your DX IQ deployment is in the same Kubernetes namespace as your DX deployment. Kubernetes secrets are namespace-scoped and cannot be referenced across namespaces. If DX IQ is deployed in a different namespace, use the database credentials option.
@@ -211,21 +212,21 @@ Use this option to connect to an existing PostgreSQL database located outside of
 
     ```bash
     kubectl create secret generic <DB_SECRET_NAME> \
-      --namespace <YOUR_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       --from-literal=username=<DB_USERNAME> \
       --from-literal=password=<DB_PASSWORD>
     ```
 
     - `<DB_SECRET_NAME>`: The name of the Kubernetes secret that stores the external database credentials (for example, `custom-external-db-credentials`).
-    - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
     - `<DB_USERNAME>`: The database username.
     - `<DB_PASSWORD>`: The database password.
 
 2. Verify that the secret was created successfully:
 
     ```bash
-    kubectl get secret <DB_SECRET_NAME> -n <YOUR_NAMESPACE>
-    kubectl describe secret <DB_SECRET_NAME> -n <YOUR_NAMESPACE>
+    kubectl get secret <DB_SECRET_NAME> -n <DX_NAMESPACE>
+    kubectl describe secret <DB_SECRET_NAME> -n <DX_NAMESPACE>
     ```
 
 3. Update your `custom-iq-values.yaml` file to define the external database connection settings, referencing the secret name (`<DB_SECRET_NAME>`) from Step 1:
@@ -250,7 +251,7 @@ Use this option to connect to an existing PostgreSQL database located outside of
         |Different Kubernetes cluster|The fully qualified DNS name or IP address of the PostgreSQL server accessible from the cluster network|
         |On-premises or external|The reachable hostname or IP address (for example, `postgres.company.internal` or `192.168.1.50`)|
 
-    - `dbName`: The DX IQ database name.
+    - `<DB_NAME>`: The name of the DX IQ database.
     - `<DB_SECRET_NAME>`: The secret name from Step 1.
 
 4. Upgrade your DX IQ deployment with your updated `custom-iq-values.yaml` file:
@@ -258,7 +259,7 @@ Use this option to connect to an existing PostgreSQL database located outside of
     ```bash
     helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-      --namespace <YOUR_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
@@ -271,8 +272,8 @@ Use this option to connect to an existing PostgreSQL database located outside of
     1. Retrieve your current DX deployment Helm chart version:
 
         ```bash
-        helm list -n <YOUR_NAMESPACE>
-        helm get all <DX_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
+        helm list -n <DX_NAMESPACE>
+        helm get all <DX_RELEASE_NAME> --namespace <DX_NAMESPACE>
         ```
 
     2. Add the DX IQ service configuration to your DX `custom-values.yaml` file:
@@ -282,14 +283,14 @@ Use this option to connect to an existing PostgreSQL database located outside of
           dxIqService: "<IQ_SERVICE_NAME>"
         ```
 
-        `<IQ_SERVICE_NAME>`: The Kubernetes service name for the DX IQ deployment, which typically follows the `<IQ_RELEASE_NAME>-integrator` format (for example, if the release name is `dx-iq`, the service name is `dx-iq-integrator`).
+        `<IQ_SERVICE_NAME>`: The Kubernetes service name for the DX IQ deployment, which typically follows the `<IQ_RELEASE_NAME>-integrator` format (for example, if the DX IQ release name is `dx-iq`, the service name is `dx-iq-integrator`).
 
     3. Upgrade the DX deployment with your updated `custom-values.yaml` file:
 
         ```bash
         helm upgrade <DX_RELEASE_NAME> \
           https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<DX_HELM_CHART_VERSION>.tgz \
-          --namespace <YOUR_NAMESPACE> \
+          --namespace <DX_NAMESPACE> \
           -f custom-values.yaml
         ```
 
@@ -304,6 +305,9 @@ Use this option to connect to an existing PostgreSQL database located outside of
         ```bash
         curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
         ```
+
+        - `<USERNAME>`: The username for your repository.
+        - `<TOKEN>`: The access token for your repository.
 
 6. (Optional) Enable the `pgvector` extension on your external PostgreSQL database.
 
@@ -324,12 +328,12 @@ Use this option to automatically provision and manage a PostgreSQL database with
     1. Delete the existing DX IQ database credentials secrets if they exist from a previous installation:
 
         ```bash
-        kubectl delete secret custom-credentials-iq-db -n <YOUR_NAMESPACE> --ignore-not-found
-        kubectl delete secret <DX_RELEASE_NAME>-custom-credentials-iq-db -n <YOUR_NAMESPACE> --ignore-not-found
-        kubectl delete secret <DX_RELEASE_NAME>custom-credentials-iq-db-previous-value -n <YOUR_NAMESPACE> --ignore-not-found
+        kubectl delete secret custom-credentials-iq-db -n <DX_NAMESPACE> --ignore-not-found
+        kubectl delete secret <DX_RELEASE_NAME>-custom-credentials-iq-db -n <DX_NAMESPACE> --ignore-not-found
+        kubectl delete secret <DX_RELEASE_NAME>custom-credentials-iq-db-previous-value -n <DX_NAMESPACE> --ignore-not-found
         ```
 
-        - `<YOUR_NAMESPACE>`: The Kubernetes namespace.
+        - `<DX_NAMESPACE>`: The DX deployment namespace (for example, `dxns`).
         - `<DX_RELEASE_NAME>`: The DX Helm release name (for example, `dx-deployment`).
 
     2. Create the new secrets:
@@ -338,7 +342,7 @@ Use this option to automatically provision and manage a PostgreSQL database with
 
             ```bash
             kubectl create secret generic custom-credentials-iq-db \
-            --namespace <YOUR_NAMESPACE> \
+            --namespace <DX_NAMESPACE> \
             --from-literal=username=<DB_USERNAME> \
             --from-literal=password=<DB_PASSWORD>
             ```
@@ -350,7 +354,7 @@ Use this option to automatically provision and manage a PostgreSQL database with
 
             ```bash
             kubectl create secret generic <DX_RELEASE_NAME>-custom-credentials-iq-db \
-            --namespace <YOUR_NAMESPACE> \
+            --namespace <DX_NAMESPACE> \
             --from-literal=username=<DB_USERNAME> \
             --from-literal=password=<DB_PASSWORD>
             ```
@@ -359,7 +363,7 @@ Use this option to automatically provision and manage a PostgreSQL database with
 
             ```bash
             kubectl create secret generic <DX_RELEASE_NAME>custom-credentials-iq-db-previous-value \
-            --namespace <YOUR_NAMESPACE> \
+            --namespace <DX_NAMESPACE> \
             --from-literal=username=<DB_USERNAME> \
             --from-literal=password=<DB_PASSWORD>
             ```
@@ -369,22 +373,22 @@ Use this option to automatically provision and manage a PostgreSQL database with
     1. Verify that the base secret exists:
 
         ```bash
-        kubectl get secret custom-credentials-iq-db -n <YOUR_NAMESPACE>
-        kubectl describe secret custom-credentials-iq-db -n <YOUR_NAMESPACE>
+        kubectl get secret custom-credentials-iq-db -n <DX_NAMESPACE>
+        kubectl describe secret custom-credentials-iq-db -n <DX_NAMESPACE>
         ```
 
     2. Verify that the release-specific secret exists:
 
         ```bash
-        kubectl get secret <DX_RELEASE_NAME>-custom-credentials-iq-db -n <YOUR_NAMESPACE>
-        kubectl describe secret <DX_RELEASE_NAME>-custom-credentials-iq-db -n <YOUR_NAMESPACE>
+        kubectl get secret <DX_RELEASE_NAME>-custom-credentials-iq-db -n <DX_NAMESPACE>
+        kubectl describe secret <DX_RELEASE_NAME>-custom-credentials-iq-db -n <DX_NAMESPACE>
         ```
 
     3. Verify that the previous-value secret exists:
 
         ```bash
-        kubectl get secret <DX_RELEASE_NAME>custom-credentials-iq-db-previous-value -n <YOUR_NAMESPACE>
-        kubectl describe secret <DX_RELEASE_NAME>custom-credentials-iq-db-previous-value -n <YOUR_NAMESPACE>
+        kubectl get secret <DX_RELEASE_NAME>custom-credentials-iq-db-previous-value -n <DX_NAMESPACE>
+        kubectl describe secret <DX_RELEASE_NAME>custom-credentials-iq-db-previous-value -n <DX_NAMESPACE>
         ```
 
 3. Upgrade the DX deployment to enable RTC database management for DX IQ:
@@ -392,8 +396,8 @@ Use this option to automatically provision and manage a PostgreSQL database with
     1. Retrieve the current DX deployment Helm chart version:
 
         ```bash
-        helm list -n <YOUR_NAMESPACE>
-        helm get all <DX_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
+        helm list -n <DX_NAMESPACE>
+        helm get all <DX_RELEASE_NAME> --namespace <DX_NAMESPACE>
         ```
 
     2. Add the RTC database configuration to your DX `custom-values.yaml` file:
@@ -418,7 +422,7 @@ Use this option to automatically provision and manage a PostgreSQL database with
         ```bash
         helm upgrade <DX_RELEASE_NAME> \
           https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<DX_HELM_CHART_VERSION>.tgz \
-          --namespace <YOUR_NAMESPACE> \
+          --namespace <DX_NAMESPACE> \
           -f custom-values.yaml
         ```
 
@@ -431,10 +435,13 @@ Use this option to automatically provision and manage a PostgreSQL database with
         curl -u <USERNAME>:<TOKEN> "https://<YOUR_REPOSITORY_FQDN_AND_PATH>/"
         ```
 
+        - `<USERNAME>`: The username for your repository.
+        - `<TOKEN>`: The access token for your repository.
+
 4. Monitor the RTC logs to track database creation:
 
     ```bash
-    kubectl logs -n <YOUR_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller | grep -i "iq"
+    kubectl logs -n <DX_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller | grep -i "iq"
     ```
 
     Output:
@@ -446,7 +453,7 @@ Use this option to automatically provision and manage a PostgreSQL database with
     To verify persistence layer initialization:
 
     ```bash
-    kubectl logs -n <YOUR_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller | grep -E "persistence|pgpool"
+    kubectl logs -n <DX_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller | grep -E "persistence|pgpool"
     ```
 
 5. After the RTC pod is running and the database is initialized, run a shell script to configure `pgpool` to recognize the DX IQ database user:
@@ -458,8 +465,8 @@ Use this option to automatically provision and manage a PostgreSQL database with
 
         IQ_USER="<DB_USERNAME>"
         IQ_PASS="<DB_PASSWORD>"
-        POD_NAME=$(kubectl get pods -n <YOUR_NAMESPACE> -l app=dx-deployment-persistence-connection-pool -o jsonpath='{.items[0].metadata.name}')
-        NAMESPACE="<YOUR_NAMESPACE>"
+        POD_NAME=$(kubectl get pods -n <DX_NAMESPACE> -l app=<DX_RELEASE_NAME>-persistence-connection-pool -o jsonpath='{.items[0].metadata.name}')
+        NAMESPACE="<DX_NAMESPACE>"
 
         echo "1. Generating MD5 hash..."
         HASH=$(echo -n "${IQ_PASS}${IQ_USER}" | md5sum | awk '{print $1}')
@@ -499,31 +506,31 @@ Use this option to automatically provision and manage a PostgreSQL database with
     4. Verify that the DX IQ user was added to the `pgpool` configuration:
 
         ```bash
-        POD_NAME=$(kubectl get pods -n <YOUR_NAMESPACE> -l app=dx-deployment-persistence-connection-pool -o jsonpath='{.items[0].metadata.name}')
-        kubectl exec -n <YOUR_NAMESPACE> $POD_NAME -- cat /conf/pool_passwd
+        POD_NAME=$(kubectl get pods -n <DX_NAMESPACE> -l app=<DX_RELEASE_NAME>-persistence-connection-pool -o jsonpath='{.items[0].metadata.name}')
+        kubectl exec -n <DX_NAMESPACE> $POD_NAME -- cat /conf/pool_passwd
         ```
 
-        Verify that the output includes the DX IQ user entry with the MD5 hash (for example, `<DB_USERNAME>:md5<HASH_VALUE>`).
+        Verify that the output includes the DX IQ user entry with the MD5 hash (for example, `<DB_USERNAME>:md5<HASH_VALUE>`, where `<HASH_VALUE>` is the MD5 hash that the script generates).
 
 6. Verify that the database, user, environment variables, and secrets are successfully created and configured:
 
     1. Confirm the database and user roles exist in the persistence node:
 
         ```bash
-        kubectl exec -n <YOUR_NAMESPACE> <DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
+        kubectl exec -n <DX_NAMESPACE> <DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
           psql -U postgres -c "\l" | grep iq
         ```
 
         ```bash
-        kubectl exec -n <YOUR_NAMESPACE> <DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
+        kubectl exec -n <DX_NAMESPACE> <DX_RELEASE_NAME>-persistence-node-0 -c persistence-node -- \
           psql -U postgres -c "\du" | grep iq
         ```
 
     2. Confirm the database management flags are active and the credentials secret exists:
 
         ```bash
-        kubectl exec -n <YOUR_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller -- env | grep -E "IQ_|NEW_DB"
-        kubectl get secret custom-credentials-iq-db -n <YOUR_NAMESPACE>
+        kubectl exec -n <DX_NAMESPACE> deployment/<DX_RELEASE_NAME>-runtime-controller -- env | grep -E "IQ_|NEW_DB"
+        kubectl get secret custom-credentials-iq-db -n <DX_NAMESPACE>
         ```
 
 7. Update your `custom-iq-values.yaml` file with the RTC-managed database configuration:
@@ -535,20 +542,21 @@ Use this option to automatically provision and manage a PostgreSQL database with
     configuration:
       database:
         enabled: true
-        dbHost: "<DX_RELEASE_NAME>-persistence.dxns.svc.cluster.local"
+        dbHost: "<DX_RELEASE_NAME>-persistence.<DX_NAMESPACE>.svc.cluster.local"
         dbPort: 5432
         dbName: "iqdb"
         dbCustomSecret: "custom-credentials-iq-db"
     ```
 
-    `<DX_NAMESPACE>`: The DX deployment namespace.
+    !!! important "Different namespaces"
+        The DX IQ chart reads the `custom-credentials-iq-db` secret from the namespace where DX IQ is deployed. If DX IQ is deployed in a different namespace than DX, also create the `custom-credentials-iq-db` secret in the DX IQ namespace.
 
 8. Upgrade the DX IQ deployment with your updated `custom-iq-values.yaml` file:
 
     ```bash
     helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-      --namespace <YOUR_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 

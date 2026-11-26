@@ -29,7 +29,8 @@ Complete the following steps to configure and verify the static key:
       --namespace <DX_NAMESPACE>
     ```
 
-    `<YOUR_LITELLM_API_KEY>`: The key provided by your LiteLLM proxy administrator.
+    - `<YOUR_LITELLM_API_KEY>`: The key provided by your LiteLLM proxy administrator.
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
     If the secret already exists from a previous installation, delete the secret first and then recreate it:
 
@@ -79,8 +80,6 @@ Complete the following steps to configure and verify the static key:
     ```bash
     kubectl rollout status deployment/<IQ_RELEASE_NAME>-integrator -n <DX_NAMESPACE>
     ```
-
-    `<DX_NAMESPACE>`: The DX deployment namespace.
 
 5. Check the logs for static key confirmation:
 

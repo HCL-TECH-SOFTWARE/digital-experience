@@ -105,7 +105,7 @@ environment:
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | `RAG_TOP_K` | `5` | The maximum number of relevant chunks to retrieve per query. |
-| `RAG_MIN_SIMILARITY` | `0` | The minimum cosine similarity score (`0` to `1`) a chunk must reach to be included in the results. Set a value such as `0.6` to filter out low-relevance chunks. |
+| `RAG_MIN_SIMILARITY` | `0.35` | The minimum cosine similarity score (`0` to `1`) a chunk must reach to be included in the results. Set a value such as `0.6` to filter out low-relevance chunks. |
 
 For example, setting `RAG_TOP_K` to `8` and `RAG_MIN_SIMILARITY` to `0.7` retrieves up to eight context chunks per query while discarding any chunk with a cosine similarity score lower than `0.7`.
 
@@ -119,14 +119,14 @@ To apply your parameter settings and enable cross-session memory, upgrade the DX
 ```bash
 helm upgrade <IQ_RELEASE_NAME> \
   https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-  --namespace <IQ_NAMESPACE> \
+  --namespace <DX_NAMESPACE> \
   -f custom-iq-values.yaml
 ```
 
 - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and path.
 - `<IQ_HELM_CHART_VERSION>`: The DX IQ Helm chart version.
-- `<IQ_NAMESPACE>`: The namespace where DX IQ is deployed.
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 On startup, DX IQ creates the `rag_chunks` and `rag_embedding_metadata` tables in the existing DX IQ database if they do not exist. Manual schema migration is not required.
 
@@ -159,12 +159,12 @@ Changing locked parameters in an active deployment invalidates existing stored d
     ```bash
     helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-      --namespace <IQ_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
     - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
-    - `<IQ_NAMESPACE>`: The Kubernetes namespace where DX IQ is deployed (for example, `dx-iq`).
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
     DX IQ automatically recreates the RAG tables on pod startup with the new configuration.
 

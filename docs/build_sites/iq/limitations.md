@@ -1,6 +1,6 @@
-# IQ limitations
+# DX IQ limitations
 
-This page lists the known limitations of IQ.
+This page lists the known limitations of HCL Digital Experience (DX) IQ.
 
 ## User interface
 
@@ -26,7 +26,7 @@ This page lists the known limitations of IQ.
 
 ### Accessibility
 
-To enable full accessibility within the IQ interface, turn on keyboard navigation settings in your browser.
+To enable full accessibility within the DX IQ interface, turn on keyboard navigation settings in your browser.
 
 **Firefox**
 
@@ -41,22 +41,22 @@ To enable full accessibility within the IQ interface, turn on keyboard navigatio
 ### Service scope
 
 - Traditional, non-containerized deployments, including hybrid configurations where DX Core is deployed on-premises, are not supported.
-- The MCP server in its standalone configuration is the only IQ component supported outside a Kubernetes environment. All other IQ components must be deployed in Kubernetes.
-- The IQ backend server is designed specifically for WebSocket-based AI integration and session management.
+- The MCP server in its standalone configuration is the only DX IQ component supported outside a Kubernetes environment. All other DX IQ components must be deployed in Kubernetes.
+- The DX IQ backend server is designed specifically for WebSocket-based AI integration and session management.
 - The service manages only the session state, conversation messages, and orchestration between the client, LLMs, and Model Context Protocol (MCP) servers.
 - The service does not replace or alter existing DX Core functionality.
 
 ### AI model
 
 - Knowledge of HCL DX architecture, APIs, and configurations is restricted to documentation available prior to the model's training data cutoff date and excludes subsequent updates, features, or best practices. For more information about the latest releases and features, refer to the official [HCL DX](https://help.hcl-software.com/digital-experience/9.5/latest/){target="_blank"} and [HCL DX Compose](https://help.hcl-software.com/digital-experience/dx-compose/latest/){target="_blank"} documentation.
-- IQ has been extensively tested and validated with Claude Sonnet 4.6 and Sonnet 5.5 for general purpose tasks, and Claude Haiku 4.5 for summarization. Althought alternative LLMs may work, compatibility is not guaranteed. Because of the rapidly evolving nature of AI model releases, newer models may introduce parameter changes or tool calling behavior incompatibilities. For configuration details and compatibility warnings, refer to [Deploying LiteLLM in-cluster](./installation/deploy-litellm.md#deploying-litellm-in-cluster).
-- OpenAI reasoning model variants (for example, GPT-5.x decimal-versioned models such as `gpt-5.4`, `gpt-5.5`, or `gpt-5.6-sol`) are not supported. These models automatically inject a `reasoning_effort` parameter that conflicts with IQ's function tools and results in the following error: `Function tools with reasoning_effort are not supported`.
+- DX IQ has been extensively tested and validated with Claude Sonnet 4.6 and Sonnet 5.5 for general purpose tasks, and Claude Haiku 4.5 for summarization. Although alternative LLMs may work, compatibility is not guaranteed. Because of the rapidly evolving nature of AI model releases, newer models may introduce parameter changes or tool calling behavior incompatibilities. For configuration details and compatibility warnings, refer to [Deploying LiteLLM in-cluster](./installation/deploy-litellm.md#deploying-litellm-in-cluster).
+- OpenAI reasoning model variants (for example, GPT-5.x decimal-versioned models such as `gpt-5.4`, `gpt-5.5`, or `gpt-5.6-sol`) are not supported. These models automatically inject a `reasoning_effort` parameter that conflicts with DX IQ's function tools and results in the following error: `Function tools with reasoning_effort are not supported`.
 
 ### Database
 
 - Multi-pod and production deployments do not support in-memory SQLite due to session state inconsistency across instances. For multi-pod environments, use PostgreSQL to ensure consistent session state and conversation history across all service instances.
 - Database names are fixed to `iqdb` for internal and Runtime Controller (RTC)-managed databases. External databases allow custom database names.
-- If any of the following environment variables no longer match the configuration saved in the `rag_embedding_metadata` table after initial startup, IQ enters graceful degradation mode and silently disables cross-session memory while continuing to serve requests.
+- If any of the following environment variables no longer match the configuration saved in the `rag_embedding_metadata` table after initial startup, DX IQ enters graceful degradation mode and silently disables cross-session memory while continuing to serve requests.
 
     - `EMBEDDING_DIMENSIONS`
     - `USE_MULTILINGUAL_EMBEDDINGS`
@@ -71,7 +71,7 @@ To enable full accessibility within the IQ interface, turn on keyboard navigatio
 ### Deployment
 
 - The MCP Server must be deployed within the same Helm chart as the Integrator to establish automatic network connectivity.
-- Custom MCP Server lists are not supported. The Integrator connects only to the MCP Server deployed by the same Helm release. The chart derives the address from the release name and the `configuration.mcpServer.httpsEnabled` setting (`<http or https>://<IQ_RELEASE_NAME>-mcp-server:3000`). Setting `MCP_SERVER_LIST` in `environment.pod.integrator` has no effect because the chart-provided value takes precedence, so you cannot connect the Integrator to additional or external MCP Servers. If your values file contains this entry, remove it.
+- Custom MCP Server lists are not supported. The Integrator connects only to the MCP Server deployed by the same Helm release. The chart derives the address from the release name and the `configuration.mcpServer.httpsEnabled` setting (`<http or https>://<IQ_RELEASE_NAME>-mcp-server:3000`). Setting `MCP_SERVER_LIST` in `environment.pod.integrator` has no effect because the chart-provided value takes precedence, so you cannot connect the Integrator to additional or external MCP Servers. If your values file contains this entry, remove it. In this topic, `<IQ_RELEASE_NAME>` is the DX IQ Helm release name (for example, `dx-iq`).
 - WCM and DAM tools are unavailable to the MCP Server unless they are explicitly enabled through the `enableWcm` and `enableDam` Helm configuration values. At least one of these tool domains must remain enabled for the readiness probe to report the MCP Server as healthy.
 - The `standaloneMode` parameter disables HCL DX user authentication integration, causing the MCP Server to function in isolation.
 

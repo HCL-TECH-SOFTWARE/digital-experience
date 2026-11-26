@@ -149,21 +149,21 @@ Run the Helm installation command to deploy the DX IQ backend server:
 ```bash
 helm install <IQ_RELEASE_NAME> \
   https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-  --namespace <YOUR_NAMESPACE> \
+  --namespace <DX_NAMESPACE> \
   -f custom-iq-values.yaml
 ```
 
 - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository FQDN and path to the chart.
 - `<IQ_HELM_CHART_VERSION>`: The Helm chart version (for example, `hcl-dx-iq-v1.0.0_20260518-2104.tgz`).
-- `<YOUR_NAMESPACE>`: The target Kubernetes namespace.
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 Before running `helm install`, create the Kubernetes secret for the LiteLLM API key. The chart reads it automatically — do not add `LITELLM_API_KEY` to the values file or pass it as a CLI flag:
 
 ```bash
 kubectl create secret generic iq-litellm-api-secret \
   --from-literal=virtualKey="<YOUR_LITELLM_API_KEY>" \
-  --namespace <YOUR_NAMESPACE>
+  --namespace <DX_NAMESPACE>
 ```
 
 - `<YOUR_LITELLM_API_KEY>`: The LiteLLM API key provided by your LiteLLM proxy administrator.
@@ -211,12 +211,12 @@ For configuration details, refer to [DX IQ environment variables - LiteLLM](../.
 
 ### Verifying the deployment
 
-Follow these steps to verify the pods, deployments, and logs. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
+Follow these steps to verify the pods, deployments, and logs. Replace `<DX_NAMESPACE>` in each command with the namespace where DX is deployed (for example, `dxns`).
 
 1. Verify that the DX IQ backend pods are running:
 
     ```bash
-    kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
+    kubectl get pods -n <DX_NAMESPACE> | grep <IQ_RELEASE_NAME>
     ```
 
     `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
@@ -232,26 +232,26 @@ Follow these steps to verify the pods, deployments, and logs. Replace `<YOUR_NAM
 2. Verify the readiness of the underlying Kubernetes deployments. The output must display the deployments as fully available and matching the desired replica count.
 
     ```bash
-    kubectl get deployment -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
+    kubectl get deployment -n <DX_NAMESPACE> | grep <IQ_RELEASE_NAME>
     ```
 
 3. If the pods do not become `Ready`, fetch the container logs to check for configuration errors or connectivity issues with the LiteLLM proxy:
 
     ```bash
-    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator
-    kubectl logs -n <YOUR_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server
+    kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator
+    kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-mcp-server
     ```
 
     To resolve Integrator pod startup issues, refer to [Troubleshooting - Backend services](../../../../../../build_sites/iq/troubleshooting.md#backend-services).
 
 ## Upgrading and maintaining the DX IQ backend components
 
-Upgrade and maintain the DX IQ backend services by updating your configuration values file and running the `helm upgrade` command. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
+Upgrade and maintain the DX IQ backend services by updating your configuration values file and running the `helm upgrade` command. Replace `<DX_NAMESPACE>` in each command with the namespace where DX is deployed (for example, `dxns`).
 
 1. List the current deployments within the namespace:
 
     ```bash
-    helm list -n <YOUR_NAMESPACE>
+    helm list -n <DX_NAMESPACE>
     ```
 
 2. Update your `custom-iq-values.yaml` file with any configuration changes needed for the upgrade (such as new image tags, environment variables, or database settings).
@@ -274,7 +274,7 @@ Upgrade and maintain the DX IQ backend services by updating your configuration v
     ```bash
     helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<NEW_IQ_HELM_CHART_VERSION>.tgz \
-      --namespace <YOUR_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
@@ -284,12 +284,12 @@ Upgrade and maintain the DX IQ backend services by updating your configuration v
 
 ## Uninstalling the DX IQ backend server
 
-To remove the DX IQ backend server and verify the component cleanup, complete the following steps. Replace `<YOUR_NAMESPACE>` in each command with the target Kubernetes namespace.
+To remove the DX IQ backend server and verify the component cleanup, complete the following steps. Replace `<DX_NAMESPACE>` in each command with the namespace where DX is deployed (for example, `dxns`).
 
 1. Remove the Helm deployment from the namespace:
 
     ```bash
-    helm uninstall <IQ_RELEASE_NAME> --namespace <YOUR_NAMESPACE>
+    helm uninstall <IQ_RELEASE_NAME> --namespace <DX_NAMESPACE>
     ```
 
     `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
@@ -297,7 +297,7 @@ To remove the DX IQ backend server and verify the component cleanup, complete th
 2. Verify that the associated pods are completely terminated:
 
     ```bash
-    kubectl get pods -n <YOUR_NAMESPACE> | grep <IQ_RELEASE_NAME>
+    kubectl get pods -n <DX_NAMESPACE> | grep <IQ_RELEASE_NAME>
     ```
 
 ## Next step
