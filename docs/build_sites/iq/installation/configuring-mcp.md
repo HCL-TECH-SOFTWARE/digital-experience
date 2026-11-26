@@ -131,7 +131,7 @@ After deployment, upgrade, or configuration updates, validate the following base
 
 After configuring the MCP Server:
 
-1. (Optional) Set up a [PostgreSQL database](prepare-database.md) for persistence.
+1. (Optional) Set up a [PostgreSQL database](prepare-database.md) for persistence. This step is required for production deployments.
 2. Configure [DX IQ Integrator authentication for LiteLLM access](prepare-litellm-access.md).
 
 ???+ info "Related information"

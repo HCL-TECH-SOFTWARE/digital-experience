@@ -8,7 +8,7 @@ Before configuring DX IQ to access LiteLLM:
 
 - Deploy the [LiteLLM proxy server](deploy-litellm.md) and ensure the `iq-general-purpose` and `iq-summary` proxy models are configured.
 - Deploy the [DX IQ Integrator and MCP Server services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md).
-- (Optional) If you require session persistence and multi-pod coordination, [prepare the PostgreSQL database](prepare-database.md).
+- (Optional) [Prepare the PostgreSQL database](prepare-database.md) for session persistence and multi-pod coordination. This step is required for production deployments.
 
 ## Using a static LiteLLM API key
 
@@ -55,7 +55,6 @@ Complete the following steps to configure and verify the static key:
         integrator:
           # Workaround: Set LITELLM_BASE_URL to the same value as liteLlmUrl.
           # The hot-reload code path reads LITELLM_BASE_URL from the environment instead of LITELLM_URL.
-          # This will be resolved in a future release.
           - name: "LITELLM_BASE_URL"
             value: "<YOUR_LITELLM_URL>"
     ```
@@ -87,13 +86,9 @@ Complete the following steps to configure and verify the static key:
     kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator | grep -i "LITELLM_API_KEY configured statically"
     ```
 
-6. Confirm that the output matches the following log entry:
+6. Confirm that the output contains the message `LITELLM_API_KEY configured statically`.
 
-    ```log
-    [DeploymentKey] LITELLM_API_KEY configured statically, skipping KMS flow
-    ```
-
-    If you see this message, your static LiteLLM API key is correctly configured, and KMS flow was skipped.
+    If you see this message, your static LiteLLM API key is correctly configured.
 
 7. Send a test message through the DX IQ chat interface to verify that you receive an AI-generated response without errors.
 

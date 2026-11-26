@@ -243,4 +243,4 @@ The persistence connection pool restarts after the database restoration complete
 
 ## Next step
 
-After configuring your database, [validate your deployment](validation.md#verifying-database-connectivity) to verify that the DX IQ pod can connect to the database successfully.
+After you back up or restore the database, [validate the database connection](validation.md#verifying-database-connectivity).

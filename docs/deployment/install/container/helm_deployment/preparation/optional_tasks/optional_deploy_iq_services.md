@@ -111,7 +111,6 @@ environment:
     integrator:
       # Workaround: Set LITELLM_BASE_URL to the same value as configuration.litellm.liteLlmUrl.
       # The hot-reload code path reads LITELLM_BASE_URL from the environment instead of LITELLM_URL.
-      # This will be resolved in a future release.
       - name: "LITELLM_BASE_URL"
         value: "<LITELLM_URL>"
       

@@ -36,7 +36,7 @@ DX IQ is deployed as a set of services inside a Kubernetes cluster alongside you
 | DX IQ Integrator | The central backend service that manages WebSocket sessions with the DX IQ UI, coordinates communication with the LLM through the LiteLLM Gateway Proxy, orchestrates tool execution through the DX MCP Server, and persists session data in PostgreSQL. |
 | DX | The HCL DX services (DX Core or DX Compose) that the MCP Server calls to perform content and site management operations. |
 | MCP Server | The service that exposes DX capabilities as tools the LLM can invoke. It communicates with DX services on behalf of the Integrator using the user's session cookies and virtual portal context. |
-| PostgreSQL Database | The database that stores session data. If you use the KMS-based key flow, it also stores the deployment key and access token for LiteLLM authentication. |
+| PostgreSQL Database | The database that stores session data. |
 | LiteLLM Gateway / Proxy | The single entry point for all AI calls (chat completions and embeddings) that abstracts the underlying LLM provider and handles routing, authentication, and model aliasing. |
 | LLM Providers | The external AI model providers (for example, OpenAI) reached exclusively through the LiteLLM Gateway Proxy. |
 

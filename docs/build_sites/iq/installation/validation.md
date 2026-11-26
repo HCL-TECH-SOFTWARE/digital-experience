@@ -99,7 +99,9 @@ If tools are unexpectedly disabled, verify that `configuration.mcpServer.enableW
 
 ## Testing end-to-end functionality
 
-1. Open the HCL DX IQ user interface in your DX environment.
+Before you run this test, enable DX IQ in the DX Helm chart. For instructions, refer to [Enabling DX IQ](../enable.md).
+
+1. Open the DX IQ user interface in your DX environment.
 2. Submit a test query (for example, "What is HCL Digital Experience?").
 3. Verify the following:
 
@@ -109,20 +111,20 @@ If tools are unexpectedly disabled, verify that `configuration.mcpServer.enableW
         2. Select **Socket** (Chrome), **WS** (Firefox), or **WebSockets** (Safari).
         3. Confirm the `ws` connection is established and `session.status` is `"open"`.
 
-            ![HCL Doc IQ WebSocket connection established](../../../assets/hcl_doc_iq_websocket_connection_established.png)
+            ![DX IQ WebSocket connection established](../../../assets/hcl_doc_iq_websocket_connection_established.png)
 
     2. The query is processed:
 
         1. In the same `ws` connection, open the **Messages** tab.
         2. Verify that an outbound JSON-RPC message with `method: "send_message"` is sent for your query.
 
-            ![HCL Doc IQ send_message request in Network WebSocket messages](../../../assets/hcl_doc_iq_send_message_request_network.png)
+            ![DX IQ send_message request in Network WebSocket messages](../../../assets/hcl_doc_iq_send_message_request_network.png)
 
     3. A response is returned from the AI model:
 
         In the same **Messages** tab, verify an inbound JSON-RPC response is returned for your `send_message` request and includes the AI-generated answer payload.
 
-        ![HCL Doc IQ send_message response in Network WebSocket messages](../../../assets/hcl_doc_iq_send_message_response_network.png)
+        ![DX IQ send_message response in Network WebSocket messages](../../../assets/hcl_doc_iq_send_message_response_network.png)
 
     4. The conversation state is preserved:
 

@@ -8,9 +8,9 @@ This page lists the environment variables available for the HCL Digital Experien
 
 | Environment variable | Helm values key | Type | Default | Description | Accepted values |
 |----------------------|-----------------|------|---------|-------------|-----------------|
-| `LITELLM_API_KEY` | `iq-litellm-api-secret` | String | — | Specifies the static LiteLLM API key set through a Kubernetes secret. When you set this key, the system bypasses the deployment key flow entirely. This variable is mutually exclusive with `IQ_DEPLOYMENT_KEY`. | Any valid LiteLLM virtual key |
+| `LITELLM_API_KEY` | `iq-litellm-api-secret` | String | — | Specifies the static LiteLLM API key set through a Kubernetes secret. | Any valid LiteLLM virtual key |
 | `LITELLM_URL` | `configuration.litellm.liteLlmUrl` | String | — | Specifies the base URL of the LiteLLM Gateway Proxy. | A valid HTTPS URL (for example, `https://litellm.example.com`) |
-| `LITELLM_BASE_URL` | `environment.pod.integrator` | String | — | Workaround for a known issue where the dynamic hot-reload code path reads `LITELLM_BASE_URL` directly from the environment instead of `LITELLM_URL`. Set this to the same value as `configuration.litellm.liteLlmUrl`. This will be resolved in a future release. | Same value as `LITELLM_URL` (for example, `https://litellm.example.com`) |
+| `LITELLM_BASE_URL` | `environment.pod.integrator` | String | — | Workaround for a known issue where the dynamic hot-reload code path reads `LITELLM_BASE_URL` directly from the environment instead of `LITELLM_URL`. Set this to the same value as `configuration.litellm.liteLlmUrl`. | Same value as `LITELLM_URL` (for example, `https://litellm.example.com`) |
 | `LLM_MAX_TOKENS` | `environment.pod.integrator` | Integer | — | Specifies the maximum number of tokens for LLM completion responses. You must override the default value based on the token limits of your LLM model to prevent errors from models that enforce strict token limits. | Any positive integer within the model's supported range (for example, `16384`, `8192`, `4096`) |
 | `LLM_TEMPERATURE` | `environment.pod.integrator` | Float | — | Specifies the temperature parameter for LLM response generation, controlling randomness and determinism. You must override the default value based on the constraints of your LLM model as some models require specific temperature values. | Any float value within the model's supported range (for example, `0.7`, `1`, `0`) |
 
@@ -34,7 +34,7 @@ The `hcl-dx-iq` Helm chart configures the Integrator to connect to the MCP Serve
 
 | Environment variable | Helm values key | Type | Default | Description | Accepted values |
 |----------------------|-----------------|------|---------|-------------|-----------------|
-| `DB_ENABLED` | `configuration.database.enabled` | Boolean | `false` | Enables PostgreSQL persistence for sessions and deployment key tokens. When set to `false`, the system stores sessions in memory, which clear on pod restart. | `true`, `false` |
+| `DB_ENABLED` | `configuration.database.enabled` | Boolean | `false` | Enables PostgreSQL persistence for sessions. When set to `false`, the system stores sessions in memory, which clear on pod restart. | `true`, `false` |
 | `DB_HOST` | `configuration.database.dbHost` | String | — | Specifies the hostname of the PostgreSQL database server. | Any valid hostname or IP address |
 | `DB_PORT` | `configuration.database.dbPort` | Integer | `5432` | Specifies the port of the PostgreSQL database server. | Any valid port number |
 | `DB_NAME` | `configuration.database.dbName` | String | `iqdb` | Specifies the name of the PostgreSQL database. | Any valid PostgreSQL database name |

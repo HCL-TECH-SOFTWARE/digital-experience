@@ -9,7 +9,7 @@ This section explains how to update HCL Digital Experience (DX) IQ and its integ
 ## Prerequisites
 
 - Obtain the `hcl-dx-iq` Helm chart for the DX IQ version you want to upgrade to. The chart provides the corresponding DX IQ images. For more information on the Helm chart and DX IQ version, refer to [Installing DX IQ](installation/index.md) and [Downloading and deploying HCL products from a Harbor Repository](../../get_started/download/harbor_container_registry.md){target="_blank"}.
-- Confirm that the DX IQ and DX versions are no more than two releases apart:
+- Confirm that the DX IQ and DX versions are no more than two releases apart. For more information, refer to [Cross-version support](#cross-version-support):
 
     1. List the Helm releases in the namespace:
 
@@ -27,6 +27,15 @@ This section explains how to update HCL Digital Experience (DX) IQ and its integ
 
 !!! note
     Keep all existing deployment settings in your `custom-iq-values.yaml` file. An upgrade applies the values supplied with the command and can overwrite settings that are omitted or changed.
+
+### Cross-version support
+
+DX IQ and DX Core are delivered through separate Helm charts and can be upgraded independently. To support this deployment model, DX IQ and DX Core support each other within a two cumulative fix (CF) release window (the current release and the two preceding releases). This support applies to both DX Core and DX Compose (WebEngine) deployments.
+
+The DX Model Context Protocol (MCP) Server detects the underlying DX Core version and uses a tools matrix to expose only the MCP tools supported by that version. This enables a DX IQ deployment to adapt its available operations to the connected DX Core version. The DX IQ user interface also resolves web component interface-property changes across supported versions. This supports adding, renaming, and removing properties when the UI and DX Core versions differ.
+
+!!! important
+    Keep the DX IQ and DX Core versions within two CF releases of each other. Combinations outside this n-2 support window are not supported.
 
 ## Recovering missing values files
 
@@ -85,15 +94,6 @@ helm get values <IQ_RELEASE_NAME> --namespace <DX_NAMESPACE> --all > current-iq-
     - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
 2. Confirm that DX IQ opens, connects to the backend, and returns a response.
-
-## Cross-version support
-
-DX IQ and DX Core are delivered through separate Helm charts and can be upgraded independently. To support this deployment model, DX IQ and DX Core support each other within a two cumulative fix (CF) release window (the current release and the two preceding releases). This support applies to both DX Core and DX Compose (WebEngine) deployments.
-
-The DX Model Context Protocol (MCP) Server detects the underlying DX Core version and uses a tools matrix to expose only the MCP tools supported by that version. This enables a DX IQ deployment to adapt its available operations to the connected DX Core version. The DX IQ user interface also resolves web component interface-property changes across supported versions. This supports adding, renaming, and removing properties when the UI and DX Core versions differ.
-
-!!! important
-    Keep the DX IQ and DX Core versions within two CF releases of each other. Combinations outside this n-2 support window are not supported.
 
 ???+ info "Related information"
     - [Installing DX IQ](installation/index.md)

@@ -50,6 +50,8 @@ The DX IQ backend services, deployed separately with the `hcl-dx-iq` Helm chart,
 
 After the update is applied, HAProxy automatically routes the `/dx/api/iq/v1/` and `/dx/ui/iq/` endpoints to the DX IQ service, and the assistant interface elements become available on the DX toolbar. The MCP Server remains part of the DX IQ deployment and continues to provide the protocol layer used by the assistant. For endpoint-level MCP details regarding internal cluster routing paths, versioned entry points, and operational probes, refer to [Managing endpoints and security](installation/configuring-mcp.md#managing-endpoints-and-security).
 
+To verify that DX IQ works, refer to [Testing end-to-end functionality](installation/validation.md#testing-end-to-end-functionality).
+
 ## Disabling DX IQ
 
 To disable DX IQ integration in Helm-based deployments, remove the DX IQ service reference from the DX Helm chart configuration. This stops HAProxy from routing traffic to the DX IQ backend services while leaving the underlying `hcl-dx-iq` chart deployment intact.
