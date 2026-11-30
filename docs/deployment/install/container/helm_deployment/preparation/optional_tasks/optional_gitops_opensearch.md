@@ -4,7 +4,7 @@ This topic describes how to deploy OpenSearch by using GitOps.
 
 ## Prerequisite
 
-Ensure that HCL DX is running and healthy in the target namespace. For more information about the GitOps background, prerequisites, and required Helm values, refer to [Deploying DX using GitOps](../../gitops_dx_deployment.md).
+Ensure that HCL Digital Experience (DX) is running and healthy in the target namespace. For more information about the GitOps background, prerequisites, and required Helm values, refer to [Deploying DX using GitOps](../../gitops_dx_deployment.md).
 
 ## Required Secrets for OpenSearch
 
@@ -14,9 +14,9 @@ The following table lists the Secrets that the `hcl-dx-search` chart expects whe
 |:-----|:-----|:-----|:-----|:-----|
 | `<release>-search-middleware-admin` | `Opaque` | - `username`: Search administrator username <br> - `password`: Search administrator password | `applications.searchMiddleware` is `true`. | If Search Middleware mounts the certificates, the Secret also contains `admin.pem`, `admin-key.pem`, and `root-ca.pem`. |
 | `<release>-search-middleware-push-admin` | `Opaque` | - `username`: Content push and indexing administrator username <br> - `password`: Content push and indexing administrator password | `applications.searchMiddleware` is `true`. | If Search Middleware mounts the certificates, the Secret also contains `admin.pem`, `admin-key.pem`, and `root-ca.pem`. |
-| Value of `security.openSearch.adminCertSecret` (default `search-admin-cert`) | `Opaque` | - `admin.pem`: Administrator certificate <br> - `admin-key.pem`: Administrator private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | GitOps mode skips certificate generation, so create this Secret externally. |
-| Value of `security.openSearch.nodeCertSecret` (default `search-node-cert`) | `Opaque` | - `node.pem`: Node certificate <br> - `node-key.pem`: Node private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | GitOps mode skips certificate generation, so create this Secret externally. |
-| Value of `security.openSearch.clientCertSecret` (default `search-client-cert`) | `Opaque` | - `client.pem`: Client certificate <br> - `client-key.pem`: Client private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | GitOps mode skips certificate generation, so create this Secret externally. |
+| `search-admin-cert` | `Opaque` | - `admin.pem`: Administrator certificate <br> - `admin-key.pem`: Administrator private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | This is the default name. To use a different name, set `security.openSearch.adminCertSecret`. GitOps mode skips certificate generation, so create this Secret externally. |
+| `search-node-cert` | `Opaque` | - `node.pem`: Node certificate <br> - `node-key.pem`: Node private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | This is the default name. To use a different name, set `security.openSearch.nodeCertSecret`. GitOps mode skips certificate generation, so create this Secret externally. |
+| `search-client-cert` | `Opaque` | - `client.pem`: Client certificate <br> - `client-key.pem`: Client private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | This is the default name. To use a different name, set `security.openSearch.clientCertSecret`. GitOps mode skips certificate generation, so create this Secret externally. |
 
 ## Creating the required Secrets
 

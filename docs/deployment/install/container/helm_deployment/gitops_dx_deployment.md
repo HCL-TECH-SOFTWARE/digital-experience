@@ -4,12 +4,14 @@ GitOps manages Kubernetes applications by storing the desired state in version c
 
 Many GitOps controllers render Helm charts offline by using `helm template` instead of running `helm install` or `helm upgrade` against a live Kubernetes cluster. Because `helm template` has no live cluster access, Helm `lookup` calls return empty results. In a standard chart run, this causes render-time validation failures, overwrites externally managed Secrets with empty values, and triggers non-deterministic certificate regeneration in OpenSearch.
 
+This topic describes how to deploy HCL Digital Experience (DX) by using GitOps.
+
 !!!note
-    This topic describes how to deploy HCL DX by using GitOps. OpenSearch is optional, and HCL DX runs fully without it. If you plan to deploy OpenSearch by using GitOps, complete this topic first, and then refer to [Deploying OpenSearch using GitOps](preparation/optional_tasks/optional_gitops_opensearch.md).
+    OpenSearch is optional, and HCL DX runs fully without it. If you deploy OpenSearch by using GitOps, complete this topic first, and then deploy OpenSearch. For more information, refer to [Deploying OpenSearch using GitOps](preparation/optional_tasks/optional_gitops_opensearch.md).
 
 ## Enabling offline rendering
 
-Both the HCL Digital Experience (DX) Helm chart (`hcl-dx-deployment`) and the OpenSearch and Search Middleware Helm chart (`hcl-dx-search`) provide the `global.disableHelmLookupFunctions` flag to support GitOps and offline Helm rendering:
+Both the HCL DX Helm chart (`hcl-dx-deployment`) and the OpenSearch and Search Middleware Helm chart (`hcl-dx-search`) provide the `global.disableHelmLookupFunctions` flag to support GitOps and offline Helm rendering:
 
 ```yaml
 global:
@@ -80,7 +82,7 @@ Create only the Secrets whose condition applies to your deployment. Replace `<re
 | `<release>-core-configwizard-sofy` | `Opaque` | - `username`: Configuration Wizard username displayed in the SoFy console <br> - `password`: Configuration Wizard password displayed in the SoFy console | Core is enabled (`applications.core` is `true`), the Configuration Wizard is enabled (`configuration.core.tuning.configWizard` is `true`), and `global.sofySandboxContext` is set. | — |
 | `dx-shared-config-v1` (Core) | `Opaque` | - `ltpa.version`: LTPA format version <br> - `ltpa.realm`: SSO realm <br> - `ltpa.desKey`: DES key <br> - `ltpa.privateKey`: Private key of the LTPA key pair <br> - `ltpa.publicKey`: Public key of the LTPA key pair <br> - `ltpa.password`: Key-protection password | Core is enabled (`applications.core` is `true`), and `incubator.enableConfigurationSharing` is `true`. | With LTPA enabled, these keys provide the shared SSO configuration. |
 | `dx-shared-config-v1` (WebEngine) | `Opaque` | - `ltpa.keys`: LTPA key-file content <br> - `ltpa.keys.password`: Key-file password | WebEngine is enabled (`applications.webEngine` is `true`), `incubator.enableConfigurationSharing` is `true`, and the custom LTPA Secret that you configured contains a nonempty `ltpa.keys` and `password`. | — |
-| Value of `networking.tlsCertSecret` (default `dx-tls-cert`) | `kubernetes.io/tls` | `tls.crt`: TLS certificate chain <br> `tls.key`: TLS private key | `networking.haproxy.ssl` is `true`, or your Ingress resource references the Secret in `tls.secretName`. | - |
+| `dx-tls-cert` | `kubernetes.io/tls` | - `tls.crt`: TLS certificate chain <br> - `tls.key`: TLS private key | HAProxy SSL is enabled (`networking.haproxy.ssl` is `true`), or an Ingress resource lists the Secret in `spec.tls[].secretName`. | This is the default name. To use a different name, set `networking.tlsCertSecret`. |
 
 !!!note
     The WebEngine Secrets `<release>-web-engine-dbdomain` and `<release>-web-engine-dbtype` are not affected by the offline rendering flag. The chart renders them automatically when WebEngine is enabled, so they are not in the table.
