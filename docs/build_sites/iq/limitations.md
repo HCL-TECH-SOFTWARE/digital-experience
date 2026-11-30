@@ -63,7 +63,7 @@ To enable full accessibility within the DX IQ interface, turn on keyboard naviga
 
 - The MCP Server must be deployed within the same Helm chart as the Integrator to establish automatic network connectivity.
 - Custom MCP Server lists are not supported. The Integrator connects only to the MCP Server deployed by the same Helm release. The chart derives the address from the release name (`http://<IQ_RELEASE_NAME>-mcp-server:3000`). Setting `MCP_SERVER_LIST` in `environment.pod.integrator` has no effect because the chart-provided value takes precedence, so you cannot connect the Integrator to additional or external MCP Servers. If your values file contains this entry, remove it. In this topic, `<IQ_RELEASE_NAME>` is the DX IQ Helm release name (for example, `dx-iq`).
-- WCM and DAM tools are unavailable to the MCP Server unless they are explicitly enabled through the `enableWcm` and `enableDam` Helm configuration values. The MCP Server functions regardless of which tools are enabled.
+- WCM and DAM tools are unavailable to the MCP Server unless they are explicitly enabled through the `enableWcm` and `enableDam` Helm configuration values. At least one of these tool domains must remain enabled for the readiness probe to report the MCP Server as healthy.
 - The `standaloneMode` parameter disables HCL DX user authentication integration, causing the MCP Server to function in isolation.
 
 ### Scope and enablement
