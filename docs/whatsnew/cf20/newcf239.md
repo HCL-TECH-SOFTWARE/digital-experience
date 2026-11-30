@@ -20,9 +20,9 @@ The following features and updates are available to customers installing HCL Dig
 
 **Digital Experience 9.5 Container Version**
 
-- Helm values updates
 - DX IQ - Configuring cross-session memory
 - DX IQ - HTTPS support for the MCP Server
+- Helm values updates
 - Search V2 - Search Admin UI
 - WAS, JDK, UBI, and iFix versions
 
@@ -114,11 +114,6 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 ## Digital Experience 9.5 Container Version
 
-### Helm values updates
-
-=== "Containers"
-    Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf239).
-
 ### DX IQ - Configuring cross-session memory
 
 === "Containers"
@@ -128,6 +123,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "Containers"
     DX IQ now supports HTTPS to secure connections between the MCP server and the DX IQ Integrator. HTTPS is disabled by default. For configuration instructions, refer to [Enabling HTTPS for the MCP Server](../../build_sites/iq/installation/configuring-mcp.md#enabling-https-for-the-mcp-server).
+
+### Helm values updates
+
+=== "Containers"
+    Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf239).
 
 ### Search V2 - Search Admin UI
 
