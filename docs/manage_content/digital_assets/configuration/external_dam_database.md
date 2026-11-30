@@ -1,18 +1,25 @@
 # Configuring an external database for DAM
 
-The Digital Asset Management (DAM) feature of HCL Digital Experience (DX) uses an internal PostgreSQL service as its default persistence backend. This guide explains how you can utilize an external PostgreSQL database from a cloud provider or self-hosted environment.
+The Digital Asset Management (DAM) feature of HCL Digital Experience (DX) uses an internal PostgreSQL service as its default persistence backend. This guide explains how you can use an external PostgreSQL database from a cloud provider or self-hosted environment.
 
 ## Prerequisites
 
 Before configuring the external database, ensure the following:
 
-- The external database is running PostgreSQL version 16 or, starting with CF240, PostgreSQL version 18.
+- The external database is running a supported PostgreSQL version. For more information, refer to [Supported PostgreSQL versions](#supported-postgresql-versions).
 - There is network access between your DAM application and the external PostgreSQL database.
 - A database is set up for DAM.
-- Roles are created with the necessary permissions to the database For more information, refer to [Step 2 of Setting up a PostgreSQL database](#setting-up-a-postgresql-database).
+- Roles are created with the necessary permissions to the database. For more information, refer to [Step 2 of Setting up a PostgreSQL database](#setting-up-a-postgresql-database).
+
+### Supported PostgreSQL versions
+
+An external database for DAM can run one of the following PostgreSQL versions:
+
+- PostgreSQL 16
+- PostgreSQL 18 (CF240 and later)
 
 !!! note
-    Starting with CF240, PostgreSQL 18 is supported as an external database for Digital Asset Management (DAM). This does not change the bundled internal PostgreSQL database version.
+    The internal DAM database runs only PostgreSQL 16. For more information, refer to [Supported PostgreSQL and Replication Manager components](../../../get_started/plan_deployment/container_deployment/dam_persistence_architecture.md#supported-postgresql-and-replication-manager-components).
 
 ## Configuring DAM to use the external database
 
@@ -79,7 +86,7 @@ This section provides a general example of the required steps to prepare any ext
     CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
     ```
 
-    Update the same credentials for both the `dbUser` and `damUser` in values YAML. Refer digitalAssetManagement section in [security configuration](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#adjusting-default-credentials)
+    Update the same credentials for both the `dbUser` and `damUser` in values YAML. For more information about the `digitalAssetManagement` section, refer to [Adjusting default credentials](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#adjusting-default-credentials)
 
 3. Back up and transfer the database dump:
 

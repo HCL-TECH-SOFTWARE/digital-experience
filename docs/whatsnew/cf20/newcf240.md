@@ -15,8 +15,8 @@ The following features and updates are available to customers installing HCL Dig
 
 **Digital Experience 9.5 Container Version**
 
-- PostgreSQL 18 support for external DAM databases
 - Helm values updates
+- PostgreSQL 18 support for external DAM databases
 - WAS, JDK, UBI, and iFix versions
 
 **Notices of deprecation**
@@ -81,15 +81,15 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 ## Digital Experience 9.5 Container Version
 
-### PostgreSQL 18 support for external DAM databases
-
-=== "Containers"
-    Starting with CF240, PostgreSQL 18 is supported as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
-
 ### Helm values updates
 
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf240).
+
+### PostgreSQL 18 support for external DAM databases
+
+=== "Containers"
+    Starting with CF240, HCL DX supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
 
 ### WAS, JDK, UBI, and iFix versions
 
