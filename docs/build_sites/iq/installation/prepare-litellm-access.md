@@ -1,18 +1,18 @@
 # Preparing LiteLLM access
 
-This section describes how to configure the IQ Integrator to authenticate with your LiteLLM proxy server using a static API key. This configuration allows the integration service to access your designated LLM providers and models.
+This section describes how to configure the HCL Digital Experience (DX) IQ Integrator to authenticate with your LiteLLM proxy server using a static API key. This configuration allows the integration service to access your designated LLM providers and models.
 
 ## Prerequisites
 
-Before configuring IQ to access LiteLLM:
+Before configuring DX IQ to access LiteLLM:
 
 - Deploy the [LiteLLM proxy server](deploy-litellm.md) and ensure the `iq-general-purpose` and `iq-summary` proxy models are configured.
-- Deploy the [IQ Integrator and MCP Server services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md).
-- (Optional) If you require session persistence and multi-pod coordination, [prepare the PostgreSQL database](prepare-database.md).
+- Deploy the [DX IQ Integrator and MCP Server services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md).
+- (Optional) [Prepare the PostgreSQL database](prepare-database.md) for session persistence and multi-pod coordination. This step is required for production deployments.
 
 ## Using a static LiteLLM API key
 
-The IQ Integrator uses the static LiteLLM API key to authenticate outgoing API requests sent to your LiteLLM proxy server. This key allows the integration service to access the configured LLM providers and models through the proxy.
+The DX IQ Integrator uses the static LiteLLM API key to authenticate outgoing API requests sent to your LiteLLM proxy server. This key allows the integration service to access the configured LLM providers and models through the proxy.
 To use this path, you must have the following components:
 
 - A deployed and running LiteLLM proxy server
@@ -21,7 +21,7 @@ To use this path, you must have the following components:
 
 Complete the following steps to configure and verify the static key:
 
-1. Create the LiteLLM API key secret in your namespace. The IQ Integrator reads the key from a Kubernetes secret named `iq-litellm-api-secret`:
+1. Create the LiteLLM API key secret in your namespace. The DX IQ Integrator reads the key from a Kubernetes secret named `iq-litellm-api-secret`:
 
     ```bash
     kubectl create secret generic iq-litellm-api-secret \
@@ -29,7 +29,8 @@ Complete the following steps to configure and verify the static key:
       --namespace <DX_NAMESPACE>
     ```
 
-    `<YOUR_LITELLM_API_KEY>`: The key provided by your LiteLLM proxy administrator.
+    - `<YOUR_LITELLM_API_KEY>`: The key provided by your LiteLLM proxy administrator.
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
     If the secret already exists from a previous installation, delete the secret first and then recreate it:
 
@@ -42,62 +43,65 @@ Complete the following steps to configure and verify the static key:
 
 2. Update your `custom-iq-values.yaml` file with the LiteLLM URL if you haven't already:
 
-    In your `custom-iq-values.yaml` file (created in [Deploying IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md#preparing-configuration-values)), ensure the LiteLLM URL is set:
+    In your `custom-iq-values.yaml` file (created in [Deploying DX IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md#preparing-configuration-values)), ensure the LiteLLM URL is set:
 
     ```yaml
     configuration:
       litellm:
         liteLlmUrl: "<YOUR_LITELLM_URL>"
+
+    environment:
+      pod:
+        integrator:
+          # Workaround: Set LITELLM_BASE_URL to the same value as liteLlmUrl.
+          # The hot-reload code path reads LITELLM_BASE_URL from the environment instead of LITELLM_URL.
+          - name: "LITELLM_BASE_URL"
+            value: "<YOUR_LITELLM_URL>"
     ```
 
-    `<YOUR_LITELLM_URL>`: The URL of your LiteLLM proxy server (for example, `https://litellm.example.com`). You can skip this step if you already set the URL during the initial installation of the IQ Integrator.
+    `<YOUR_LITELLM_URL>`: The URL of your LiteLLM proxy server (for example, `https://litellm.example.com`). Set this value for both `configuration.litellm.liteLlmUrl` and the `LITELLM_BASE_URL` environment variable. You can skip this step if you already set both values during the initial installation of the DX IQ Integrator.
 
-3. Upgrade the IQ deployment with your `custom-iq-values.yaml` file:
+3. Upgrade the DX IQ deployment with your `custom-iq-values.yaml` file:
 
     ```bash
-    helm upgrade dx-iq \
+    helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
       --namespace <DX_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
+    - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
     - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and path.
-    - `<IQ_HELM_CHART_VERSION>`: The IQ Helm chart version.
+    - `<IQ_HELM_CHART_VERSION>`: The DX IQ Helm chart version.
 
 4. Monitor the rollout status of the deployment:
 
     ```bash
-    kubectl rollout status deployment/dx-iq-integrator -n <DX_NAMESPACE>
+    kubectl rollout status deployment/<IQ_RELEASE_NAME>-integrator -n <DX_NAMESPACE>
     ```
-
-    `<DX_NAMESPACE>`: The DX deployment namespace.
 
 5. Check the logs for static key confirmation:
 
     ```bash
-    kubectl logs -n <DX_NAMESPACE> deployment/dx-iq-integrator | grep -i "LITELLM_API_KEY configured statically"
+    kubectl logs -n <DX_NAMESPACE> deployment/<IQ_RELEASE_NAME>-integrator | grep -i "LITELLM_API_KEY configured statically"
     ```
 
-6. Confirm that the output matches the following log entry:
+6. Confirm that the output contains the message `LITELLM_API_KEY configured statically`.
 
-    ```log
-    [DeploymentKey] LITELLM_API_KEY configured statically, skipping KMS flow
-    ```
+    If you see this message, your static LiteLLM API key is correctly configured.
 
-    If you see this message, your static LiteLLM API key is correctly configured, and KMS flow was skipped.
-
-7. Send a test message through the IQ chat interface to verify that you receive an AI-generated response without errors.
+7. Send a test message through the DX IQ chat interface to verify that you receive an AI-generated response without errors.
 
 ## Next steps
 
-After configuring IQ Integrator authentication with your LiteLLM proxy server:
+After configuring DX IQ Integrator authentication with your LiteLLM proxy server:
 
 1. [Validate your deployment](validation.md).
-2. [Enable and configure](../enable.md) the IQ assistant.
+2. [Enable and configure](../enable.md) the DX IQ assistant.
 
 ???+ info "Related information"
-    - [Enabling IQ](../enable.md)
-    - [IQ environment variables](environment-variables.md)
+    - [Enabling DX IQ](../enable.md)
+    - [DX IQ environment variables](environment-variables.md)
     - [Preparing the database](prepare-database.md)
     - [Troubleshooting - LiteLLM](../troubleshooting.md#litellm)
     - [Validating the deployment](validation.md)
