@@ -1,8 +1,8 @@
-title: Installing IQ
+title: Installing DX IQ
 nav:
     - index.md
     - deploy-litellm.md
-    - Deploying IQ services: deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services/
+    - Deploying DX IQ services: deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services/
     - configuring-mcp.md
     - prepare-database.md
     - prepare-litellm-access.md
