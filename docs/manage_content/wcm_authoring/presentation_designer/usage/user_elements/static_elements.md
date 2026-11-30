@@ -72,6 +72,8 @@ By default, a static link shows text. You can also change it to an image link, s
 5. (Optional) Enter an alternate text for the image in the **Alternate text** field.
 6. (Optional) Select the **Open link in new tab** check box, if you want the link to open in a new browser tab.
 
+!!! note
+    The **Style items** panel changes based on the display type. For **Display as text**, it shows the **Typography**, **Appearance**, **Layout**, **Spacing**, **Borders**, and **Position** sections. For **Display as image**, it shows the **Dimensions**, **Borders**, and **Appearance** sections. For more information, refer to [Styling options](../styling_options.md).
 
 ## Button
 
