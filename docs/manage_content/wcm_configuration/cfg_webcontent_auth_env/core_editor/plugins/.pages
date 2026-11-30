@@ -1,4 +1,5 @@
-title: Working with Core Editor plugins
+title: Plugins and editor behavior
 nav:
     - index.md
     - Creating and deploying a Core Editor plugin: creating_plugins.md
+    - Adding behavior to Core Editor with featureConfig: feature_config.md

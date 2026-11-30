@@ -2,7 +2,7 @@
 
 This topic describes how to enable Core Editor, set it as the in-place editor for Site Manager, set it as the default rich text editor (RTE), and disable it. For the supported features and limitations, refer to [Overview of Core Editor](index.md).
 
-The settings in this topic apply to the WCM authoring portlet and to Site Manager. Core Editor is the only rich text editor of Content Composer, so Content Composer does not use them. For the effect of `core.editor.enabled` on Content Composer, refer to [Disabling Core Editor](#disabling-core-editor).
+The settings in this topic apply to the WCM authoring portlet and to Site Manager. Content Composer and Presentation Designer always use Core Editor, independent of these settings.
 
 To change which controls and plugins Core Editor offers in each application, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). To add your own plugins, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md) and [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md).
 
@@ -41,8 +41,8 @@ Core Editor is an optional RTE that is available by default. It is not set as th
         | Property | Default | Description |
         |----------|---------|-------------|
         | `core.editor.enabled` | `true` | If `true`, Core Editor appears as an RTE option in the authoring portlet and is accepted as a valid in-place RTE. If `false`, Core Editor is hidden and any existing selections fall back silently to the platform default. |
-        | `authoring.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for new or unconfigured authoring portlet instances. Other supported values: `TinyMCE`, `CKEditor`. |
-        | `inplaceEdit.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for in-place editing in Site Manager. Other supported values: `TinyMCE`, `CKEditor`. |
+        | `authoring.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for new or unconfigured authoring portlet instances. Other supported value: `TinyMCE`. |
+        | `inplaceEdit.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for in-place editing in Site Manager. Other supported value: `TinyMCE`. |
 
     2. Restart the Portal server.
 
@@ -86,9 +86,9 @@ To hide Core Editor from the RTE dropdown:
     1. Set `core.editor.enabled` to `false` in the **WCM WCMConfigService** REP.
     2. Restart the Portal server.
 
-When Core Editor is disabled, Core Editor does not appear in the authoring portlet RTE dropdown. Any authoring portlet instances previously configured to use Core Editor revert to the default editor. This is the editor that `authoring.defaultRichTextEditor` names if its value is `TinyMCE` or `CKEditor`. Otherwise, it is the platform default (Enhanced Editor (`TinyMCE`) on Liberty or WebEngine, and Advanced Editor (`CKEditor`) on WebSphere or Core). Site Manager in-place editing falls back to the platform default editor if `inplaceEdit.defaultRichTextEditor` was set to `CoreEditor`.
+When Core Editor is disabled, Core Editor does not appear in the authoring portlet RTE dropdown. Any authoring portlet instances previously configured to use Core Editor revert to the **Default** editor, which is the Enhanced Editor (TinyMCE). Site Manager in-place editing falls back to the Enhanced Editor (TinyMCE) if `inplaceEdit.defaultRichTextEditor` was set to `CoreEditor`.
 
-Content Composer needs the Plugin Manifest Server, and Core Editor is its only rich text editor. When `core.editor.enabled` is `false`, the Plugin Manifest Server answers with `404`, so every rich text field in Content Composer shows an error. For more information, refer to [Configuring Content Composer](configuring_applications.md#configuring-content-composer).
+Disabling Core Editor does not affect Content Composer and Presentation Designer. They always use Core Editor, and the Plugin Manifest Server stays available.
 
 ## Limitations
 

@@ -7,7 +7,6 @@ You can add your own toolbar buttons and editor features to Core Editor by creat
 
 ## Before you begin
 
-- The Plugin Manifest Server must be available. For more information, refer to [Understanding the Plugin Manifest Server](../plugin_manifest_server.md).
 - You need a way to place files in the plugin directory of every Core pod or node that serves the editor. On containers, this is a ConfigMap and the Helm values of your deployment, or `kubectl` access for tests. On-premises, this is access to the file system of each node. By default, the plugin directory is `/opt/HCL/core-editor-plugins`.
 - Test a plugin on a test system before you deploy it to a production system.
 
@@ -242,7 +241,7 @@ If a file with the same name already exists, choose another unique name, or back
 
 On containers, wait until the Core pods have restarted after the `helm upgrade`.
 
-1. Open the manifest at `https://<host>/wps/core-editor-plugins/v1/manifest`. The plugin file, for example `acme-lorem-ipsum.js`, appears once in `plugins`, with an `integrity` value and a `lastModified` value. It does not appear in `configFiles`.
+1. Open the manifest at `https://<host>/<context-root>/core-editor-plugins/v1/manifest`. For the context root, refer to [Checking the Plugin Manifest Server](../plugin_manifest_server.md#checking-the-plugin-manifest-server). The plugin file, for example `acme-lorem-ipsum.js`, appears once in `plugins`, with an `integrity` value and a `lastModified` value. It does not appear in `configFiles`.
 2. Hard reload the page that contains the editor.
 3. Open the browser console. The message `[DxRtePluginLoader] Plugin loading finished` shows the number of plugins that were used, including yours. The message `Loaded plugin bundle "<name>"` is a debug message. Set the console level to **Verbose** to see it.
 4. Select the new button in the toolbar and check that it works.
@@ -286,6 +285,7 @@ For help with problems, refer to [Logging and tracing for Core Editor](../loggin
 ???+ info "Related information"
     - [Overview of Core Editor](../index.md)
     - [Plugins included with Core Editor](index.md)
+    - [Adding behavior to Core Editor with featureConfig](feature_config.md)
     - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)
     - [Configuring Core Editor for authoring applications](../configuring_applications.md)
     - [Logging and tracing for Core Editor](../logging_and_tracing.md)

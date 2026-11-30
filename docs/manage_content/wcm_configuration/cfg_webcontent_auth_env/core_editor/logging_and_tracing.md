@@ -14,8 +14,8 @@ Collect the information in the browser, and then look up the messages in [Messag
 2. Reload the page, reproduce the issue, and note the JavaScript exceptions and the messages that start with `[CoreEditor]`, `[WCMCoreEditor]`, or `[DxRtePluginLoader]`.
 3. Open the **Network** tab and check that the following requests succeed with the status `200`, or `304` when the browser reuses a cached file:
 
-    - `/wps/core-editor-plugins/v1/manifest`
-    - The files in `/wps/core-editor-plugins/v1/assets/`
+    - `<context-root>/core-editor-plugins/v1/manifest`
+    - The files in `<context-root>/core-editor-plugins/v1/assets/`
     - `rte-plugin-loader.js`
     - `editor-js-wrapper.js`
 
@@ -39,12 +39,11 @@ Messages of the loader of plugins and configuration files start with `[DxRtePlug
 
 | Level | Console message | Meaning |
 |-------|-----------------|---------|
-| Warning | `Plugin manifest returned HTTP <status>` | The request for the manifest returned an error status. For `404`, the Plugin Manifest Server is not installed, `core.editor.enabled` is `false`, or the context root is wrong. Open `https://<host>/wps/core-editor-plugins/v1/manifest` to check the response. |
+| Warning | `Plugin manifest returned HTTP <status>` | The request for the manifest returned an error status. For `404`, the Plugin Manifest Server is not installed or not started, or the context root is wrong. Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest` to check the response. |
 | Warning | `Failed to fetch plugin manifest from <URL>` or `Plugin manifest request failed: stall timeout after <n> ms` | The Plugin Manifest Server cannot be reached, for example because the connection is refused, or it did not send data for 10 seconds. |
 | Error | `Failed to parse plugin manifest: <error>` | The response is not JSON, for example a page of the portal or an error page of a proxy. Open the manifest URL in the browser and check the response. |
-| Warning | `Degrading after <request> failed (<reason>)` | `core.editor.plugins.on.load.failure` is `degrade`. The editor starts without the resources that failed, and this message is the only sign of the failure. Fix the cause that `<request>` names. |
 
-In the WCM authoring portlet and in Site Manager, `core.editor.plugins.on.load.failure` is `block` by default. The editor then does not start. For more information, refer to [When the Plugin Manifest Server is not available](plugin_manifest_server.md#when-the-plugin-manifest-server-is-not-available).
+In the WCM authoring portlet and in Site Manager, the editor then does not start. For the message in the editor area, refer to [Messages of the editor](#messages-of-the-editor).
 
 **Browser console, WCM authoring portlet: the manifest is not available (all log levels shown)**
 
@@ -87,7 +86,7 @@ The first message is from the browser. It reports the failed request. The warnin
 
 | Level | Console message | Meaning |
 |-------|-----------------|---------|
-| Error | `[CoreEditor] Required plugin resources failed to load: <details>` | A required resource failed to load, and `core.editor.plugins.on.load.failure` is `block`. The details name the resource and the reason, for example `plugin manifest: <URL> failed: HTTP 404`. In Site Manager, they start with `inplace plugin preload`. The editor area shows the message **Core Editor could not load required plugins. Retry to try again.** and a **Retry** button. Fix the cause that the other messages name, and then select **Retry** or reload the page. This applies to the WCM authoring portlet and Site Manager. |
+| Error | `[CoreEditor] Required plugin resources failed to load: <details>` | A required resource failed to load. The details name the resource and the reason, for example `plugin manifest: <URL> failed: HTTP 404`. In Site Manager, they start with `inplace plugin preload`. The editor area shows the message **Core Editor could not load required plugins. Retry to try again.** and a **Retry** button. Fix the cause that the other messages name, and then select **Retry** or reload the page. This applies to the WCM authoring portlet and Site Manager. |
 | Error | `[CoreEditor] Failed to load script: <URL>` or `[WCMCoreEditor] rte-plugin-loader.js is not loaded; the editor starts without plugins.` | A script of the editor, for example `rte-plugin-loader.js`, could not be loaded. Check the request for `<URL>` in the **Network** tab. The message `[CoreEditor] Required plugin resources failed to load: Required Core Editor plugin loader is unavailable.` follows. This applies to the WCM authoring portlet. |
 | Warning | `[CoreEditor] coreEditorIntegration.js has no plugin support (an older cached copy?)` | The browser uses an old cached copy of a script of the editor, so plugins and their buttons do not work. The message `[CoreEditor] Required plugin resources failed to load: Core Editor plugin loader is unavailable.` follows it. Clear the cache of the browser and hard reload the page. This applies to the WCM authoring portlet. |
 
@@ -106,7 +105,7 @@ The first message is from the browser. It reports the failed request. The warnin
 | A feature such as tables, WCM links, WCM images, or the source code view is missing | The plugin is not loaded. Check that the manifest lists `core-rte-plugins.js`, and check `plugins.include`, `plugins.exclude`, `plugins.includeBundles`, and `plugins.excludeBundles` in the configuration file of the application. Some plugins are not offered in every application. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). |
 | A configuration file has no effect | The name of the file is not the name of the application, for example `core-editor-config-cc.js` for Content Composer, the manifest does not list the file in `configFiles`, or the page was not reloaded after the change. Hard reload the page, and check the console for the messages about the configuration file. For the names of the files, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). |
 | An embedded page is not available or is not shown | The `page-embed` plugin is disabled, the host is not in `sourcePolicies`, or the protocol is not in `allowedProtocols`. The `frame-src` directive of the content security policy can also block the page. In this case, the editor shows a generic notice. For more information, refer to [page-embed](plugins/index.md#page-embed). |
-| Content Composer shows **The rich text editor was not started because its plugins or configuration could not be loaded from <URL>. Reload the page to try again.** | The Plugin Manifest Server answers with an error (for example `core.editor.enabled` is `false` or the server is not installed), a plugin or the configuration file failed its integrity check, or loading took too long. Content Composer does not start Core Editor without its plugins, and it has no **Retry** button. Open `https://<host>/wps/core-editor-plugins/v1/manifest`, fix the cause, and reload the page. |
+| Content Composer shows **The rich text editor was not started because its plugins or configuration could not be loaded from <URL>. Reload the page to try again.** | The Plugin Manifest Server answers with an error or is not installed, a plugin or the configuration file failed its integrity check, or loading took too long. Content Composer does not start Core Editor without its plugins, and it has no **Retry** button. Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest`, fix the cause, and reload the page. |
 
 ## Plugin Manifest Server
 

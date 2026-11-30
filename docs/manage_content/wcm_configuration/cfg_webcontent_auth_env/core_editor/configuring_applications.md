@@ -13,7 +13,6 @@ For information about how to select Core Editor as the rich text editor in the W
 
 ## Before you begin
 
-- The Plugin Manifest Server must be available. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md).
 - You need access to the plugin directory on each pod or node that serves the editor. By default, the plugin directory is `/opt/HCL/core-editor-plugins`.
 
 ## How configuration files work
@@ -23,7 +22,7 @@ For information about how to select Core Editor as the rich text editor in the W
 - If a configuration file does not exist, the editor starts with its default settings, and nothing is logged. The editor requests only the file that the manifest lists for its application.
 - If a file is empty, contains a script error, or does not set `window.DxCoreEditorConfig`, the editor starts with its default settings and writes one warning to the browser console.
 - The browser loads the file once for each page. A change is applied when the page is reloaded. Use a hard reload if the browser cached the page. Editors that are already open are not changed. You do not need to restart the server.
-- The manifest lists a configuration file in `configFiles` with an integrity value. A file that changes after the manifest was read is not run. The result then follows `core.editor.plugins.on.load.failure`: with `block` (the default), the editor does not start, and with `degrade`, it starts with its default settings. Content Composer does not start the editor.
+- The manifest lists a configuration file in `configFiles` with an integrity value. A file that changes after the manifest was read is not run. The editor then does not start.
 - Settings that Core Editor does not recognize are ignored. Each one is reported once in the browser console as `Ignored in <file>: ...`, and the editor still starts.
 - Flags with the prefix `DEVenable` are for internal testing. They are ignored in a configuration file.
 - Anyone who can reach the Plugin Manifest Server can read a configuration file, unless `core.editor.plugins.requireAuth` is `true`. Do not store secrets in it.
@@ -92,17 +91,7 @@ The settings that the application sets itself, for example `id`, `content`, `rea
 
 #### Additional settings (`props.featureConfig`)
 
-You can use `props.featureConfig` to add behavior to the editor:
-
-| Key | Description |
-|-----|-------------|
-| `keyboardShortcuts` | A list of keyboard shortcuts of the form `{ key, onShortcut, ctrlKey, altKey, shiftKey, metaKey, preventDefault }`. The shortcuts are added after the shortcuts of the editor. An entry needs a `key` string and an `onShortcut` function. |
-| `eventHandlers` | An object of functions. The supported names are `onContentEditableFocus`, `onContentEditableBlur`, `onContentEditableKeydown`, `onContentEditableKeyup`, `onToolbarKeydown`, `onToolbarKeyup`, `onToolbarFocus`, and `onToolbarBlur`. Your function runs after the handler of the editor with the same name. If your function throws an error, the error is logged and the handler of the editor is not affected. |
-| `emoji` | An object with `includeGroups`, `includeShortcodes`, `excludesGroups`, and `excludesShortcodes`. It replaces the value of the editor. |
-| `image` | An object with `uploadImage`, `allowedTypes`, `maxUploadSizeBytes`, and `allowBase64`. It replaces the value of the editor. |
-| `link` | An object with `actions`, a list of `{ onToolbarActionClick, toolbarIconLabel, toolbarIconSrc, overridesDefault }`. Each action needs an `onToolbarActionClick` function and a non-empty `toolbarIconLabel`, otherwise the editor ignores it. Only the first action with `overridesDefault: true` replaces the default link button. The link handling of the editor stays in place. |
-
-The keys `clearFormatting`, `table`, `plugins`, and `customActions` are set by the application and cannot be changed. They are reported and ignored.
+Use `props.featureConfig` to add keyboard shortcuts and event handlers, to filter the emoji, to set the options for images, and to add link actions. For the keys, the accepted values, and examples, refer to [Adding behavior to Core Editor with featureConfig](plugins/feature_config.md).
 
 ### Load or exclude plugins (`plugins`)
 
@@ -150,32 +139,49 @@ window.DxCoreEditorConfig = {
 };
 ```
 
+The following example removes the `media` and `page-embed` plugins, and it does not download the plugin file `acme-legacy.js`. It also sets two settings of the plugins that are included with Core Editor: the block elements are outlined when the editor opens, and the **Source Code** dialog is 900 pixels wide and 600 pixels high:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    excludeBundles: ['acme-legacy'],
+    exclude: ['media', 'page-embed'],
+    settings: {
+      'core-rte-plugins': {
+        'visual-blocks': { enabled: true },
+        'code-view': { width: 900, height: 600 }
+      }
+    }
+  }
+};
+```
+
 ## Configuring the WCM authoring portlet
 
 - **Select the editor:** Select Core Editor in the portlet settings, or set `authoring.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Configuring Core Editor](configuration.md).
 - **Configuration file:** `core-editor-config-authoring.js`.
-- **Loading failure:** If the manifest, the configuration file, or a plugin cannot be loaded, the value of `core.editor.plugins.on.load.failure` applies. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md#when-the-plugin-manifest-server-is-not-available).
+- **Loading failure:** If the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The editor area shows an error message and a **Retry** button.
 - **Use stylesheet, hide fonts/size/color:** In a rich text field whose authoring template has this option selected, Core Editor does not show Formatting style, Font family, Font size, Font color, and Background color, and the `font-color` and `background-color` plugins are not used. The configuration file cannot show them again for that field. The option does not change other fields. For the option, refer to [Authoring template fields](../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md).
 
 ## Configuring Site Manager
 
 - **Select the editor:** Set `inplaceEdit.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Configuring Core Editor](configuration.md).
 - **Configuration file:** `core-editor-config-inplace.js`.
-- **Loading failure:** The value of `core.editor.plugins.on.load.failure` applies, as in the authoring portlet.
+- **Loading failure:** As in the authoring portlet, the editor does not start if the manifest, the configuration file, or a plugin cannot be loaded.
 - **Use stylesheet, hide fonts/size/color:** This option of an authoring template is not applied in Site Manager. The formatting controls remain available.
 
 ## Configuring Content Composer
 
 - **Availability:** Content Composer is available only in container deployments.
-- **Select the editor:** Core Editor is the only rich text editor of Content Composer, so there is no setting to select it. Content Composer does not read `core.editor.enabled`.
+- **Select the editor:** Core Editor is the only rich text editor of Content Composer, so there is no setting to select it. Content Composer and Presentation Designer always use Core Editor, independent of `core.editor.enabled`.
 - **Configuration file:** `core-editor-config-cc.js`.
-- **Loading failure:** Content Composer does not use `core.editor.plugins.on.load.failure`. If the Plugin Manifest Server, the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The field shows an error message that contains the URL of the manifest, and the stored value is not changed. This also applies to read-only editors. If `core.editor.enabled` is `false` or the Plugin Manifest Server is not installed, every rich text field in Content Composer shows this error.
+- **Loading failure:** If the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The field shows an error message that contains the URL of the manifest, and the stored value is not changed. This also applies to read-only editors.
 - **Rules that a configuration file cannot change:** Content Composer applies the following rules after it reads the configuration file.
     - For an element with **Hide font/size/color** selected (Style driven), the controls for font family, font size, font color, background color, and formatting style are off, and the `font-color` and `background-color` plugins are not used.
     - If **Disable Source Mode** is selected for an element, the `code-view` plugin is not used.
     - A read-only editor does not use the `word-count` plugin.
 - **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` add toolbar buttons that open dialogs of HCL DX. Content Composer shows these buttons in the toolbar of an editable field, except the `wcm-image` button, which it shows only when Digital Asset Management (DAM) is enabled.
-- **Image upload:** Image upload is off in Content Composer.
+- **Image upload:** Image upload is off by default. For more information, refer to [image](plugins/feature_config.md#image).
 
 !!! note
     Opening and saving content in Core Editor can change its markup. For more information, refer to the warning in [Overview of Core Editor](index.md).
@@ -197,6 +203,7 @@ window.DxCoreEditorConfig = {
     - [Overview of Core Editor](index.md)
     - [Configuring Core Editor](configuration.md)
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
+    - [Adding behavior to Core Editor with featureConfig](plugins/feature_config.md)
     - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
     - [Authoring template fields](../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md)

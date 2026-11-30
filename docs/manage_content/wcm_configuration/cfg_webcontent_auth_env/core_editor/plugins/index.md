@@ -84,8 +84,11 @@ Inserts a link to a remote document with the **Remote Documents** wizard of the 
 Edits the selected image. The plugin has no toolbar button of its own and no settings. Its actions and dialogs appear when an image is selected.
 
 - **Crop, resize, rotate, flip, brightness, contrast, and invert:** These edits are stored as short CSS in the image and are rebuilt when the content is loaded. The image file is not changed, an image from a WCM library stays linked, and the edits work for every image, including SVG images (crop needs an SVG image that has a width and height), animated images, and images from other sites.
-- **Sharpen, color levels, and gamma:** These edits change the pixels. The plugin saves the result as an embedded `data:` image. JPEG and WebP images keep their format, and other images become PNG. The edits are not available for SVG images, animated images, and images whose pixels cannot be read, such as images from another site without CORS headers or the DX image proxy. A pixel edit replaces a WCM library image with an embedded copy of the image.
+- **Sharpen, color levels, and gamma:** These edits change the pixels. The plugin saves the result as an embedded `data:` image. JPEG and WebP images keep their format, and other images become PNG. The edits are not available for SVG images, animated images, and images whose pixels cannot be read, such as images from another site without CORS headers or the DX image proxy.
 - WCM does not accept an image edit or style attribute that is longer than 250 bytes. The plugin keeps the CSS short, and it refuses an edit that would still be too long and shows a message.
+
+!!! danger "A pixel edit replaces a WCM library image with an embedded copy of the image"
+    When an author saves **Sharpen**, **Color levels**, or **Gamma** for an image from a WCM library, the plugin replaces the image with an embedded copy of it. The embedded copy is edited, and it is stored in the content as a `data:` image. The image is then no longer an item of the WCM library: the content does not refer to the library item any more, and a change to the library item does not change the content. The plugin does not show a warning or ask for a confirmation before it saves the edit. Use **Crop**, **Resize**, **Rotate**, **Flip**, **Brightness**, **Contrast**, or **Invert** when the image must stay linked to its library item.
 
 ### ![table toolbar icon](../../../../../images/core_editor_icon_table.png){ width="24" style="vertical-align: middle;" } table
 
@@ -102,6 +105,20 @@ The plugin has the following setting:
 |---------|------|---------|-------------|
 | `colors` | List | 22 default colors of TinyMCE | The colors that are offered for the border and the background of table cells. Each entry is a CSS color string or an object `{ value, label }`, where `label` is optional. Invalid and duplicate entries are dropped. If no valid color remains, the default colors are used. |
 
+The following example offers two colors and one color with a label:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      'core-rte-plugins': {
+        'table': { colors: ['#000000', '#ffffff', { value: '#0057b8', label: 'Brand blue' }] }
+      }
+    }
+  }
+};
+```
+
 ## Source code and code formatting
 
 ### ![code-view toolbar icon](../../../../../images/core_editor_icon_code_view.png){ width="24" style="vertical-align: middle;" } code-view
@@ -115,6 +132,20 @@ The plugin has the following settings:
 | `width` | Number | Default dialog width | The width of the dialog in pixels. The value must be from 480 to 1600. A value outside this range is ignored. |
 | `height` | Number | 400 px editor height | The height of the dialog in pixels. The value must be from 160 to 1200. A value outside this range is ignored. |
 
+The following example sets the dialog to 900 pixels wide and 600 pixels high:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      'core-rte-plugins': {
+        'code-view': { width: 900, height: 600 }
+      }
+    }
+  }
+};
+```
+
 ### ![code-block toolbar icon](../../../../../images/core_editor_icon_code_block.png){ width="24" style="vertical-align: middle;" } code-block
 
 Converts the selected text blocks to one `<pre><code>` block. If an author applies the action again, the lines are split into paragraphs.
@@ -124,7 +155,7 @@ Converts the selected text blocks to one `<pre><code>` block. If an author appli
 - Enter inserts a new line. A second Enter on an empty last line leaves the block. Ctrl+Enter (Cmd+Enter), or the down arrow at the end of the block, moves to the next text block and creates a paragraph if none exists.
 - Tab inserts two spaces, and Shift+Tab removes them. To leave the editor, press Escape and then Tab. Backspace in an empty block converts it to a paragraph.
 - A code block can be created only from top-level text blocks. The action is not available in lists and block quotes.
-- The block has no syntax highlighting, and no inline styles are saved. If an author pastes code with syntax colors from a development environment, the colors may remain. To avoid this, paste as plain text, use **Clear formatting**, or use **Paste from Markdown**.
+- The plugin does not come with CSS styles. The look of `<pre>` and `<code>` on a page depends on the style sheets of your site. The block has no syntax highlighting, and no inline styles are saved. If an author pastes code with syntax colors from a development environment, the colors may remain. To avoid this, paste as plain text, use **Clear formatting**, or use **Paste from Markdown**.
 
 ### ![inline-code toolbar icon](../../../../../images/core_editor_icon_inline_code.png){ width="24" style="vertical-align: middle;" } inline-code
 
@@ -184,10 +215,29 @@ window.DxCoreEditorConfig = {
       'core-rte-plugins': {
         'page-embed': {
           enabled: true,
-          allowedProtocols: ['https:'],
+          allowedProtocols: ['https:', 'http:'],
           sourcePolicies: [
-            { host: 'docs.example.com', permissions: ['fullscreen'] },
-            { host: '*.partners.example', referrerPolicy: 'strict-origin' }
+            // An exact host without permissions. The referrer policy is no-referrer.
+            { host: 'docs.example.com' },
+            // An exact host with a port and with permissions
+            { host: 'intranet.example.com:8443', permissions: ['fullscreen', 'clipboard-write'] },
+            // A wildcard host with every supported permission and a referrer policy
+            {
+              host: '*.partners.example',
+              permissions: [
+                'fullscreen', 'autoplay', 'clipboard-write', 'encrypted-media',
+                'picture-in-picture', 'accelerometer', 'gyroscope', 'web-share'
+              ],
+              referrerPolicy: 'strict-origin'
+            },
+            // A host that needs a referrer, for example the YouTube player
+            {
+              host: 'www.youtube.com',
+              permissions: ['fullscreen', 'picture-in-picture'],
+              referrerPolicy: 'strict-origin-when-cross-origin'
+            },
+            // A host with the default referrer policy, set explicitly
+            { host: 'private.example.com', referrerPolicy: 'no-referrer' }
           ]
         }
       }
@@ -222,6 +272,22 @@ The plugin has the following setting:
 |---------|------|---------|-------------|
 | `formats` | List of strings | Built-in list of formats | The formats that authors can select. Use the tokens `YYYY`, `YY`, `MMMM`, `MMM`, `MM`, `M`, `dddd`, `DD`, `D`, `HH`, `H`, `hh`, `h`, `mm`, `m`, `ss`, `s`, and `A`. Put literal text in brackets, for example `[at]`. One blank entry or an entry that is not a string makes the whole list invalid. |
 
+The following example offers three formats. The last format contains the literal text `at`:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      'core-rte-plugins': {
+        'insertdatetime': {
+          formats: ['YYYY-MM-DD', 'DD MMMM YYYY', 'DD/MM/YYYY [at] HH:mm']
+        }
+      }
+    }
+  }
+};
+```
+
 ### ![charmap toolbar icon](../../../../../images/core_editor_icon_charmap.png){ width="24" style="vertical-align: middle;" } charmap
 
 Inserts special characters from a searchable list. The list includes the characters that were used recently, which are stored in the browser of the author. The names of the characters are in English, so that the search is consistent.
@@ -235,6 +301,20 @@ The plugin has the following setting:
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `forceTab` | Boolean or integer from 1 to 16 | Off | If set, the Tab key inserts non-breaking spaces. `true` inserts 3 spaces, and an integer sets the number of spaces. |
+
+The following example makes the Tab key insert four non-breaking spaces:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      'core-rte-plugins': {
+        'nonbreaking': { forceTab: 4 }
+      }
+    }
+  }
+};
+```
 
 ### ![page-break toolbar icon](../../../../../images/core_editor_icon_page_break.png){ width="24" style="vertical-align: middle;" } page-break
 
@@ -328,6 +408,20 @@ The plugin has the following setting:
 |---------|------|---------|-------------|
 | `enabled` | Boolean | `true` | If `false`, the accessibility checker is not available. |
 
+The following example switches the accessibility checker off:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      'core-rte-plugins': {
+        'accessibility-checker': { enabled: false }
+      }
+    }
+  }
+};
+```
+
 ### ![visual-blocks toolbar icon](../../../../../images/core_editor_icon_visual_blocks.png){ width="24" style="vertical-align: middle;" } visual-blocks
 
 Outlines the editable block elements without changing the saved HTML. Tables get an outline but no label. List items and table cells are not outlined.
@@ -338,6 +432,20 @@ The plugin has the following setting:
 |---------|------|---------|-------------|
 | `enabled` | Boolean | `false` | If `true`, the block elements are outlined when the editor opens. |
 
+The following example outlines the block elements when the editor opens:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      'core-rte-plugins': {
+        'visual-blocks': { enabled: true }
+      }
+    }
+  }
+};
+```
+
 ### ![visual-chars toolbar icon](../../../../../images/core_editor_icon_visual_chars.png){ width="24" style="vertical-align: middle;" } visual-chars
 
 Marks non-breaking spaces and soft hyphens without changing the saved HTML.
@@ -347,6 +455,20 @@ The plugin has the following setting:
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `enabled` | Boolean | `false` | If `true`, the characters are marked when the editor opens. |
+
+The following example marks the characters when the editor opens:
+
+```javascript
+window.DxCoreEditorConfig = {
+  plugins: {
+    settings: {
+      'core-rte-plugins': {
+        'visual-chars': { enabled: true }
+      }
+    }
+  }
+};
+```
 
 ## Other plugins
 
@@ -375,6 +497,7 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
 ???+ info "Related information"
     - [Overview of Core Editor](../index.md)
     - [Creating and deploying a Core Editor plugin](creating_plugins.md)
+    - [Adding behavior to Core Editor with featureConfig](feature_config.md)
     - [Configuring Core Editor for authoring applications](../configuring_applications.md)
     - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)
     - [Logging and tracing for Core Editor](../logging_and_tracing.md)

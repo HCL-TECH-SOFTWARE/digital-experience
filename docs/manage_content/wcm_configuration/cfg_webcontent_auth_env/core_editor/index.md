@@ -2,7 +2,7 @@
 
 This topic describes Core Editor in HCL Web Content Manager (WCM), including its supported features, plugins, and content security. For instructions on enabling and configuring Core Editor, refer to [Configuring Core Editor](configuration.md).
 
-Core Editor is a rich text editor (RTE) available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE) and Advanced Editor (CKEditor).
+Core Editor is a rich text editor (RTE) available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE).
 
 ![Core Editor with the toolbar of the included plugins and sample content](../../../../images/core_editor_banner.png){ width="900" }
 
@@ -10,7 +10,7 @@ Core Editor is available in the following applications:
 
 - **[WCM authoring portlet](../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md)**: Used for editing rich text elements in the traditional authoring form.
 - **[Site Manager](../../../wcm_authoring/inline_editing/index.md)**: Used for in-place editing of rich text content directly on the rendered page.
-- **[Content Composer](../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Core Editor is the only rich text editor of Content Composer. Content Composer is available only in container deployments.
+- **[Content Composer](../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Core Editor is the only rich text editor of Content Composer.
 - **[Presentation Designer](../../../wcm_authoring/presentation_designer/index.md)**: Used by the **Rich text** element.
 
 Many of the features that are described in this topic are provided by plugins. The plugins and the configuration files are served to the editors by the Plugin Manifest Server. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md).
@@ -58,7 +58,7 @@ Core Editor supports the following editing features:
 | Line height | Adjusts the line spacing of selected text. |
 | Clear formatting | Removes all inline formatting from selected text. |
 | Fullscreen mode | Expands the editor to fill the entire viewport. Fullscreen mode is on by default in the WCM authoring portlet and in Content Composer, and off by default in Site Manager. An administrator can change it for each application. |
-| Image support | Keeps images in the content. Authors insert images with the WCM image picker of the `wcm-image` plugin. Image upload is not enabled. |
+| Image support | Keeps images in the content. Authors insert images with the WCM image picker of the `wcm-image` plugin. Image upload is off by default. For more information, refer to [image](plugins/feature_config.md#image). |
 
 ### Plugins
 
@@ -121,6 +121,7 @@ The limitations of Core Editor are described in the topic of the area that they 
 ???+ info "Related information"
     - [Configuring Core Editor](configuration.md)
     - [Configuring Core Editor for authoring applications](configuring_applications.md)
+    - [Adding behavior to Core Editor with featureConfig](plugins/feature_config.md)
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
     - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)

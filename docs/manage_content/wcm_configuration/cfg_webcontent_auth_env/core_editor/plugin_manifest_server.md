@@ -1,8 +1,10 @@
 # Understanding the Plugin Manifest Server
 
-The Plugin Manifest Server serves the plugins and the configuration files of Core Editor to the editors in the browser. It lists the files of one plugin directory on the server in a manifest. You can therefore add a plugin or change the settings of an editor by copying a file into the plugin directory, without rebuilding HCL Digital Experience (DX). On-premises, you do not restart DX after you add or change a plugin or configuration file. On containers, the Core pods restart when you apply new Helm values, and you restart them after you change the content of a ConfigMap.
+The Plugin Manifest Server serves the plugins and the configuration files of Core Editor to the editors in the browser. It lists the files of one plugin directory on the server in a manifest. You can therefore add a plugin or change the settings of an editor by mounting a file into the plugin directory, without rebuilding HCL Digital Experience (DX). On-premises, you do not restart DX after you add or change a plugin or configuration file. On containers, the Core pods restart when you apply new Helm values, and you restart them after you change the content of a ConfigMap.
 
-The Plugin Manifest Server is installed with HCL DX Core as the `CoreEditorPluginServer` application. In container deployments, the WebEngine also runs the Plugin Manifest Server. By default, its context root is `/wps/core-editor-plugins`, below the Portal context root.
+The Plugin Manifest Server is installed with HCL DX Core as the `CoreEditorPluginServer` application. In container deployments, the WebEngine also runs the Plugin Manifest Server. It is always installed and started. It does not depend on `core.editor.enabled` or on the Helm values for Core Editor.
+
+Its context root is `<context-root>/core-editor-plugins`, below the Portal context root. The Portal context root is `wps` by default, so the default context root is `/wps/core-editor-plugins`. If the Portal runs without a context root, the context root of the Plugin Manifest Server is `/core-editor-plugins`. The editors build the URL of the manifest from the WCM setting `wcm.portalcontextroot`, so the Plugin Manifest Server must stay below the Portal context root. When the context root of the Portal changes, the Plugin Manifest Server moves with it.
 
 !!! note
     The procedures in this topic are written for HCL DX Core, in container and on-premises deployments. For the WebEngine in a container deployment, use the Helm value `configuration.webEngine.customConfigMaps` instead of `configuration.core.customConfigMaps`, and read the logs of the WebEngine pod. For more information, refer to [Plugin directory](#plugin-directory) and [Plugin Manifest Server](logging_and_tracing.md#plugin-manifest-server).
@@ -12,17 +14,19 @@ The Plugin Manifest Server is installed with HCL DX Core as the `CoreEditorPlugi
 1. When an editor opens in the WCM authoring portlet, in Site Manager, in Content Composer, or in Presentation Designer, the browser requests the manifest from the Plugin Manifest Server.
 2. The manifest lists every plugin file and every configuration file that is available in the plugin directory, each with an integrity value.
 3. The browser loads the configuration file of the current editing context, if the manifest lists one. It then loads the plugin scripts. The browser checks each file against its integrity value and rejects a file that does not match.
-4. The editor calls each plugin that loaded and starts. If the manifest, the configuration file, or a plugin script failed to load, the result depends on `core.editor.plugins.on.load.failure`.
+4. The editor calls each plugin that loaded and starts. If the manifest, the configuration file, or a plugin script cannot be loaded, the editor does not start.
 
 A change to a file in the plugin directory is included in the next manifest. You do not need to restart the server. Reload the page that contains the editor to apply the change. Editors that are already open are not changed.
+
+A configuration file that is loaded but sets no configuration, and a plugin that throws an error when it is called, do not stop the editor. The editor starts without them.
 
 ## Endpoints
 
 | Method | Path | Description |
 |--------|------|-------------|
-| GET | `/wps/core-editor-plugins/v1/manifest` | Returns the manifest as JSON. |
-| GET | `/wps/core-editor-plugins/v1/assets/{fileName}` | Returns a plugin file, a translation file, or a configuration file. |
-| GET | `/wps/core-editor-plugins/login` | Redirects to `<portal context root>/myportal`, which shows the portal login page to a user who is not logged in. It is used when authentication is required. It is not covered by `core.editor.plugins.requireAuth`, but answers `404` when `core.editor.enabled` is `false`. |
+| GET | `<context-root>/core-editor-plugins/v1/manifest` | Returns the manifest as JSON. |
+| GET | `<context-root>/core-editor-plugins/v1/assets/{fileName}` | Returns a plugin file, a translation file, or a configuration file. |
+| GET | `<context-root>/core-editor-plugins/login` | Redirects to `<portal context root>/myportal`, which shows the portal login page to a user who is not logged in. It is used when authentication is required. It is not covered by `core.editor.plugins.requireAuth`. |
 
 ## Manifest
 
@@ -66,7 +70,6 @@ The plugins that you create and the configuration files are stored in the plugin
 - The `<context>` in the name of a configuration file, `core-editor-config-<context>.js`, can contain only lowercase letters, digits, and hyphens. A file with any other name is treated as a plugin.
 - Every `.js` file in the plugin directory is treated as a plugin, except the configuration files. Do not store other scripts in the directory.
 - Symbolic links are used only if they resolve to a location inside the plugin directory.
-- The server reads the files from the local file system. Each Core pod or node has its own plugin directory. If you copy files by hand, copy each file to every pod or node that serves the editor.
 - In container deployments, provide the files with a ConfigMap and the Helm value `configuration.core.customConfigMaps`. For the steps and the limits, refer to [Deploy the plugin](plugins/creating_plugins.md#deploying-the-plugin). A file that you copy into a running pod with `kubectl cp` is not kept when the pod is re-created.
 - If the value of `core.editor.plugins.root` is empty, not an absolute path, not a directory, not readable, or inside the application's own files, the server writes a warning to the log. Plugins that you create are then not available, but the plugins that are included with Core Editor still load.
 - If the plugin directory does not exist and is outside the application, the server creates it.
@@ -79,12 +82,10 @@ The following properties control the Plugin Manifest Server. They are custom pro
 
 | Property | Default | Description |
 |----------|---------|-------------|
-| `core.editor.enabled` | `true` | If `false`, the endpoints `/v1/manifest`, `/v1/assets/*`, and `/login` answer with a `404` error, and Core Editor is hidden. If it is `false` when DX is installed or a fix pack is applied, the Plugin Manifest Server is not installed or updated. For more information, refer to [Disabling Core Editor](configuration.md#disabling-core-editor). |
 | `core.editor.plugins.root` | `/opt/HCL/core-editor-plugins` | The absolute path of the plugin directory. |
 | `core.editor.plugins.requireAuth` | `false` | If `true`, a user must be logged in to the portal to request the manifest and the assets. Only the value `true` (not case-sensitive) switches authentication on. Any other value switches it off. |
-| `core.editor.plugins.on.load.failure` | `block` | Controls what happens when the manifest, a configuration file, or a plugin script cannot be loaded. For more information, refer to [When the Plugin Manifest Server is not available](#when-the-plugin-manifest-server-is-not-available). |
 
-For general instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md). In container deployments, `core.editor.enabled` also has the Helm value `incubator.configuration.coreEditor.enabled`. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor). There are no Helm values for `core.editor.plugins.root`, `core.editor.plugins.requireAuth`, and `core.editor.plugins.on.load.failure`. The values are read when the server starts, so restart the server after you change a property.
+For general instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md). There are no Helm values for `core.editor.plugins.root` and `core.editor.plugins.requireAuth`. The values are read when the server starts, so restart the server after you change a property.
 
 The following examples set `core.editor.plugins.requireAuth` to `true`, which requires authentication. To switch authentication off again, set the value to `false`.
 
@@ -123,26 +124,12 @@ The following examples set `core.editor.plugins.requireAuth` to `true`, which re
 - **File access:** The server serves only files with safe names, checks the path of each file, and rejects a path that leaves the plugin directory.
 - **Content security policy:** All files come from the same origin as the portal. The browser reads the manifest and each file with an `XMLHttpRequest` and then loads the scripts with `script` elements. A policy therefore needs `script-src 'self'` and, if it sets `connect-src`, `connect-src 'self'`. If your policy uses nonces, the loader uses the nonce of the script element that loaded it.
 
-## When the Plugin Manifest Server is not available
-
-The value of `core.editor.plugins.on.load.failure` determines what the WCM authoring portlet and Site Manager do when a required resource cannot be loaded:
-
-- `block` (default): Core Editor does not start. The editor area shows an error message and a **Retry** button.
-- `degrade`: Core Editor starts without the plugins that are not available. A warning is written to the browser console.
-
-If the Plugin Manifest Server is not installed or is not running and the value is `block`, Core Editor cannot be used until you set the value to `degrade` or set `core.editor.enabled` to `false`.
-
-!!! note
-    Content Composer ignores `core.editor.plugins.on.load.failure` and does not read `core.editor.enabled`. If the manifest, the configuration file, or a plugin cannot be loaded, Content Composer does not start the editor and shows an error message. When `core.editor.enabled` is `false`, the Plugin Manifest Server answers with `404`, so Content Composer cannot load the manifest.
-
-A configuration file that is loaded but sets no configuration, and a plugin that throws an error when it is called, are not treated as load failures. The editor starts without them.
-
 ## Checking the Plugin Manifest Server
 
-1. Open `https://<host>/wps/core-editor-plugins/v1/manifest` in a browser, or run the following command:
+1. Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest` in a browser, or run the following command. Replace `<context-root>` with the context root of the Portal, `wps` by default. If the Portal runs without a context root, use `https://<host>/core-editor-plugins/v1/manifest`.
 
     ```bash
-    curl -i 'https://<host>/wps/core-editor-plugins/v1/manifest'
+    curl -i 'https://<host>/<context-root>/core-editor-plugins/v1/manifest'
     ```
 
 2. Check the response:
@@ -150,7 +137,7 @@ A configuration file that is loaded but sets no configuration, and a plugin that
     - The HTTP status is `200`. The response contains the fields `version`, `generated`, `plugins`, and `configFiles`, and the headers `ETag` and `Last-Modified`. A browser can receive `304 Not Modified` when it revalidates a cached response.
     - If you did not add a plugin, `plugins` contains only `core-rte-plugins.js`. Configuration files appear in `configFiles`.
     - Each listed `url` returns `200`.
-    - A `404` without a JSON body, which is an error page of the application server, means that `core.editor.enabled` is `false` or that the Plugin Manifest Server is not installed. On-premises, also check that the `CoreEditorPluginServer` application is started. A `404` with a JSON body that has the `code` `NOT_FOUND` or `ASSET_NOT_FOUND` comes from the Plugin Manifest Server and means that the endpoint or the file does not exist.
+    - A `404` without a JSON body, which is an error page of the application server, means that the Plugin Manifest Server is not installed, that the `CoreEditorPluginServer` application is not started, or that the context root in the URL is not the context root of the Plugin Manifest Server. A `404` with a JSON body that has the `code` `NOT_FOUND` or `ASSET_NOT_FOUND` comes from the Plugin Manifest Server and means that the endpoint or the file does not exist.
 
 For the log messages and the trace strings of the Plugin Manifest Server, and for problems in the browser, refer to [Logging and tracing for Core Editor](logging_and_tracing.md#plugin-manifest-server).
 
