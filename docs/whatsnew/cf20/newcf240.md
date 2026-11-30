@@ -7,6 +7,7 @@ The following features and updates are available to customers installing HCL Dig
 - Blueprint updates
 - My HCLSoftware delivery portal
 - New How-to articles now available
+- New streamlined upgrade process
 
 **Digital Experience 8.5 and 9.0 Versions**
 
@@ -63,6 +64,14 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "On-Premises"
     A new batch of How-to articles has been migrated from the knowledge base to the HCL DX Help Center. For more information, refer to the [New and migrated articles](../../guide_me/howto/whatsnew.md#cf240) section.
+
+### New streamlined upgrade process
+
+=== "Containers"
+    Starting with Cumulative Fix 240 (CF240), HCL Digital Experience (DX) introduces an improved, streamlined upgrade process for both traditional and containerized deployments. Refer to the [Applying a Combined Cumulative Fix](../../deployment/install/traditional/cf_install/index.md) section for more information.
+
+=== "On-Premises"
+    Starting with Cumulative Fix 240 (CF240), HCL Digital Experience (DX) introduces an improved, streamlined upgrade process for both traditional and containerized deployments. Refer to the [Applying a Combined Cumulative Fix](../../deployment/install/traditional/cf_install/index.md) section for more information.
 
 ## Digital Experience 8.5 and 9.0 Versions
 
