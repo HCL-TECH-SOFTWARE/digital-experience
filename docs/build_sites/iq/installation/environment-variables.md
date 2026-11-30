@@ -1,15 +1,16 @@
-# IQ environment variables
+# DX IQ environment variables
 
-This page lists the environment variables available for the IQ Integrator and DX MCP Server. Most variables are set through the `hcl-dx-iq` Helm chart values. Variables that have no corresponding Helm key must be injected directly using `environment.pod.integrator` or `environment.pod.mcpServer` in your values file.
+This page lists the environment variables available for the HCL Digital Experience (DX) IQ Integrator and DX MCP Server. Most variables are set through the `hcl-dx-iq` Helm chart values. Variables that have no corresponding Helm key must be injected directly using `environment.pod.integrator` or `environment.pod.mcpServer` in your values file.
 
-## IQ Integrator
+## DX IQ Integrator
 
 ### LiteLLM
 
 | Environment variable | Helm values key | Type | Default | Description | Accepted values |
 |----------------------|-----------------|------|---------|-------------|-----------------|
-| `LITELLM_API_KEY` | `iq-litellm-api-secret` | String | — | Specifies the static LiteLLM API key set through a Kubernetes secret. When you set this key, the system bypasses the deployment key flow entirely. This variable is mutually exclusive with `IQ_DEPLOYMENT_KEY`. | Any valid LiteLLM virtual key |
+| `LITELLM_API_KEY` | `iq-litellm-api-secret` | String | — | Specifies the static LiteLLM API key set through a Kubernetes secret. | Any valid LiteLLM virtual key |
 | `LITELLM_URL` | `configuration.litellm.liteLlmUrl` | String | — | Specifies the base URL of the LiteLLM Gateway Proxy. | A valid HTTPS URL (for example, `https://litellm.example.com`) |
+| `LITELLM_BASE_URL` | `environment.pod.integrator` | String | — | Workaround for a known issue where the dynamic hot-reload code path reads `LITELLM_BASE_URL` directly from the environment instead of `LITELLM_URL`. Set this to the same value as `configuration.litellm.liteLlmUrl`. | Same value as `LITELLM_URL` (for example, `https://litellm.example.com`) |
 | `LLM_MAX_TOKENS` | `environment.pod.integrator` | Integer | — | Specifies the maximum number of tokens for LLM completion responses. You must override the default value based on the token limits of your LLM model to prevent errors from models that enforce strict token limits. | Any positive integer within the model's supported range (for example, `16384`, `8192`, `4096`) |
 | `LLM_TEMPERATURE` | `environment.pod.integrator` | Float | — | Specifies the temperature parameter for LLM response generation, controlling randomness and determinism. You must override the default value based on the constraints of your LLM model as some models require specific temperature values. | Any float value within the model's supported range (for example, `0.7`, `1`, `0`) |
 
@@ -24,15 +25,16 @@ This page lists the environment variables available for the IQ Integrator and DX
 
 ### MCP Server connectivity
 
-| Environment variable | Helm values key | Type | Default | Description | Accepted values |
-|----------------------|-----------------|------|---------|-------------|-----------------|
-| `MCP_SERVER_LIST` | `environment.pod.integrator` | String | `http://dx-ai-mcp-server:3000` | Specifies a comma-separated list of MCP Server URLs that the Integrator polls for available tools on startup and during the watchdog interval. This list must reflect your actual IQ Helm release name. | One or more valid internal Kubernetes service URLs separated by commas (for example, `http://dx-iq-mcp-server:3000`) |
+The `hcl-dx-iq` Helm chart configures the Integrator to connect to the MCP Server deployed by the same release. The chart sets the address automatically from the release name.
+
+!!!note
+    Do not set `MCP_SERVER_LIST` in `environment.pod.integrator`. It has no effect because the chart-provided value takes precedence, and custom MCP Server lists are not supported. For more information, refer to [DX IQ limitations](../limitations.md#deployment).
 
 ### Database
 
 | Environment variable | Helm values key | Type | Default | Description | Accepted values |
 |----------------------|-----------------|------|---------|-------------|-----------------|
-| `DB_ENABLED` | `configuration.database.enabled` | Boolean | `false` | Enables PostgreSQL persistence for sessions and deployment key tokens. When set to `false`, the system stores sessions in memory, which clear on pod restart." | `true`, `false` |
+| `DB_ENABLED` | `configuration.database.enabled` | Boolean | `false` | Enables PostgreSQL persistence for sessions. When set to `false`, the system stores sessions in memory, which clear on pod restart. | `true`, `false` |
 | `DB_HOST` | `configuration.database.dbHost` | String | — | Specifies the hostname of the PostgreSQL database server. | Any valid hostname or IP address |
 | `DB_PORT` | `configuration.database.dbPort` | Integer | `5432` | Specifies the port of the PostgreSQL database server. | Any valid port number |
 | `DB_NAME` | `configuration.database.dbName` | String | `iqdb` | Specifies the name of the PostgreSQL database. | Any valid PostgreSQL database name |
@@ -78,7 +80,7 @@ This page lists the environment variables available for the IQ Integrator and DX
 
 ???+ info "Related information"
     - [Deploying LiteLLM](deploy-litellm.md)
-    - [Deploying IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
+    - [Deploying DX IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
     - [Configuring the MCP Server](configuring-mcp.md)
     - [Preparing the database](prepare-database.md)
     - [Preparing LiteLLM access](prepare-litellm-access.md)
