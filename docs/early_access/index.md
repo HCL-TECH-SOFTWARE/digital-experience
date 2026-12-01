@@ -36,12 +36,7 @@ To get started, go to the [Early Access Program Milestone 1](eap_milestone_1.md)
 
 ## HCL DX Early Access Q&A Forum
 
-Share your feedback and questions about new components and features in the [HCL DX Early Access Q&A forum](https://support.hcltechsw.com/community?id=community_forum&sys_id=2ef7245c1b97f990534c4159cc4bcbf3){target="_blank"}. You can connect directly with HCL DX product, engineering, support, and services leads on topics such as:
-
-- Installation and configuration
-- Performance
-- Usability
-- Related evaluation topics
+Share your feedback and questions about new components and features in the [HCL DX Early Access Q&A forum](https://support.hcltechsw.com/community?id=community_forum&sys_id=2ef7245c1b97f990534c4159cc4bcbf3){target="_blank"}. You can connect directly with HCL DX product, engineering, support, and services leads on installation and configuration, performance, usability, and related evaluation topics.
 
 !!!note
     The HCL DX and DX Compose Early Access components are provided for  evaluation in non-production environments and are not supported through HCL Support processes. Post questions and feedback in the [HCL DX Early Access Q&A Forum](https://support.hcltechsw.com/community?id=community_forum&sys_id=2ef7245c1b97f990534c4159cc4bcbf3){target="_blank"}. 
