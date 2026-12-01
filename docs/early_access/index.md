@@ -4,7 +4,7 @@
 
 Welcome to the HCL Digital Experience (DX) Early Access Program.
 
-Test and review new components for [HCL DX 9.5](../get_started/product_overview/index.md) before general release. The HCL DX Early Access Program gives you a preview of upcoming features and a platform to test and share feedback.
+Test and review new components for [HCL DX 9.5](../get_started/product_overview/index.md) before general release. The HCL DX Early Access Program provides the ability to preview upcoming features, test and share constructive feedback to help shape feature and component releases.
 
 !!!note
     - The HCL DX team will announce new DX components or services available for non-production and non-warranty evaluation in this section as they are made available in the future.
@@ -50,4 +50,4 @@ This topic provides a sample application that you can test with Open Liberty por
 -   **[Suggested areas for evaluation](evaluation_eap.md)**   
 This topic lists down possible questions when testing the Open Liberty Portlet container with your application.-->
 
-*Copyright HCL Technologies Limited, 2024. All rights reserved.*
+*Copyright HCL Technologies Limited, 2026. All rights reserved.*
