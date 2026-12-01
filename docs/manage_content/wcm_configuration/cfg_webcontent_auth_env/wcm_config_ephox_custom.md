@@ -1,10 +1,10 @@
-# Configuring the Enhanced rich text editor
+# Configuring the Enhanced Rich Text Editor
 
-This topic explains the different enhanced rich text editor configuration options using the TinyMCE editor for HCL Web Content Manager (WCM).
+This topic explains the different Enhanced Rich Text Editor configuration options using the TinyMCE editor for HCL Web Content Manager (WCM).
 
 ## Prerequisite
 
-The TinyMCE editor requires a minimum supported Java level of 1.8. If you are unable to move to Java 8, it is recommended that you use the out-of-the-box, default CKEditor provided with HCL Digital Experience (DX).
+The Enhanced Rich Text Editor requires Java 8 or later.
 
 ## Using the TinyMCE editor in the WCM authoring portlet
 
@@ -15,11 +15,8 @@ Before you can use TinyMCE in WCM, you need to add the following custom property
 Follow these steps to start using TinyMCE in the authoring porlet:
 
 1. In the authoring portlet page, go to **Preferences > Edit Shared Settings**.
-
 2. Open the **Editor Options** menu.
-
-3. Click the **Select the rich text editor to use in rich text fields** dropdown menu and choose **Enhanced Editor**. 
-
+3. Click the **Select the rich text editor to use in rich text fields** dropdown menu and choose **Enhanced Editor**.
 4. Click **OK**.
 
 After configuring your authoring portlet to use TinyMCE, you can create a new piece of content with rich text using the TinyMCE Editor.
