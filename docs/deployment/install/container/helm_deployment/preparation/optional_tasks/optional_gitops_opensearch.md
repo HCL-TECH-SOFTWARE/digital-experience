@@ -1,12 +1,12 @@
 # Deploying OpenSearch using GitOps
 
-This topic describes how to deploy OpenSearch by using GitOps.
+This topic describes how to deploy OpenSearch and Search Middleware by using GitOps. The `hcl-dx-search` Helm chart deploys both components. GitOps controllers render the chart offline, so you create the required Secrets and set the Helm values explicitly.
 
 ## Prerequisite
 
 Ensure that HCL Digital Experience (DX) is running and healthy in the target namespace. For more information about the GitOps background, prerequisites, and required Helm values, refer to [Deploying DX using GitOps](../../gitops_dx_deployment.md).
 
-## Required Secrets for OpenSearch
+## Secret requirements
 
 The following table lists the Secrets that the `hcl-dx-search` chart expects when `global.disableHelmLookupFunctions` is `true`. In the table, `<release>` is the OpenSearch Helm release name (for example, `dx-search`).
 
@@ -14,7 +14,7 @@ The following table lists the Secrets that the `hcl-dx-search` chart expects whe
 |:-----|:-----|:-----|:-----|:-----|
 | `<release>-search-middleware-admin` | `Opaque` | - `username`: Search administrator username <br> - `password`: Search administrator password | `applications.searchMiddleware` is `true`. | If Search Middleware mounts the certificates, the Secret also contains `admin.pem`, `admin-key.pem`, and `root-ca.pem`. |
 | `<release>-search-middleware-push-admin` | `Opaque` | - `username`: Content push and indexing administrator username <br> - `password`: Content push and indexing administrator password | `applications.searchMiddleware` is `true`. | If Search Middleware mounts the certificates, the Secret also contains `admin.pem`, `admin-key.pem`, and `root-ca.pem`. |
-| `search-admin-cert` | `Opaque` | - `admin.pem`: Administrator certificate <br> - `admin-key.pem`: Administrator private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | This is the default name. To use a different name, set `security.openSearch.adminCertSecret`. GitOps mode skips certificate generation, so create this Secret externally. |
+| `search-admin-cert` | `Opaque` | - `admin.pem`: Administrator certificate <br> - `admin-key.pem`: Administrator private key <br> - `root-ca.pem`: Certificate authority (CA) certificate | `applications.openSearch` is `true`. | This is the default name. To use a different name, set `security.openSearch.adminCertSecret`. GitOps mode skips certificate generation, so create this Secret externally. |
 | `search-node-cert` | `Opaque` | - `node.pem`: Node certificate <br> - `node-key.pem`: Node private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | This is the default name. To use a different name, set `security.openSearch.nodeCertSecret`. GitOps mode skips certificate generation, so create this Secret externally. |
 | `search-client-cert` | `Opaque` | - `client.pem`: Client certificate <br> - `client-key.pem`: Client private key <br> - `root-ca.pem`: CA certificate | `applications.openSearch` is `true`. | This is the default name. To use a different name, set `security.openSearch.clientCertSecret`. GitOps mode skips certificate generation, so create this Secret externally. |
 
@@ -31,38 +31,38 @@ To create the required Secrets in your target namespace, complete the following 
 
     The certificate subjects must match your `configuration.openSearch.security.adminDN` setting.
 
-2. Create the OpenSearch TLS certificate Secrets:
+2. Create the OpenSearch Transport Layer Security (TLS) certificate Secrets:
 
     ```bash
-    kubectl create secret generic search-admin-cert -n <namespace-name> \
+    kubectl create secret generic search-admin-cert -n <namespace> \
       --from-file=admin.pem=/path/to/admin.crt \
       --from-file=admin-key.pem=/path/to/admin.key \
       --from-file=root-ca.pem=/path/to/ca.crt
 
-    kubectl create secret generic search-node-cert -n <namespace-name> \
+    kubectl create secret generic search-node-cert -n <namespace> \
       --from-file=node.pem=/path/to/node.crt \
       --from-file=node-key.pem=/path/to/node.key \
       --from-file=root-ca.pem=/path/to/ca.crt
 
-    kubectl create secret generic search-client-cert -n <namespace-name> \
+    kubectl create secret generic search-client-cert -n <namespace> \
       --from-file=client.pem=/path/to/client.crt \
       --from-file=client-key.pem=/path/to/client.key \
       --from-file=root-ca.pem=/path/to/ca.crt
     ```
 
-    `<namespace-name>`: The namespace where DX and OpenSearch are deployed.
+    `<namespace>`: The namespace where DX and OpenSearch are deployed.
 
 3. Create the Search Middleware credential Secrets:
 
     ```bash
-    kubectl create secret generic dx-search-search-middleware-admin -n <namespace-name> \
+    kubectl create secret generic dx-search-search-middleware-admin -n <namespace> \
       --from-file=admin.pem=/path/to/admin.crt \
       --from-file=admin-key.pem=/path/to/admin.key \
       --from-file=root-ca.pem=/path/to/ca.crt \
       --from-literal=username='<search-admin-user>' \
       --from-literal=password='<search-admin-password>'
 
-    kubectl create secret generic dx-search-search-middleware-push-admin -n <namespace-name> \
+    kubectl create secret generic dx-search-search-middleware-push-admin -n <namespace> \
       --from-file=admin.pem=/path/to/admin.crt \
       --from-file=admin-key.pem=/path/to/admin.key \
       --from-file=root-ca.pem=/path/to/ca.crt \
@@ -79,7 +79,7 @@ To create the required Secrets in your target namespace, complete the following 
 
     ```bash
     kubectl get secret search-admin-cert search-node-cert search-client-cert \
-      dx-search-search-middleware-admin dx-search-search-middleware-push-admin -n <namespace-name> \
+      dx-search-search-middleware-admin dx-search-search-middleware-push-admin -n <namespace> \
       -o custom-columns=NAME:.metadata.name,TYPE:.type
     ```
 
@@ -99,7 +99,7 @@ Deploy OpenSearch as a separate Argo CD `Application`.
       project: default
       destination:
         server: https://kubernetes.default.svc
-        namespace: <namespace-name>
+        namespace: <namespace>
       syncPolicy:
         syncOptions:
           - CreateNamespace=true
@@ -142,16 +142,16 @@ Deploy OpenSearch as a separate Argo CD `Application`.
                   haproxyProtocol: https
                   dxDeploymentName: "dx-deployment"
                   digitalAssetManagement:
-                    aclLookupHost: "<acl-lookup-host>"
+                    aclLookupHost: "http://dx-deployment-core:10039"
                     enabled: true
                   wcm:
-                    aclLookupHost: "<acl-lookup-host>"
+                    aclLookupHost: "http://dx-deployment-core:10039"
                     enabled: true
                   jcr:
-                    aclLookupHost: "<acl-lookup-host>"
+                    aclLookupHost: "http://dx-deployment-core:10039"
                     enabled: true
                   portal:
-                    aclLookupHost: "<acl-lookup-host>"
+                    aclLookupHost: "http://dx-deployment-core:10039"
                     enabled: true
             volumes:
               openSearchManager:
@@ -161,7 +161,7 @@ Deploy OpenSearch as a separate Argo CD `Application`.
                   storageClassName: "<your-storage-class>"
     ```
 
-    - `<namespace-name>`: The namespace where DX and OpenSearch are deployed.
+    - `<namespace>`: The namespace where DX and OpenSearch are deployed.
     - `<your-git-repo-or-helm-registry-url>`: The URL of the Git repository or Helm registry that hosts the charts.
     - `<your-chart-branch-or-version>`: The chart branch or version to deploy.
     - `<your-container-registry>`: The container registry that hosts the OpenSearch images.
@@ -172,7 +172,6 @@ Deploy OpenSearch as a separate Argo CD `Application`.
     - `<search-middleware-image-tag>`: The tag of the Search Middleware image.
     - `<file-processor-image-tag>`: The tag of the File Processor image.
     - `<your-dx-hostname>`: The hostname that users use to access DX.
-    - `<acl-lookup-host>`: The value for `aclLookupHost`. Use `http://dx-deployment-core:10039` for DX Core or `http://dx-deployment-web-engine:9080` for DX WebEngine.
     - `<your-storage-class>`: The storage class for the OpenSearch Manager data volume.
 
 2. Apply the `Application` manifest to the `argocd` namespace:
@@ -186,6 +185,6 @@ Deploy OpenSearch as a separate Argo CD `Application`.
 4. After the application shows **Synced** and **Healthy**, confirm that all OpenSearch pods are running and that Search Middleware is connected to OpenSearch Manager:
 
     ```bash
-    kubectl get pods -n <namespace-name> -l app=dx-search
-    kubectl logs -n <namespace-name> -l app=dx-search,component=search-middleware -f | grep -i "connected\|listening"
+    kubectl get pods -n <namespace> -l app=dx-search
+    kubectl logs -n <namespace> -l app=dx-search,component=search-middleware -f | grep -i "connected\|listening"
     ```

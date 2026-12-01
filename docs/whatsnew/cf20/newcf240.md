@@ -84,7 +84,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Deploying DX and OpenSearch using GitOps
 
 === "Containers"
-    You can now deploy HCL DX and OpenSearch by using GitOps controllers that render Helm charts offline, such as Argo CD. The `hcl-dx-deployment` and `hcl-dx-search` Helm charts provide the `global.disableHelmLookupFunctions` flag to support this deployment method. For more information, refer to [Deploying DX using GitOps](../../deployment/install/container/helm_deployment/gitops_dx_deployment.md) and [Deploying OpenSearch using GitOps](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_gitops_opensearch.md).
+    The `hcl-dx-deployment` and `hcl-dx-search` Helm charts now support offline rendering with the `global.disableHelmLookupFunctions` flag, so you can deploy HCL DX and OpenSearch by using GitOps controllers such as Argo CD. For more information, refer to [Deploying DX using GitOps](../../deployment/install/container/helm_deployment/gitops_dx_deployment.md) and [Deploying OpenSearch using GitOps](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_gitops_opensearch.md).
 
 ### Helm values updates
 
