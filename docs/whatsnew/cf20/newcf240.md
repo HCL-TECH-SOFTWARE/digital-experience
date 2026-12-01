@@ -15,6 +15,7 @@ The following features and updates are available to customers installing HCL Dig
 
 **Digital Experience 9.5 Container Version**
 
+- Deploying DX and OpenSearch using GitOps
 - Helm values updates
 - WAS, JDK, UBI, and iFix versions
 
@@ -79,6 +80,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     In CF219, a feature was introduced where [DX version 9.5 is automatically applied](../../deployment/install/traditional/cf_install/index.md) to an 8.5 or 9.0 installation if the configuration setting `install_95=true` is set. Note that a later CF might apply 9.5 by default unless you set `install_95=false`. This statement is not a guarantee of future releases or their features.
 
 ## Digital Experience 9.5 Container Version
+
+### Deploying DX and OpenSearch using GitOps
+
+=== "Containers"
+    The `hcl-dx-deployment` and `hcl-dx-search` Helm charts now support offline rendering with the `global.disableHelmLookupFunctions` flag, so you can deploy HCL DX and OpenSearch by using GitOps controllers such as Argo CD. For more information, refer to [Deploying DX using GitOps](../../deployment/install/container/helm_deployment/gitops_dx_deployment.md) and [Deploying OpenSearch using GitOps](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_gitops_opensearch.md).
 
 ### Helm values updates
 
