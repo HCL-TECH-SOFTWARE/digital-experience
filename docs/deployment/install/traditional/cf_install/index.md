@@ -14,10 +14,12 @@ HCL provides the three most recent CFs for download on the [My HCLSoftware (MHS)
 
 Starting with CF240, `applyCF` skips the ConfigEngine tasks for components that have not changed. Applications, portlets, and pages that are unchanged are not redeployed, which shortens the upgrade runtime and reduces the number of tasks that can fail. Previously, `applyCF` ran the ConfigEngine consolidated tasks for all components, including legacy components introduced in DX 8.5 and later.
 
-Selective execution is enabled automatically when you upgrade from CF239 or later. You do not need to change your upgrade commands or packaging.
+- In upgrades from CF239 or later, selective execution is enabled automatically, and your upgrade commands and packaging do not change. For example, when you upgrade from CF239 to CF241, `applyCF` reconfigures the components that changed in CF240 and CF241.
+- In container deployments, `applyCF` runs automatically when the pods restart after a `helm upgrade` to a new CF, and the same selective execution applies.
+- In the `ConfigTrace.log` file, `applyCF` lists the components that it skipped.
 
 !!!note "Upgrading from earlier fix levels"
-    If your environment is at a fix level earlier than CF239, the upgrade runs the ConfigEngine tasks for all components. Selective execution applies to later upgrades.
+    If your environment is at a fix level earlier than CF239, the upgrade runs the ConfigEngine tasks for all components.
 
 ## About version 9.5 CFs
 

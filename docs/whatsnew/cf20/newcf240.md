@@ -68,10 +68,10 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Selective ConfigEngine execution in `applyCF`
 
 === "Containers"
-    When you apply a Cumulative Fix (CF), the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
+    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
 
 === "On-Premises"
-    When you apply a Cumulative Fix (CF), the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
+    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
 
 ## Digital Experience 8.5 and 9.0 Versions
 
