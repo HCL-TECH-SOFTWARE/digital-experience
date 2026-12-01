@@ -19,8 +19,8 @@ The following features and updates are available to customers installing HCL Dig
 
 **Digital Experience 9.5 Container Version**
 
-- Helm values updates
 - DX IQ assistant now available
+- Helm values updates
 - OpenTelemetry Integration now available
 - WAS, JDK, UBI, iFix, and OS support versions
 
@@ -106,11 +106,6 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 ## Digital Experience 9.5 Container Version
 
-### Helm values updates
-
-=== "Containers"
-    Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf236).
-
 ### DX IQ assistant now available
 
 === "Containers"
@@ -122,6 +117,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     - **In Site Templates pages:** Select the **Open IQ chat** floating sparkle button to open the compact view chat window.
 
     For more information, refer to the [DX IQ documentation](../../build_sites/iq/index.md).
+
+### Helm values updates
+
+=== "Containers"
+    Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf236).
 
 ### OpenTelemetry Integration now available
 
