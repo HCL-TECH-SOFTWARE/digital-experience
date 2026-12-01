@@ -102,7 +102,6 @@ You can use the following values to specify version control settings:
 
     Disable version control for an item type.
 
-
 If a version control strategy is not defined for an item type, then the version control strategy that is specified in by the `versioningStrategy.Default` property is used.
 
 ## Limiting versioning by setting the number of active versions
@@ -249,7 +248,7 @@ The `authoring.defaultRichTextEditor` property controls which rich text editor i
 | `CoreEditor` | Uses the Core Editor as the default. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor as the default. |
 
-If this property is not set, the platform default, TinyMCE, is used. If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Core Editor](core_editor/configuration.md).
+If you do not set this property, DX uses the default editor (TinyMCE). If this property is set to `CoreEditor` but `core.editor.enabled` is `false`, DX falls back to TinyMCE. For more information, refer to [Core Editor](core_editor/configuration.md).
 
 ## Default css styles for in-place editable fields
 
