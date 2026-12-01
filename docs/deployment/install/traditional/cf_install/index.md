@@ -10,20 +10,14 @@ Refer to [Installing the HCL Digital Experience software](../../../../deployment
 
 HCL provides the three most recent CFs for download on the [My HCLSoftware (MHS) portal](https://my.hcltechsw.com/){target="_blank"}. For more information, refer to the [MHS portal KB article](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0120373){target="_blank"} and the [CF availability policy](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0124296){target="_blank"}.
 
-## Streamlined Upgrade Process: Selective Component Reconfiguration
+## Selective ConfigEngine execution
 
-Starting with Cumulative Fix 240 (CF240), HCL Digital Experience (DX) introduces an improved, streamlined upgrade process for both traditional and containerized deployments.
+Starting with CF240, `applyCF` skips the ConfigEngine tasks for components that have not changed. Applications, portlets, and pages that are unchanged are not redeployed, which shortens the upgrade runtime and reduces the number of tasks that can fail. Previously, `applyCF` ran the ConfigEngine consolidated tasks for all components, including legacy components introduced in DX 8.5 and later.
 
-Previously, applying a Cumulative Fix (applyCF) reconfigured all product components - including legacy components introduced since DX 8.5 that may not have changed - resulting in longer maintenance windows and a higher risk of unnecessary task failures. With this update, the upgrade process automatically identifies and reconfigures only the specific components that have changed since your current installed fix level, which leads to
+Selective execution is enabled automatically when you upgrade from CF239 or later. You do not need to change your upgrade commands or packaging.
 
-- Faster Upgrades: By skipping redeployment of unchanged applications, portlets, and pages, overall deployment and maintenance times are significantly reduced.
-
-- Lower Failure Risk: Eliminating unnecessary reconfiguration tasks minimizes the chance of an unrelated component interrupting your upgrade.
-
-- Seamless Experience: Selective reconfiguration is enabled automatically when upgrading from an environment currently at CF239 or higher. No changes to your standard upgrade commands or packaging workflows are required.
-
->**Legacy Upgrade Compatibility** </br>
->    Upgrading from releases prior to CF239: If your current environment is on a fix level earlier than CF239, the upgrade will automatically run in legacy compatibility mode (performing a full reconfiguration) before selective reconfiguration takes effect on subsequent updates.
+!!!note "Upgrading from earlier fix levels"
+    If your environment is at a fix level earlier than CF239, the upgrade runs the ConfigEngine tasks for all components. Selective execution applies to later upgrades.
 
 ## About version 9.5 CFs
 
@@ -40,14 +34,14 @@ To opt in and install DX v9.5, refer to the following instructions:
 
     Add the following two parameters to the `<profile_root>/ConfigEngine/properties/wkplc.properties` file.
 
-    ```
+    ```properties
     config.wizard.profile.name=<config_wizard_administrator_name>
     config.wizard.profile.password=<config_wizard_administrator_password>
     ```
 
     Alternatively, you can add these parameters to the command line when running `applyCF` using the `-D` format.
 
-    ```
+    ```text
     -Dconfig.wizard.profile.name=<config_wizard_administrator_name>
     -Dconfig.wizard.profile.password=<config_wizard_administrator_password>
     ```
