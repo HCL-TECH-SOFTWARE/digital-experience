@@ -99,14 +99,18 @@ The following table lists the Secrets that the `hcl-dx-deployment` chart expects
 
     The command encodes each value once with `base64` before it passes the value to `--from-literal`. Kubernetes then encodes it a second time in `data`.
 
-!!! note
-    The TLS Secret (`dx-tls-cert` by default, or the value of `networking.tlsCertSecret`) is not created by the Helm chart and is not affected by `global.disableHelmLookupFunctions`. If HAProxy SSL is enabled (`networking.haproxy.ssl` is `true`) or your Ingress resource references the Secret in `spec.tls[].secretName`, ensure it exists in `<namespace>`:
+- To create the TLS Secret, which HAProxy and Ingress require:
 
     ```bash
     kubectl create secret tls dx-tls-cert -n <namespace> \
       --cert=/path/to/tls.crt \
       --key=/path/to/tls.key
     ```
+
+    !!!note
+        The Helm chart does not create this Secret, and `global.disableHelmLookupFunctions` does not affect it.
+
+    Create this Secret when HAProxy Secure Sockets Layer (SSL) is enabled (`networking.haproxy.ssl` is `true`) or when your Ingress resource lists it in `spec.tls[].secretName`. The default name is `dx-tls-cert`. To use a different name, set `networking.tlsCertSecret`.
 
 Repeat the `kubectl create secret` command for each applicable Secret in the [Secret requirements](#secret-requirements) table.
 
