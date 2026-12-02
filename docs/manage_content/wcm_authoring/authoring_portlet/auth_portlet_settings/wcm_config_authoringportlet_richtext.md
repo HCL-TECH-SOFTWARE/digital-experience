@@ -14,7 +14,7 @@ You can configure HCL Web Content Manager (WCM) to use different editors for ric
 
 - **Core Editor**
 
-    Select this option to use the Core Editor. If Core Editor is not available or is disabled, the **Default** rich text editor is used. For more information, refer to [Configuring Core Editor](../../../wcm_configuration/cfg_webcontent_auth_env/wcm_config_core_editor.md).
+    Select this option to use the Core Editor. If Core Editor is not available or is disabled, the **Default** rich text editor is used. For more information, refer to [Configuring Core Editor](../../../wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_core_editor.md).
 
 - **Custom**
 
