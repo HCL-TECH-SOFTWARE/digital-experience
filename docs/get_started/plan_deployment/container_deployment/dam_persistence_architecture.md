@@ -1,6 +1,6 @@
 # Digital Asset Management persistence
 
-This topic describes the components of the Digital Asset Management (DAM) persistence. The updated DAM persistence feature is available with HCL Digital Experience (DX) 9.5 Container Update CF198 and later.
+This topic describes the components of the [Digital Asset Management (DAM)](../../../manage_content/digital_assets/index.md) persistence. The updated DAM persistence feature is available with HCL Digital Experience (DX) 9.5 Container Update CF198 and later.
 
 ![Digital Asset Management persistence component architecture](../../../images/dam_persistence_components.png "DAM persistence components")
 
@@ -8,7 +8,7 @@ This topic describes the components of the Digital Asset Management (DAM) persis
 
 ## `persistence-node`
 
-The `persistence-node` provides the database functions for HCL Digital Asset Management [HCL Digital Asset Management](../../../manage_content/digital_assets/index.md). The `persistence-node` is a DX [Red Hat Universal Base Image \(UBI\)](https://www.redhat.com/en/blog/introducing-red-hat-universal-base-image) container image installed with PostgreSQL and the Replication Manager Service. The [`repmgr`](https://repmgr.org/) is an open-source tool suite for managing replication and failover in a cluster of PostgreSQL servers. The `repmgr` enhances the built-in hot-standby capabilities of PostgreSQL with tools to set up standby servers, monitor replication, and perform administrative tasks, such as failover or manual switchover operations.
+The `persistence-node` provides the database functions for DAM. The `persistence-node` is a DX [Red Hat Universal Base Image \(UBI\)](https://www.redhat.com/en/blog/introducing-red-hat-universal-base-image) container image installed with PostgreSQL and the Replication Manager Service. The [`repmgr`](https://repmgr.org/) is an open-source tool suite for managing replication and failover in a cluster of PostgreSQL servers. The `repmgr` enhances the built-in hot-standby capabilities of PostgreSQL with tools to set up standby servers, monitor replication, and perform administrative tasks, such as failover or manual switchover operations.
 
 In case of PostgreSQL master server failure, the `repmgr` service switches the server role from primary to standby.
 
@@ -49,6 +49,9 @@ Starting CF240, the `persistence-node` image contains only PostgreSQL 16 and Rep
 
 The persistence volume mount remains unchanged for compatibility with existing deployments.
 
+!!! note
+    An external DAM database can run a different PostgreSQL version. For more information, refer to [Supported PostgreSQL versions](../../../manage_content/digital_assets/configuration/external_dam_database.md#supported-postgresql-versions).
+
 ### Upgrading to CF240 from CF219 or earlier
 
 !!! note
@@ -75,7 +78,7 @@ If the upgrade fails, roll back to the previous CF version and contact [HCL Soft
 
 ## `persistence-connection-pool`
 
-The `persistence-connection-pool` container runs the [Pg-pool](https://www.pgpool.net/mediawiki/index.php/Main_Page) service. Pg-pool is middleware that works between `persistence-node` and HCL Digital Asset Management [HCL Digital Asset Management](../../../manage_content/digital_assets/index.md).
+The `persistence-connection-pool` container runs the [Pg-pool](https://www.pgpool.net/mediawiki/index.php/Main_Page) service. Pg-pool is middleware that works between `persistence-node` and DAM.
 
 The service provides the following services:
 
