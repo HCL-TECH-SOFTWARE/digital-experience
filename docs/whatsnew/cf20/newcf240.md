@@ -104,7 +104,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### PostgreSQL 18 support for external DAM databases
 
 === "Containers"
-    HCL DX now supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
+    DX now supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
 
 ### WAS, JDK, UBI, and iFix versions
 
