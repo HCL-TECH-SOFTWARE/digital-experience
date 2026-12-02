@@ -22,7 +22,7 @@ The Enhanced Web Content Manager Content Template API adds the ability to retrie
 
 ## Rich Text Editor Textbox I/O Updates
 
-Updates are provided for the Textbox I/O Rich Text Editor, requiring use of Java 8. See [Rich text editor toolbar configuration options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md) for details.
+Updates are provided for the Textbox I/O Rich Text Editor, requiring use of Java 8. See [Rich text editor toolbar configuration options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_ephox_custom.md) for details.
 
 ## Sample Guidance to set Storage Class and Volume to deploy HCL Digital Experience 9.5 Containers to Amazon Elastic Kubernetes Service (EKS) and Red Hat OpenShift
 
