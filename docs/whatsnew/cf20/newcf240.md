@@ -104,7 +104,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### PostgreSQL 18 support for external DAM databases
 
 === "Containers"
-    Starting with CF240, HCL DX supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
+    DX now supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
 
 ### WAS, JDK, UBI, and iFix versions
 
@@ -132,7 +132,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### PostgreSQL 11 runtime in DAM `persistence-node` container (9.5)
 
 === "Containers"
-    Starting from CF240, the Digital Asset Management (DAM) `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
+    Starting from CF240, the DAM `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
 
     Deployments running CF219 or earlier must first be upgraded to CF239 to migrate the PostgreSQL 11 data before upgrading to CF240. For more information, refer to [Upgrading to CF240 from CF219 or earlier](../../get_started/plan_deployment/container_deployment/dam_persistence_architecture.md#upgrading-to-cf240-from-cf219-or-earlier) and [Recently unsupported features](../unsupported_features.md#recently-unsupported-features).
 
