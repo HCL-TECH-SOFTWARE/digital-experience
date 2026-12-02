@@ -1,4 +1,4 @@
-# Configuring the Enhanced Rich Text Editor
+# Enhanced Editor
 
 This topic explains the different Enhanced Rich Text Editor configuration options using the TinyMCE editor for HCL Web Content Manager (WCM).
 
@@ -6,7 +6,9 @@ This topic explains the different Enhanced Rich Text Editor configuration option
 
 The Enhanced Rich Text Editor requires Java 8 or later.
 
-## Using the TinyMCE editor in the WCM authoring portlet
+## Configuring the Enhanced Editor
+
+### Using the TinyMCE editor in the WCM authoring portlet
 
 You can use the TinyMCE editor in the WCM authoring portlet and [inline editing](../authoring_portlet/wcm_config_prop_authoring.md#default-in-place-editing-mode).
 
@@ -21,7 +23,7 @@ Follow these steps to start using TinyMCE in the authoring porlet:
 
 After configuring your authoring portlet to use TinyMCE, you can create a new piece of content with rich text using the TinyMCE Editor.
 
-## Creating a custom configuration file for use with the TinyMCE editor
+### Creating a custom configuration file for use with the TinyMCE editor
 
 To customize the TinyMCE editor toolbar, plugins, style, and functionality, you need to create a `tiny_config.jsp` file. For example:
 
@@ -131,7 +133,7 @@ There are a variety of configuration options available for you to enhance the ri
 |`ui.toolbar.items`|`string[]`|`['undo', 'insert', 'style', 'emphasis', 'align', 'listindent', 'format', 'tools']`|An array of strings representing toolbar buttons and toolbar button groups.| 
 |`valid_children`|`string`|`''`|Determines which child elements can exist within specified parent elements.|
 
-## Customizing the TinyMCE toolbar
+### Customizing the TinyMCE toolbar
 
 You can customize the toolbar as well as the buttons and dropdowns for adding, removing, reordering, and grouping using the `toolbar` or `ui.toolbar.items` config keys. 
 
@@ -247,7 +249,7 @@ The `toolbar` config string results in a toolbar that only contains the buttons 
 ???+ info "Note"
     The HCL DX Enhanced Editor passes the `tinyconfig` object defined in `tiny_config.jsp` to its own internal call to initialize the TinyMCE Editor in the WCM authoring portlet. Only use the TinyMCE documentation site as a reference to look up further information about toolbar buttons, plugins, and properties that are specifically listed in the configuration options table. Do not invoke `tinymce.init()` in the `tiny_config.jsp` file.
 
-## Using a custom configuration with the TinyMCE editor in the WCM authoring portlet
+### Using a custom configuration with the TinyMCE editor in the WCM authoring portlet
 
 These customization steps only apply to the Enhanced editor used in the HCL WCM authoring portlet. If you are working in a clustered deployment, run these steps on the primary node only. Then, re-sync the cluster after the steps are completed.
 
@@ -280,7 +282,7 @@ These customization steps only apply to the Enhanced editor used in the HCL WCM 
      ConfigEngine(sh/bat) remove-wcm-ephox-editor-custom-configuration -DWasPassword=password -DPortalAdminId=username -DPortalAdminPwd=password
     ```
 
-## Migrating Textbox.io customizations to TinyMCE
+### Migrating Textbox.io customizations to TinyMCE
 
 If you have customized the WCM Advanced Editor, Textbox.io, you may need to migrate your customizations to the Enhanced Editor. Most configuration values supported in Textbox.io will immediately work. At a high level, you can migrate these customizations using the following steps:
 
@@ -294,7 +296,7 @@ If you have customized the WCM Advanced Editor, Textbox.io, you may need to migr
 
 After creating the `tiny_config.jsp` customization file, follow the steps listed under [Using a custom configuration with the TinyMCE editor in the WCM authoring portlet](wcm_config_ephox_custom.md#using-a-custom-configuration-with-the-tinymce-editor-in-the-wcm-authoring-portlet) to apply your customizations to the Enhanced Editor.
 
-## Using a custom TinyMCE editor toolbar with in-place editing
+### Using a custom TinyMCE editor toolbar with in-place editing
 
 These customization steps only apply to web content in-place editing with the TinyMCE editor.
 
@@ -326,7 +328,7 @@ These customization steps only apply to web content in-place editing with the Ti
 
     To revert to the default editor toolbar, remove the property `inplaceEdit.toolbarConfigForRichText` and restart the server.
 
-## Using a custom TinyMCE editor configuration with in-place editing
+### Using a custom TinyMCE editor configuration with in-place editing
 
 These customization steps only apply to web content in-place editing with the TinyMCE editor.
 
