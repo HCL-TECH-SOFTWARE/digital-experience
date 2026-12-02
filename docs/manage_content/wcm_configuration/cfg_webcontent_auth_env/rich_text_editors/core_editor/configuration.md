@@ -33,10 +33,10 @@ Core Editor is an optional RTE that is available by default. It is not set as th
         - `coreEditor.enabled` maps to `core.editor.enabled`.
         - `coreEditor.default` sets both `authoring.defaultRichTextEditor` and `inplaceEdit.defaultRichTextEditor` to `CoreEditor`.
 
-    2. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../deployment/install/container/helm_deployment/update_helm_deployment.md).
+    2. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../../deployment/install/container/helm_deployment/update_helm_deployment.md).
 
 === "Using REP properties (On-Premises)"
-    1. Configure the following custom properties in the **WCM WCMConfigService** REP. For instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md).
+    1. Configure the following custom properties in the **WCM WCMConfigService** REP. For instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md).
 
         | Property | Default | Description |
         |----------|---------|-------------|
@@ -65,7 +65,7 @@ When Core Editor is set as the default, it is automatically selected for new or 
 
 === "Containers"
     1. Set `coreEditor.default` to `true` in your Helm values. This parameter provisions both `authoring.defaultRichTextEditor=CoreEditor` and `inplaceEdit.defaultRichTextEditor=CoreEditor`. Refer to [Using Helm values](#enabling-core-editor) for the configuration reference.
-    2. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../deployment/install/container/helm_deployment/update_helm_deployment.md).
+    2. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../../deployment/install/container/helm_deployment/update_helm_deployment.md).
 
 === "On-Premises"
     1. Set both `authoring.defaultRichTextEditor` and `inplaceEdit.defaultRichTextEditor` to `CoreEditor` in the **WCM WCMConfigService** REP.
@@ -80,7 +80,7 @@ To hide Core Editor from the RTE dropdown:
 
 === "Containers"
     1. Set `coreEditor.enabled` to `false` in your Helm values. Refer to [Using Helm values](#enabling-core-editor) for the configuration reference.
-    2. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../deployment/install/container/helm_deployment/update_helm_deployment.md).
+    2. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../../deployment/install/container/helm_deployment/update_helm_deployment.md).
 
 === "On-Premises"
     1. Set `core.editor.enabled` to `false` in the **WCM WCMConfigService** REP.
@@ -97,8 +97,8 @@ Disabling Core Editor does not affect Content Composer and Presentation Designer
 ???+ info "Related information"
     - [Configuring Core Editor for authoring applications](configuring_applications.md)
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
-    - [Editor options](../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)
-    - [Web content authoring options](../wcm_config_prop_authoring.md)
-    - [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
+    - [Editor options](../../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)
+    - [Web content authoring options](../../authoring_portlet/wcm_config_prop_authoring.md)
+    - [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
     - [Overview of Core Editor](index.md)
     - [Logging and tracing for Core Editor](logging_and_tracing.md)

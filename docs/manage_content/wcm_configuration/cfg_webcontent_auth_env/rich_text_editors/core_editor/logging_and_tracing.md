@@ -33,7 +33,7 @@ Messages of the loader of plugins and configuration files start with `[DxRtePlug
 
 **Browser console: the configuration file limits the plugins (all log levels shown)**
 
-![Browser console with the messages Loaded plugin bundle, Settings for page-embed are unused because the plugin was removed by a filter, Left out by the plugin filters, and Plugin loading finished in 246 ms: 1 of 33 plugins used](../../../../images/core_editor_log_console_filtered.png){ width="900" }
+![Browser console with the messages Loaded plugin bundle, Settings for page-embed are unused because the plugin was removed by a filter, Left out by the plugin filters, and Plugin loading finished in 246 ms: 1 of 33 plugins used](../../../../../images/core_editor_log_console_filtered.png){ width="900" }
 
 ### The manifest cannot be loaded
 
@@ -49,7 +49,7 @@ In the WCM authoring portlet and in Site Manager, the editor then does not start
 
 The first message is from the browser. It reports the failed request. The warning is from the plugin loader. The last message is from the editor.
 
-![Browser console with the browser error Failed to load resource with a status of 404, the loader warning Plugin manifest returned HTTP 404, Plugin loading finished with 0 plugins, and the error CoreEditor Required plugin resources failed to load: plugin manifest failed: HTTP 404](../../../../images/core_editor_log_console_required.png){ width="900" }
+![Browser console with the browser error Failed to load resource with a status of 404, the loader warning Plugin manifest returned HTTP 404, Plugin loading finished with 0 plugins, and the error CoreEditor Required plugin resources failed to load: plugin manifest failed: HTTP 404](../../../../../images/core_editor_log_console_required.png){ width="900" }
 
 ### A file cannot be loaded
 
@@ -67,7 +67,7 @@ The first message is from the browser. It reports the failed request. The warnin
 
 **Browser console: a configuration file with settings that are not supported (all log levels shown)**
 
-![Browser console with the loader warning Ignored in core-editor-config-presentation.js for enableBold, enableNothing, and plugins.exclude, and Plugin loading finished with 33 plugins](../../../../images/core_editor_log_console_config_ignored.png){ width="900" }
+![Browser console with the loader warning Ignored in core-editor-config-presentation.js for enableBold, enableNothing, and plugins.exclude, and Plugin loading finished with 33 plugins](../../../../../images/core_editor_log_console_config_ignored.png){ width="900" }
 
 ### The plugins
 
@@ -80,7 +80,7 @@ The first message is from the browser. It reports the failed request. The warnin
 
 **Browser console: plugins with mistakes (all log levels shown)**
 
-![Browser console with the loader messages for a plugin name that two plugins use, a script without a factory function, factory functions that returned nothing or an unrecognized shape, and a factory function that threw an error](../../../../images/core_editor_log_console_problems.png){ width="900" }
+![Browser console with the loader messages for a plugin name that two plugins use, a script without a factory function, factory functions that returned nothing or an unrecognized shape, and a factory function that threw an error](../../../../../images/core_editor_log_console_problems.png){ width="900" }
 
 ### Messages of the editor
 
@@ -92,7 +92,7 @@ The first message is from the browser. It reports the failed request. The warnin
 
 **WCM authoring portlet: the message in the editor area**
 
-![The editor area of a rich text field in the WCM authoring portlet with the message Core Editor could not load required plugins. Retry to try again. and a Retry button](../../../../images/core_editor_ui_required_plugins.png){ width="900" }
+![The editor area of a rich text field in the WCM authoring portlet with the message Core Editor could not load required plugins. Retry to try again. and a Retry button](../../../../../images/core_editor_ui_required_plugins.png){ width="900" }
 
 ## Problems without a message in the console
 
@@ -135,17 +135,17 @@ The server writes the same warning each time that it scans the plugin directory,
 
 The image shows the messages of a start of the server, and later in the log, the warnings about files in the plugin directory. It leaves out the repeated warnings.
 
-![SystemOut.log with the messages of the Plugin Manifest Server: the extracted built-in plugins file, the initialized servlet, the started application, the built manifest, and the warnings about the file core-rte-plugins.js in the plugin directory, a symbolic link that points outside the plugin directory, a file that the process cannot read, the rebuilt manifest, and requests that the server rejected](../../../../images/core_editor_log_server.png){ width="1000" }
+![SystemOut.log with the messages of the Plugin Manifest Server: the extracted built-in plugins file, the initialized servlet, the started application, the built manifest, and the warnings about the file core-rte-plugins.js in the plugin directory, a symbolic link that points outside the plugin directory, a file that the process cannot read, the rebuilt manifest, and requests that the server rejected](../../../../../images/core_editor_log_server.png){ width="1000" }
 
 **WebEngine in a container deployment: log of the `system-out-log` container**
 
-![Log of the system-out-log container of the WebEngine pod with the messages of the Plugin Manifest Server: the extracted built-in plugins file, the initialized servlet, and the built manifest](../../../../images/core_editor_log_server_liberty.png){ width="1000" }
+![Log of the system-out-log container of the WebEngine pod with the messages of the Plugin Manifest Server: the extracted built-in plugins file, the initialized servlet, and the built manifest](../../../../../images/core_editor_log_server_liberty.png){ width="1000" }
 
 ### Trace
 
 The server writes the messages at the level FINE only when trace is enabled. On HCL DX Core, these messages are not in `SystemOut.log`. By default, they are in `trace.log` in the same directory as `SystemOut.log`. The pod of the WebEngine has the sidecar container `trace-log`, which shows the trace log.
 
-To trace the Plugin Manifest Server, enable one of the following trace strings. In the WebSphere Integrated Solutions Console, go to **Troubleshooting > Logs and trace**. For more information, refer to [WCM logging and tracing](../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md).
+To trace the Plugin Manifest Server, enable one of the following trace strings. In the WebSphere Integrated Solutions Console, go to **Troubleshooting > Logs and trace**. For more information, refer to [WCM logging and tracing](../../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md).
 
 | Trace string | Use it to find out | Additional messages |
 |--------------|--------------------|---------------------|
@@ -173,4 +173,4 @@ kubectl logs <pod> -n <namespace> -c system-out-log | grep -E "com.hcl.dx.wcm.co
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
     - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
-    - [WCM logging and tracing](../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md)
+    - [WCM logging and tracing](../../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md)

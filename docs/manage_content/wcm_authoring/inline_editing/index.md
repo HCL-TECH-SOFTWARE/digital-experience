@@ -54,7 +54,7 @@ In-place editing is available in two modes:
 - `embed` - enables embedded editing of an element
 - `dialog` - enables editing in a pop-up dialog
 
-Developers can choose which mode to use. To set the in-place editing mode, see [Default in-place editing mode](../../wcm_configuration/cfg_webcontent_auth_env/wcm_config_prop_authoring.md#default-in-place-editing-mode).
+Developers can choose which mode to use. To set the in-place editing mode, see [Default in-place editing mode](../../wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_prop_authoring.md#default-in-place-editing-mode).
 
 The in-place editing feature requires:
 

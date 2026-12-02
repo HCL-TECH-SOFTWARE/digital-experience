@@ -14,7 +14,7 @@ If a plugin is excluded or does not load, its feature is not available. Content 
 
 In the following image, a blue box and a label mark the toolbar button of each plugin that is included with Core Editor. The label is the name of the plugin. The buttons without a box are built-in features of Core Editor. The image shows the toolbar with the `page-embed` plugin enabled. This plugin is disabled until an administrator enables it. The plugins `edit-image`, `word-count`, `power-paste`, and `block-cursors` have no toolbar button, so they are not in the image. The buttons that an application shows depend on the plugins that are available in it and on the `plugins` setting of its configuration file.
 
-![Core Editor toolbar with a blue box and the plugin name at the button of each plugin that is included with Core Editor](../../../../../images/core_editor_toolbar_plugins.png){ width="1000" }
+![Core Editor toolbar with a blue box and the plugin name at the button of each plugin that is included with Core Editor](../../../../../../images/core_editor_toolbar_plugins.png){ width="1000" }
 
 ## Availability in the applications
 
@@ -55,7 +55,7 @@ If a value is not valid, the plugin uses the default value. Settings can contain
 
 The WCM plugins connect Core Editor with the dialogs and pickers of HCL Web Content Manager. Each plugin calls a function of the page that contains the editor. If the page does not provide the function, the button does nothing. In Content Composer, the button shows an error message instead. The plugins have no settings. To remove one, add its name to `plugins.exclude`.
 
-### ![wcm-image toolbar icon](../../../../../images/core_editor_icon_wcm_image.png){ width="24" style="vertical-align: middle;" } wcm-image
+### ![wcm-image toolbar icon](../../../../../../images/core_editor_icon_wcm_image.png){ width="24" style="vertical-align: middle;" } wcm-image
 
 Inserts an image with the WCM image picker, which gives access to WCM libraries and to Digital Asset Management (DAM).
 
@@ -63,17 +63,17 @@ Inserts an image with the WCM image picker, which gives access to WCM libraries 
 - The toolbar button appears pressed when a WCM image is selected. It is disabled when a selected image is not a WCM image, and the plugin cannot edit that image.
 - In Content Composer, the button is shown only when Digital Asset Management (DAM) is enabled.
 
-### ![wcm-link toolbar icon](../../../../../images/core_editor_icon_wcm_link.png){ width="24" style="vertical-align: middle;" } wcm-link
+### ![wcm-link toolbar icon](../../../../../../images/core_editor_icon_wcm_link.png){ width="24" style="vertical-align: middle;" } wcm-link
 
 Inserts or edits a link with the WCM link picker. The picker can create links to managed content, component reference links, and other WCM-specific link types. The toolbar button is active when the cursor is in a link. Ctrl+click (Cmd+click on macOS) on a link opens it in a new tab. Only `http`, `https`, `mailto`, and `tel` links open.
 
 When this plugin is loaded, the built-in link dialog of Core Editor is not used, so that authors have one link button.
 
-### ![wcm-tag toolbar icon](../../../../../images/core_editor_icon_wcm_tag.png){ width="24" style="vertical-align: middle;" } wcm-tag
+### ![wcm-tag toolbar icon](../../../../../../images/core_editor_icon_wcm_tag.png){ width="24" style="vertical-align: middle;" } wcm-tag
 
 Inserts a WCM tag with the **Insert a Tag** dialog of HCL DX.
 
-### ![wcm-remote-doc-link toolbar icon](../../../../../images/core_editor_icon_wcm_remote_doc_link.png){ width="24" style="vertical-align: middle;" } wcm-remote-doc-link
+### ![wcm-remote-doc-link toolbar icon](../../../../../../images/core_editor_icon_wcm_remote_doc_link.png){ width="24" style="vertical-align: middle;" } wcm-remote-doc-link
 
 Inserts a link to a remote document with the **Remote Documents** wizard of the portal. The plugin requires Federated Documents. If Federated Documents is not configured, the wizard shows its own error message.
 
@@ -90,7 +90,7 @@ Edits the selected image. The plugin has no toolbar button of its own and no set
 !!! danger "A pixel edit replaces a WCM library image with an embedded copy of the image"
     When an author saves **Sharpen**, **Color levels**, or **Gamma** for an image from a WCM library, the plugin replaces the image with an embedded copy of it. The embedded copy is edited, and it is stored in the content as a `data:` image. The image is then no longer an item of the WCM library: the content does not refer to the library item any more, and a change to the library item does not change the content. The plugin does not show a warning or ask for a confirmation before it saves the edit. Use **Crop**, **Resize**, **Rotate**, **Flip**, **Brightness**, **Contrast**, or **Invert** when the image must stay linked to its library item.
 
-### ![table toolbar icon](../../../../../images/core_editor_icon_table.png){ width="24" style="vertical-align: middle;" } table
+### ![table toolbar icon](../../../../../../images/core_editor_icon_table.png){ width="24" style="vertical-align: middle;" } table
 
 Inserts and edits tables. The plugin provides table editing, as the Enhanced Editor (TinyMCE) does.
 
@@ -121,7 +121,7 @@ window.DxCoreEditorConfig = {
 
 ## Source code and code formatting
 
-### ![code-view toolbar icon](../../../../../images/core_editor_icon_code_view.png){ width="24" style="vertical-align: middle;" } code-view
+### ![code-view toolbar icon](../../../../../../images/core_editor_icon_code_view.png){ width="24" style="vertical-align: middle;" } code-view
 
 Opens the **Source Code** dialog, in which authors view and replace the HTML of the content. The dialog warns about markup that Core Editor does not save as written. In Content Composer, the plugin is not used when **Disable Source Mode** is selected for an element.
 
@@ -146,7 +146,7 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-### ![code-block toolbar icon](../../../../../images/core_editor_icon_code_block.png){ width="24" style="vertical-align: middle;" } code-block
+### ![code-block toolbar icon](../../../../../../images/core_editor_icon_code_block.png){ width="24" style="vertical-align: middle;" } code-block
 
 Converts the selected text blocks to one `<pre><code>` block. If an author applies the action again, the lines are split into paragraphs.
 
@@ -157,7 +157,7 @@ Converts the selected text blocks to one `<pre><code>` block. If an author appli
 - A code block can be created only from top-level text blocks. The action is not available in lists and block quotes.
 - The plugin does not come with CSS styles. The look of `<pre>` and `<code>` on a page depends on the style sheets of your site. The block has no syntax highlighting, and no inline styles are saved. If an author pastes code with syntax colors from a development environment, the colors may remain. To avoid this, paste as plain text, use **Clear formatting**, or use **Paste from Markdown**.
 
-### ![inline-code toolbar icon](../../../../../images/core_editor_icon_inline_code.png){ width="24" style="vertical-align: middle;" } inline-code
+### ![inline-code toolbar icon](../../../../../../images/core_editor_icon_inline_code.png){ width="24" style="vertical-align: middle;" } inline-code
 
 Marks the selected text as `<code>`. Bold text, links, and colors that authors chose stay intact.
 
@@ -165,7 +165,7 @@ Marks the selected text as `<code>`. Bold text, links, and colors that authors c
 - The action is not available in a code block.
 - Backticks stay as text, and `<kbd>` and `<tt>` elements are pasted as plain text.
 
-### ![code-authoring-styles toolbar icon](../../../../../images/core_editor_icon_code_authoring_styles.png){ width="24" style="vertical-align: middle;" } code-authoring-styles
+### ![code-authoring-styles toolbar icon](../../../../../../images/core_editor_icon_code_authoring_styles.png){ width="24" style="vertical-align: middle;" } code-authoring-styles
 
 Applies editor-only styles to code blocks and inline code while the editor is editable. A toolbar action switches the styles on or off for one editor. No styles are saved in the content. The styles use the cascade layer `dx-code-authoring`, so styles of your site take precedence.
 
@@ -177,7 +177,7 @@ The plugin has the following setting:
 
 ## Insert
 
-### ![accordion toolbar icon](../../../../../images/core_editor_icon_accordion.png){ width="24" style="vertical-align: middle;" } accordion
+### ![accordion toolbar icon](../../../../../../images/core_editor_icon_accordion.png){ width="24" style="vertical-align: middle;" } accordion
 
 Inserts an expandable section that uses the native `<details>` and `<summary>` elements. The section is inserted open, with the starter text **Accordion summary...** and **Accordion body...**. The starter text is available in English only.
 
@@ -186,17 +186,17 @@ Inserts an expandable section that uses the native `<details>` and `<summary>` e
 - The **Insert accordion** action is not available in a summary, because a summary accepts only inline content. It is available in a body, so that authors can create nested accordions.
 - In the editor, the active accordion has a light blue outline. The outline is not saved.
 
-### ![anchor toolbar icon](../../../../../images/core_editor_icon_anchor.png){ width="24" style="vertical-align: middle;" } anchor
+### ![anchor toolbar icon](../../../../../../images/core_editor_icon_anchor.png){ width="24" style="vertical-align: middle;" } anchor
 
 Inserts a named anchor at the cursor, or wraps the selected text in one when the selection is in a single block. The ID must start with a letter and can contain only letters, digits, hyphens (-), colons (:), periods (.), and underscores (_).
 
-### ![media toolbar icon](../../../../../images/core_editor_icon_media.png){ width="24" style="vertical-align: middle;" } media
+### ![media toolbar icon](../../../../../../images/core_editor_icon_media.png){ width="24" style="vertical-align: middle;" } media
 
 Inserts a video or audio file from a URL. The dialog asks for the media type, the source URL, a poster image URL (video only), and the options **Autoplay**, **Loop**, and **Muted**. The playback controls are shown. Files are not uploaded.
 
 - The plugin keeps only the `<video>` and `<audio>` elements that it created. It marks them with the attribute `data-dx-media`. A `<video>` or `<audio>` element in existing content that does not have this attribute, for example one that was created in another editor, is removed when the content is loaded.
 
-### ![page-embed toolbar icon](../../../../../images/core_editor_icon_page_embed.png){ width="24" style="vertical-align: middle;" } page-embed
+### ![page-embed toolbar icon](../../../../../../images/core_editor_icon_page_embed.png){ width="24" style="vertical-align: middle;" } page-embed
 
 Embeds a page in an `<iframe>`. The plugin is disabled until an administrator enables it and lists at least one allowed source.
 
@@ -262,7 +262,7 @@ The plugin behaves as follows:
 - **Pasted iframes:** An `<iframe>` that is pasted from another source is checked against the current settings and removed if it is not allowed. The author sees a notice without the URL.
 - **Content security policy:** The allowed sources are applied in the browser of the author. They are not enforced on the server. Allow each source in the `frame-src` directive of the content security policy of the authoring pages and of the delivery pages. The target site must also allow framing through its `frame-ancestors` policy. The plugin does not change the content security policy and does not detect whether the target site refuses to be framed. If `frame-src` blocks an embed, the editor shows a generic notice.
 
-### ![insertdatetime toolbar icon](../../../../../images/core_editor_icon_insertdatetime.png){ width="24" style="vertical-align: middle;" } insertdatetime
+### ![insertdatetime toolbar icon](../../../../../../images/core_editor_icon_insertdatetime.png){ width="24" style="vertical-align: middle;" } insertdatetime
 
 Opens a popover with a **Value** field and a **Display format** list. Each available format is previewed, and the selected value is inserted at the cursor. Month names, weekday names, digits, and the AM/PM period follow the language of the editor.
 
@@ -288,11 +288,11 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-### ![charmap toolbar icon](../../../../../images/core_editor_icon_charmap.png){ width="24" style="vertical-align: middle;" } charmap
+### ![charmap toolbar icon](../../../../../../images/core_editor_icon_charmap.png){ width="24" style="vertical-align: middle;" } charmap
 
 Inserts special characters from a searchable list. The list includes the characters that were used recently, which are stored in the browser of the author. The names of the characters are in English, so that the search is consistent.
 
-### ![nonbreaking toolbar icon](../../../../../images/core_editor_icon_nonbreaking.png){ width="24" style="vertical-align: middle;" } nonbreaking
+### ![nonbreaking toolbar icon](../../../../../../images/core_editor_icon_nonbreaking.png){ width="24" style="vertical-align: middle;" } nonbreaking
 
 Inserts a non-breaking space at the cursor. The space is saved in the same markup as in the Enhanced Editor (`<span class="mce-nbsp-wrap" contenteditable="false">`), so that existing content in this markup stays compatible.
 
@@ -316,13 +316,13 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-### ![page-break toolbar icon](../../../../../images/core_editor_icon_page_break.png){ width="24" style="vertical-align: middle;" } page-break
+### ![page-break toolbar icon](../../../../../../images/core_editor_icon_page_break.png){ width="24" style="vertical-align: middle;" } page-break
 
 Inserts a page break element for printing. The element is saved as a `data-dx-pagebreak` element with styles that break the page when the content is printed.
 
 ## Text formatting
 
-### ![font-color toolbar icon](../../../../../images/core_editor_icon_font_color.png){ width="24" style="vertical-align: middle;" } ![background-color toolbar icon](../../../../../images/core_editor_icon_background_color.png){ width="24" style="vertical-align: middle;" } font-color and background-color
+### ![font-color toolbar icon](../../../../../../images/core_editor_icon_font_color.png){ width="24" style="vertical-align: middle;" } ![background-color toolbar icon](../../../../../../images/core_editor_icon_background_color.png){ width="24" style="vertical-align: middle;" } font-color and background-color
 
 Provide the pickers for the text color and the background color. When the plugins are loaded, their pickers are used instead of the built-in controls.
 
@@ -351,27 +351,27 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-### ![case-change toolbar icon](../../../../../images/core_editor_icon_case_change.png){ width="24" style="vertical-align: middle;" } case-change
+### ![case-change toolbar icon](../../../../../../images/core_editor_icon_case_change.png){ width="24" style="vertical-align: middle;" } case-change
 
 Changes the selected text to upper case, lower case, title case, or sentence case.
 
-### ![format-painter toolbar icon](../../../../../images/core_editor_icon_format_painter.png){ width="24" style="vertical-align: middle;" } format-painter
+### ![format-painter toolbar icon](../../../../../../images/core_editor_icon_format_painter.png){ width="24" style="vertical-align: middle;" } format-painter
 
 Copies the character formatting, such as bold, italic, color, and font, of the selected text or of the cursor position. While the toolbar button is pressed, all text that the author selects gets this formatting. Select the button again to stop. Block formatting such as headings, lists, and alignment is not copied.
 
 ## Paragraphs and lists
 
-### ![adv-list toolbar icon](../../../../../images/core_editor_icon_adv_list.png){ width="24" style="vertical-align: middle;" } adv-list
+### ![adv-list toolbar icon](../../../../../../images/core_editor_icon_adv_list.png){ width="24" style="vertical-align: middle;" } adv-list
 
 Provides menus with visual list styles for bullet and ordered lists. The action is not available outside lists.
 
-### ![directionality toolbar icon](../../../../../images/core_editor_icon_directionality.png){ width="24" style="vertical-align: middle;" } directionality
+### ![directionality toolbar icon](../../../../../../images/core_editor_icon_directionality.png){ width="24" style="vertical-align: middle;" } directionality
 
 Toggles the text direction of a block, for example for right-to-left languages. In an accordion, the direction applies to the focused accordion and its nested content.
 
 ## Tools
 
-### ![markdown toolbar icon](../../../../../images/core_editor_icon_markdown.png){ width="24" style="vertical-align: middle;" } markdown
+### ![markdown toolbar icon](../../../../../../images/core_editor_icon_markdown.png){ width="24" style="vertical-align: middle;" } markdown
 
 Opens one dialog to copy content as Markdown and to paste Markdown. The dialog supports GitHub Flavored Markdown.
 
@@ -381,7 +381,7 @@ Opens one dialog to copy content as Markdown and to paste Markdown. The dialog s
 - **Not supported:** Raw HTML is escaped and shown as text. Task lists become text (`[ ]` or `[x]`), not checkboxes. Footnotes, math, and emoji shortcodes are shown as text. Table cells are flattened to inline content, and the alignment is ignored. A YAML front matter block at the start is removed, and a warning is shown.
 - **Security:** `javascript:` URLs and non-image `data:` URLs are removed.
 
-### ![spellcheck toolbar icon](../../../../../images/core_editor_icon_spellcheck.png){ width="24" style="vertical-align: middle;" } spellcheck
+### ![spellcheck toolbar icon](../../../../../../images/core_editor_icon_spellcheck.png){ width="24" style="vertical-align: middle;" } spellcheck
 
 Switches the spell check of the browser on or off. The browser and the operating system choose the dictionary, and the plugin does not save a language. If an author uses the enhanced spell check of Chrome, the browser may send the entered text to Google, depending on the browser settings.
 
@@ -391,7 +391,7 @@ The plugin has the following setting:
 |---------|------|---------|-------------|
 | `enabled` | Boolean | `true` | Switches the spell check of the browser on when the editor opens. Authors can switch it with the toolbar button. |
 
-### ![accessibility-checker toolbar icon](../../../../../images/core_editor_icon_accessibility_checker.png){ width="24" style="vertical-align: middle;" } accessibility-checker
+### ![accessibility-checker toolbar icon](../../../../../../images/core_editor_icon_accessibility_checker.png){ width="24" style="vertical-align: middle;" } accessibility-checker
 
 Checks the content in the live editor against a subset of WCAG 2.2 AA. Manual review is still required.
 
@@ -422,7 +422,7 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-### ![visual-blocks toolbar icon](../../../../../images/core_editor_icon_visual_blocks.png){ width="24" style="vertical-align: middle;" } visual-blocks
+### ![visual-blocks toolbar icon](../../../../../../images/core_editor_icon_visual_blocks.png){ width="24" style="vertical-align: middle;" } visual-blocks
 
 Outlines the editable block elements without changing the saved HTML. Tables get an outline but no label. List items and table cells are not outlined.
 
@@ -446,7 +446,7 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-### ![visual-chars toolbar icon](../../../../../images/core_editor_icon_visual_chars.png){ width="24" style="vertical-align: middle;" } visual-chars
+### ![visual-chars toolbar icon](../../../../../../images/core_editor_icon_visual_chars.png){ width="24" style="vertical-align: middle;" } visual-chars
 
 Marks non-breaking spaces and soft hyphens without changing the saved HTML.
 
@@ -472,7 +472,7 @@ window.DxCoreEditorConfig = {
 
 ## Other plugins
 
-### ![help toolbar icon](../../../../../images/core_editor_icon_help.png){ width="24" style="vertical-align: middle;" } help
+### ![help toolbar icon](../../../../../../images/core_editor_icon_help.png){ width="24" style="vertical-align: middle;" } help
 
 Shows the keyboard shortcuts of the editor in a dialog. If the page provides a Core Editor version, the dialog also shows it.
 

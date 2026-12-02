@@ -44,10 +44,10 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Core Editor - Extensible and configurable rich text editing
 
 === "Containers"
-    Core Editor, the optional rich text editor that was introduced in CF238, now provides its editing features as plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Overview of Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/core_editor/index.md).
+    Core Editor, the optional rich text editor that was introduced in CF238, now provides its editing features as plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Overview of Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md).
 
 === "On-Premises"
-    Core Editor, the optional rich text editor that was introduced in CF238, now provides its editing features as plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Presentation Designer. For more information, refer to [Overview of Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/core_editor/index.md).
+    Core Editor, the optional rich text editor that was introduced in CF238, now provides its editing features as plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Presentation Designer. For more information, refer to [Overview of Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md).
 
 ### My HCLSoftware delivery portal
 

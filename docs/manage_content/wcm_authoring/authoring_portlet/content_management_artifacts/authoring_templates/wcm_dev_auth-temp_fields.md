@@ -115,7 +115,7 @@ You can define the display properties of field and elements that are displayed o
 
         - **Core Editor**
 
-            If selected, the Core Editor is used as the rich text editor for this element. If Core Editor is not available or is disabled, the **Default** rich text editor of the authoring portlet is used. Opening and saving content that was created in another editor in Core Editor may transform the saved markup. For more information, refer to [Core Editor](../../../../wcm_configuration/cfg_webcontent_auth_env/core_editor/index.md).
+            If selected, the Core Editor is used as the rich text editor for this element. If Core Editor is not available or is disabled, the **Default** rich text editor of the authoring portlet is used. Opening and saving content that was created in another editor in Core Editor may transform the saved markup. For more information, refer to [Core Editor](../../../../wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md).
 
         - **Custom**
 

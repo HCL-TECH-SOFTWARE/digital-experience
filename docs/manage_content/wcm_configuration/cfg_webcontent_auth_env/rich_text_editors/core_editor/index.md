@@ -4,14 +4,14 @@ This topic describes Core Editor in HCL Web Content Manager (WCM), including its
 
 Core Editor is a rich text editor (RTE) available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE).
 
-![Core Editor with the toolbar of the included plugins and sample content](../../../../images/core_editor_banner.png){ width="900" }
+![Core Editor with the toolbar of the included plugins and sample content](../../../../../images/core_editor_banner.png){ width="900" }
 
 Core Editor is available in the following applications:
 
-- **[WCM authoring portlet](../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md)**: Used for editing rich text elements in the traditional authoring form.
-- **[Site Manager](../../../wcm_authoring/inline_editing/index.md)**: Used for in-place editing of rich text content directly on the rendered page.
-- **[Content Composer](../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Core Editor is the only rich text editor of Content Composer.
-- **[Presentation Designer](../../../wcm_authoring/presentation_designer/index.md)**: Used by the **Rich text** element.
+- **[WCM authoring portlet](../../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md)**: Used for editing rich text elements in the traditional authoring form.
+- **[Site Manager](../../../../wcm_authoring/inline_editing/index.md)**: Used for in-place editing of rich text content directly on the rendered page.
+- **[Content Composer](../../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Core Editor is the only rich text editor of Content Composer.
+- **[Presentation Designer](../../../../wcm_authoring/presentation_designer/index.md)**: Used by the **Rich text** element.
 
 Many of the features that are described in this topic are provided by plugins. The plugins and the configuration files are served to the editors by the Plugin Manifest Server. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md).
 
@@ -32,7 +32,7 @@ To set Core Editor as the RTE:
 4. Select **OK**.
 
 !!! note
-    You can also set the editor through the **Configure** mode, which sets the default for all users of that portlet instance. **Edit Shared Settings** overrides the **Configure** value when both are set. For more information, refer to [Authoring portlet settings](../../../wcm_authoring/authoring_portlet/auth_portlet_settings/index.md).
+    You can also set the editor through the **Configure** mode, which sets the default for all users of that portlet instance. **Edit Shared Settings** overrides the **Configure** value when both are set. For more information, refer to [Authoring portlet settings](../../../../wcm_authoring/authoring_portlet/auth_portlet_settings/index.md).
 
 ## Supported features
 
@@ -126,4 +126,4 @@ The limitations of Core Editor are described in the topic of the area that they 
     - [Plugins included with Core Editor](plugins/index.md)
     - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
     - [Logging and tracing for Core Editor](logging_and_tracing.md)
-    - [Editor options](../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)
+    - [Editor options](../../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)

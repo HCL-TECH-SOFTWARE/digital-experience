@@ -85,12 +85,12 @@ The following properties control the Plugin Manifest Server. They are custom pro
 | `core.editor.plugins.root` | `/opt/HCL/core-editor-plugins` | The absolute path of the plugin directory. |
 | `core.editor.plugins.requireAuth` | `false` | If `true`, a user must be logged in to the portal to request the manifest and the assets. Only the value `true` (not case-sensitive) switches authentication on. Any other value switches it off. |
 
-For general instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md). There are no Helm values for `core.editor.plugins.root` and `core.editor.plugins.requireAuth`. The values are read when the server starts, so restart the server after you change a property.
+For general instructions on setting service configuration properties, refer to [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md). There are no Helm values for `core.editor.plugins.root` and `core.editor.plugins.requireAuth`. The values are read when the server starts, so restart the server after you change a property.
 
 The following examples set `core.editor.plugins.requireAuth` to `true`, which requires authentication. To switch authentication off again, set the value to `false`.
 
 === "Containers"
-    - **HCL DX Core:** Run a ConfigEngine task on a Core pod with the `containerConfigEngine.sh` wrapper script, and then restart all Core pods. Replace the placeholders with the user ID and password of the WebSphere Application Server administrator. For more information, refer to [Running DX Core configuration tasks](../../../../deployment/manage/container_configuration/run_core_config_engine.md).
+    - **HCL DX Core:** Run a ConfigEngine task on a Core pod with the `containerConfigEngine.sh` wrapper script, and then restart all Core pods. Replace the placeholders with the user ID and password of the WebSphere Application Server administrator. For more information, refer to [Running DX Core configuration tasks](../../../../../deployment/manage/container_configuration/run_core_config_engine.md).
 
         ```bash
         kubectl exec -it -n <namespace> <deployment-name>-core-0 -c core -- /bin/bash

@@ -14,7 +14,7 @@ You can update the `WCM WCMConfigService` service to enable workflows for differ
 
 To enable workflows, create a new property for the item type to which you want to apply workflow, and specify a value of `com.aptrix.pluto.workflow.WorkflowControl` for the property.
 
-The workflow is only applied to items created after you update this setting. To add or remove workflows from existing items, run the workflow update tool. For information, refer to [Updating workflows by using the workflow update tool](../../wcm_configuration/wcm_adm_tools/wcm_admin_workflow.md).
+The workflow is only applied to items created after you update this setting. To add or remove workflows from existing items, run the workflow update tool. For information, refer to [Updating workflows by using the workflow update tool](../../wcm_adm_tools/wcm_admin_workflow.md).
 
 You can enable workflow for the following item types:
 
@@ -51,7 +51,7 @@ You can update the `WCM WCMConfigService` service to enable profiling for differ
 
 To enable profiling, create a new property for the item type to which you want to apply profiling, and specify a value of `com.aptrix.pluto.taxonomy.ProfileControl` for the property.
 
-The profiling feature is only applied to items created after you update this setting. To add or remove the profile section from existing items, [run the profile enablement tool](../../wcm_configuration/wcm_adm_tools/wcm_admin_profile_enable.md).
+The profiling feature is only applied to items created after you update this setting. To add or remove the profile section from existing items, [run the profile enablement tool](../../wcm_adm_tools/wcm_admin_profile_enable.md).
 
 You can enable profiling for the following item types:
 
@@ -237,7 +237,7 @@ From CF208 onwards, the `inplaceEdit.defaultRichTextEditor` property controls wh
 | `CoreEditor` | Uses the Core Editor for inplace editing. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor for inplace editing. |
 
-If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Core Editor](core_editor/configuration.md).
+If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Core Editor](../rich_text_editors/core_editor/configuration.md).
 
 ## Defining the default authoring rich text editor
 
@@ -248,7 +248,7 @@ The `authoring.defaultRichTextEditor` property controls which rich text editor i
 | `CoreEditor` | Uses the Core Editor as the default. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor as the default. |
 
-If you do not set this property, DX uses the default editor (TinyMCE). If this property is set to `CoreEditor` but `core.editor.enabled` is `false`, DX falls back to TinyMCE. For more information, refer to [Core Editor](core_editor/configuration.md).
+If you do not set this property, HCL Digital Experience (DX) uses the default editor (TinyMCE). If this property is set to `CoreEditor` but `core.editor.enabled` is `false`, DX falls back to TinyMCE. For more information, refer to [Core Editor](../rich_text_editors/core_editor/configuration.md).
 
 ## Default css styles for in-place editable fields
 
@@ -258,7 +258,7 @@ This class can be overridden by adding the following setting: `inplaceEdit.defau
 
 As many classes as required are added to this setting, which is separated by spaces.
 
-You should base your custom classes on the default stylesheet at [AppServer\_root](../../../guide_me/glossary/wpsdirstr.md)\installedApps\nodename\wcm.ear\wcm-inplaceEdit.war\css\default-style.css.
+You should base your custom classes on the default stylesheet at [AppServer\_root](../../../../guide_me/glossary/wpsdirstr.md)\installedApps\nodename\wcm.ear\wcm-inplaceEdit.war\css\default-style.css.
 
 !!! note
     Any classes that are specified on the EditableElement or EditableProperty tag takes precedence over this value.
@@ -287,5 +287,5 @@ Content items that are created by using this option have no content template acc
 To learn about Script Applications, go to [Script Application](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D3655){target="_blank"}. You can try it out using the [Script Application Lab](https://hclsoftwareu.hcl-software.com/images/Lc4sMQCcN5uxXmL13gSlsxClNTU3Mjc3NTc4MTc2/DS_Academy/DX/Developer/HDX-DEV-200_Script_Application.pdf){target="_blank"} and corresponding [Script Application Lab Resources](https://hclsoftwareu.hcl-software.com/images/Lc4sMQCcN5uxXmL13gSlsxClNTU3Mjc3NTc4MTc2/DS_Academy/DX/Developer/HDX-DEV-200_Script_Application_Lab_Resources.zip){target="_blank"}.
 
 ???+ info "Related information"
-    - [Setting service configuration properties](../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
-    - [WebSphere® Integrated Solutions Console](../../../deployment/manage/portal_admin_tools/WebSphere_Integrated_Solutions_Console.md)
+    - [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
+    - [WebSphere® Integrated Solutions Console](../../../../deployment/manage/portal_admin_tools/WebSphere_Integrated_Solutions_Console.md)

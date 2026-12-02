@@ -174,7 +174,7 @@ You deploy a plugin by placing the file in the plugin directory of every Core po
                   - key: acme-lorem-ipsum.js
         ```
 
-    3. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../../deployment/install/container/helm_deployment/update_helm_deployment.md). The Core pods restart and mount the file.
+    3. Run a `helm upgrade` to apply the changes. For instructions on applying Helm value changes, refer to [Upgrading Helm Deployment](../../../../../../deployment/install/container/helm_deployment/update_helm_deployment.md). The Core pods restart and mount the file.
 
     The following table describes the values of each entry under `customConfigMaps`:
 
