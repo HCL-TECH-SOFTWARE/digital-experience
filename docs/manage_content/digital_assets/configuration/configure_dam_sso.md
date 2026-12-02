@@ -1,8 +1,8 @@
-# Configure Single Sign-On \(SSO\) for \(DAM\)
+# Configuring SSO for DAM
 
-This section provides the steps on how to configure SSO for Digital Asset Management.
+This section provides the steps on how to configure single sign-on (SSO) for Digital Asset Management (DAM).
 
-## Configure single sign-on \(SSO\) across the HCL Digital Experience 9.5 container deployments to share Digital Asset Management media assets
+## Configuring single sign-on \(SSO\) across the HCL Digital Experience 9.5 container deployments to share Digital Asset Management media assets
 
 HTTP single sign-on preserves user and session authentication on different web applications. By using HTTP single sign-on \(SSO\), the HCL Digital Asset Management application is not prompted for security credentials when communicating with HCL Digital Experience container services within a trust domain.
 
