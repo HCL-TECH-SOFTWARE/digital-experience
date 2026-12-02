@@ -1,28 +1,33 @@
-# How to determine the size of all file components and image components in a WCM library within a specified date range
+# How to determine the size of file and image components in a WCM library within a specified date range
 
 ## Applies to
 
-> HCL Digital Experience v9.5 and Later
+> HCL Digital Experience v9.5 and higher
 
 ## Introduction
 
-This document contains a code sample that can be pasted/modified into a .jsp file and run against a specified WCM library. This will print out the total size of all image components and file components with lastModifiedDate within a specified range.
+You can determine the total size of file and image components in a Web Content Manager (WCM) library in HCL Digital Experience (DX) by running a JSP code. This article describes how to determine the size of all file components and image components in a WCM library `lastModifiedDate` within a specified date range.
 
 !!!note
-    This code will only work on the base portal as written (not on a Virtual Portal).
+    This code only works on the base portal as written and will not work on a Virtual Portal.
 
 ## Instructions
 
 ???+ info "DISCLAIMER OF WARRANTIES"
     The enclosed code is sample code created by HCL Corporation. This sample code is provided to you solely for the purpose of assisting in troubleshooting current issues or developing your applications. The code is provided "AS IS", without warranty of any kind. HCL shall not be liable for any damages arising out of your use of the sample code, even if they have been advised of the possibility of such damages. Note that debug of custom applications is beyond the scope of the HCL Support Contract.
 
-1. Create this file on the DX Portal file system:
+To determine the size of all file and image components in a WCM library within a specified date range, perform the following steps:
+
+1. Create the following file on the DX Portal file system:
 
     ```bash
-    <wp_profile_root>\installedApps\(cell name)\wcm.ear\ilwwcm.war\jsp\html\queryFileComponentDateRange.jsp**
+    <wp_profile_root>\installedApps\(cell name)\wcm.ear\ilwwcm.war\jsp\html\queryFileComponentDateRange.jsp
     ```
 
-2. Copy and paste the code below into the file then modify the contents for the desired library name and date range to query.
+    - `<wp_profile_root>`: The HCL DX profile root directory.
+    - `(cell name)`: The name of your cell.
+
+2. Copy the following code into the file, and then modify the library name and the date range to query:
 
     ```java
     <%@ page import="com.ibm.workplace.wcm.api.*"%>
@@ -89,8 +94,15 @@ This document contains a code sample that can be pasted/modified into a .jsp fil
     %>
     ```
 
-3. Execute the JSP with a URL similar to this:  
+    - `Date fromDate = format.parse ( "2020-04-01" )`: The start date of the range to query, in the yyyy-MM-dd format.
+    - `Date toDate = format.parse ( "2024-04-30" )`: The end date of the range to query, in the yyyy-MM-dd format.
+    - `Library lib = myworkspace.getDocumentLibrary("jdrLibrary")`: The name of the WCM library to query.
+
+3. Run the JSP by opening a URL similar to the following in a browser:
 
     ```text
     http://<host>:<port>/wps/wcm/jsp/html/queryFileComponentDateRange.jsp
     ```
+
+    - `<host>`: The host name or IP address of the HCL DX server.
+    - `<port>`: The port number of the HCL DX server.

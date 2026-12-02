@@ -3,8 +3,8 @@ nav:
     - index.md
     - updateWcmLibraryRoles.md
     - createJSPUsingWCMAPI.md
+    - WCM_LIB_File_Image_Sizes.md
     - LimitIteratorWCMAPI.md
     - findTopLevelSiteArea.md
     - generateURLWCMAPI.md
     - searchPagesInPortalSiteLibrary.md
-    - WCM_LIB_File_Image_Sizes.md
