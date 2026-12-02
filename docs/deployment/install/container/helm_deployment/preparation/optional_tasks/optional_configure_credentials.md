@@ -101,11 +101,55 @@ security:
     customWasSecret: ""
 ```
 
+## Digital Asset Management PostgreSQL usernames
+
+Starting with CF240, the Helm schema allows `@`, `-`, `*`, and `.` in Digital Asset Management (DAM) PostgreSQL usernames. Configure the usernames using the following values under `security.digitalAssetManagement`, or set the `username` key in the corresponding custom Secret:
+
+| Helm value | Custom Secret reference |
+| --- | --- |
+| `dbUser` | `customDBSecret` |
+| `damUser` | `customDamSecret` |
+| `replicationUser` | `customReplicationSecret` |
+
+Usernames must meet the following requirements:
+
+- Start with a lowercase letter (`a` to `z`) or an underscore (`_`).
+- Contain only lowercase letters (`a` to `z`), digits (`0` to `9`), underscores (`_`), dollar signs (`$`), at signs (`@`), hyphens (`-`), asterisks (`*`), or periods (`.`).
+- Have a maximum length of 63 characters.
+- Not begin with `pg_` or use the reserved names `public` or `none`.
+
+An effective username must not be empty. If you use a custom Secret, the corresponding Helm value can be empty, but the Secret's `username` must meet these requirements.
+
+Use the following example to configure usernames in your `custom-values.yaml` file. For password settings, refer to [Adjusting default credentials](#adjusting-default-credentials). To use custom Secrets instead, refer to [Configuring Credentials from Secrets](#configuring-credentials-from-secrets).
+
+```yaml
+security:
+  digitalAssetManagement:
+    dbUser: 'db-user@example.com'
+    damUser: 'dam-user@example.com'
+    replicationUser: 'rep_user-1'
+```
+
+!!! note
+    Do not use uppercase letters, spaces, or characters other than those listed above. Enter the username without adding double quotes as part of its value. The same requirements apply to usernames in custom Secrets.
+
 ## Updating credentials
 
 If the user credentials were changed manually and not through the Helm values, you must update the values for Core, ConfigWizard, and Remote Search credentials in Helm. Refer to [Adjusting default credentials](#adjusting-default-credentials) for reference. If you are using the [custom secret](#guidelines-for-configuring-credentials-from-secrets), you must also set the credentials in the secret to the current credentials. Then, execute a `helm upgrade` with those values. You can use the Helm values to change the credentials. 
 
 If an LDAP is configured as the user registry, you must manually set the security credentials to the credentials of the administrator user from LDAP. If the users are changed in the LDAP, you must manually update the security credentials in the Helm chart. The credentials are used in several startup and configuration scripts. Changes in the Helm values will not cause any changes to the LDAP users.
+
+### Updating DAM database credentials
+
+After changing DAM database credentials, apply the updated Helm values or custom Secrets with a Helm upgrade. With a chart version that includes credential checksums, the upgrade automatically rolls Pgpool to load the updated credentials; a manual restart is not required. The Pgpool rollout can briefly interrupt database connections. Older chart versions without credential checksums require a manual Pgpool restart.
+
+Check the DAM pod status, replacing `<release-name>` and `<namespace>` with your deployment values:
+
+```bash
+kubectl get pod <release-name>-digital-asset-management-0 --namespace <namespace>
+```
+
+Confirm that the pod is `Running` and its `READY` status is `1/1`.
 
 ## Upgrading credentials
 
@@ -251,7 +295,7 @@ Once the secret is created inside the cluster, you can now reference them in the
 
 There are multiple credentials used in HCL Digital Experience 9.5. Each application has different required attributes for credentials. If you want to use a secret to configure credentials for a specific application, check the data attributes of the secret that you are using. This is for the Helm chart to map and have those values passed or cascaded accordingly to each application. 
 
-`Persistence DAM User Credential secret` has a username limitation. The username can begin with lowercase letters or an underscore and can contain only lowercase letters, numbers, underscore, or a dollar sign. The maximum length is 63 characters.
+The username in the `Persistence DAM User Credential secret` must meet the [DAM PostgreSQL username requirements](#digital-asset-management-postgresql-usernames).
 
 !!! note
     Helm validates the inputs and the deployment will not be applied if required attributes are not set properly in the custom secrets.
@@ -435,7 +479,7 @@ type: "Opaque"
 apiVersion: "v1"
 kind: "Secret"
 data:
-  # Required attribute. The username can begin with lowercase letters or an underscore and can contain only lowercase letters, numbers, underscore, or a dollar sign. The maximum length is 63 characters.
+  # Required attribute. Must meet the DAM PostgreSQL username requirements documented above.
   username: <username>
   # Required attribute
   password: <password>

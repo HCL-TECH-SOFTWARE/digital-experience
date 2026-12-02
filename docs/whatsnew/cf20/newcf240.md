@@ -18,6 +18,7 @@ The following features and updates are available to customers installing HCL Dig
 
 - Deploying DX and OpenSearch using GitOps
 - Helm values updates
+- Expanded DAM PostgreSQL username characters
 - WAS, JDK, UBI, and iFix versions
 
 **Notices of deprecation**
@@ -99,6 +100,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf240).
+
+### Expanded DAM PostgreSQL username characters
+
+=== "Containers"
+    CF240 expands the allowed characters for DAM PostgreSQL usernames. Usernames can now include `@`, `-`, `*`, and `.`, in addition to the previously supported characters. The existing requirements for lowercase characters, maximum length, and reserved names still apply. For the complete requirements and configuration examples, see [Digital Asset Management PostgreSQL usernames](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#digital-asset-management-postgresql-usernames).
 
 ### WAS, JDK, UBI, and iFix versions
 
