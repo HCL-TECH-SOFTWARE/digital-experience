@@ -24,8 +24,8 @@ The following features and updates are available to customers installing HCL Dig
 
 - DAM - Enhanced staging to handle secret rotation
 - DAM - New parameters for setting the initial collections view
+- DX IQ - Cross-version support
 - Helm values updates
-- IQ - Cross-version support
 - WAS, JDK, UBI, and iFix versions
 
 **Notices of deprecation**
@@ -154,15 +154,15 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "Containers"
     You can now configure the initial view for Digital Asset Management (DAM) collections using the `configuration.digitalAssetManagement.defaultView` Helm value. Supported values are `grid` and `list`. For more information, refer to Step 3 of [Browsing and searching for media assets in a collection](../../manage_content/digital_assets/usage/managing_dam/manage_collections.md#browsing-and-searching-for-media-assets-in-a-collection).
 
+### DX IQ - Cross-version support
+
+=== "Containers"
+    HCL DX IQ supports cross-version compatibility with HCL DX Core and DX Compose within a two cumulative fix (CF) release window (n-2). This enables independent upgrade paths while automatically adapting features and tools based on the connected HCL DX Core version. For more information, refer to [Cross-version support](../../build_sites/iq/updating.md#cross-version-support).
+
 ### Helm values updates
 
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf238).
-
-### IQ - Cross-version support
-
-=== "Containers"
-    HCL DX IQ supports cross-version compatibility with HCL DX Core and DX Compose within a two cumulative fix (CF) release window (n-2). This enables independent upgrade paths while automatically adapting features and tools based on the connected HCL DX Core version. For more information, refer to [Cross-version support](../../build_sites/iq/updating.md#cross-version-support).
 
 ### WAS, JDK, UBI, and iFix versions
 

@@ -7,6 +7,7 @@ The following features and updates are available to customers installing HCL Dig
 - Blueprint updates
 - My HCLSoftware delivery portal
 - New How-to articles now available
+- Selective ConfigEngine execution in `applyCF`
 
 **Digital Experience 8.5 and 9.0 Versions**
 
@@ -15,6 +16,7 @@ The following features and updates are available to customers installing HCL Dig
 
 **Digital Experience 9.5 Container Version**
 
+- Deploying DX and OpenSearch using GitOps
 - Helm values updates
 - WAS, JDK, UBI, and iFix versions
 
@@ -64,6 +66,14 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     A new batch of How-to articles has been migrated from the knowledge base to the HCL DX Help Center. For more information, refer to the [New and migrated articles](../../guide_me/howto/whatsnew.md#cf240) section.
 
+### Selective ConfigEngine execution in `applyCF`
+
+=== "Containers"
+    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
+
+=== "On-Premises"
+    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
+
 ## Digital Experience 8.5 and 9.0 Versions
 
 ### Extended Support option now available for DX versions 8.5 and 9.0
@@ -79,6 +89,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     In CF219, a feature was introduced where [DX version 9.5 is automatically applied](../../deployment/install/traditional/cf_install/index.md) to an 8.5 or 9.0 installation if the configuration setting `install_95=true` is set. Note that a later CF might apply 9.5 by default unless you set `install_95=false`. This statement is not a guarantee of future releases or their features.
 
 ## Digital Experience 9.5 Container Version
+
+### Deploying DX and OpenSearch using GitOps
+
+=== "Containers"
+    The `hcl-dx-deployment` and `hcl-dx-search` Helm charts now support offline rendering with the `global.disableHelmLookupFunctions` flag, so you can deploy HCL DX and OpenSearch by using GitOps controllers such as Argo CD. For more information, refer to [Deploying DX using GitOps](../../deployment/install/container/helm_deployment/gitops_dx_deployment.md) and [Deploying OpenSearch using GitOps](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_gitops_opensearch.md).
 
 ### Helm values updates
 
