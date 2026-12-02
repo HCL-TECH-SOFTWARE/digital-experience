@@ -18,7 +18,7 @@ You can determine the total size of file and image components in a Web Content M
 
 To determine the size of all file and image components in a WCM library within a specified date range, perform the following steps:
 
-1. Create the following file on the DX Portal file system:
+1. Create the following file on the server where HCL DX is installed:
 
     ```bash
     <wp_profile_root>\installedApps\(cell name)\wcm.ear\ilwwcm.war\jsp\html\queryFileComponentDateRange.jsp
