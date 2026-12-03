@@ -9,7 +9,7 @@ You can change which controls and plugins Core Editor offers for each applicatio
 | Content Composer | `core-editor-config-cc.js` |
 | Presentation Designer | `core-editor-config-presentation.js` |
 
-For information about how to select Core Editor as the rich text editor in the WCM authoring portlet and in Site Manager, refer to [Overview of Core Editor](index.md) and [Configuring Core Editor](configuration.md).
+For information about how to select Core Editor as the rich text editor in the WCM authoring portlet and in Site Manager, refer to [Core Editor](index.md) and [Configuring Core Editor](configuration.md).
 
 ## Before you begin
 
@@ -184,7 +184,7 @@ window.DxCoreEditorConfig = {
 - **Image upload:** Image upload is off by default. For more information, refer to [image](plugins/feature_config.md#image).
 
 !!! note
-    Opening and saving content in Core Editor can change its markup. For more information, refer to the warning in [Overview of Core Editor](index.md).
+    Opening and saving content in Core Editor can change its markup. For more information, refer to the warning in [Core Editor](index.md).
 
 ## Configuring Presentation Designer
 
@@ -200,7 +200,7 @@ window.DxCoreEditorConfig = {
 - Only the flags in the table of [Show or hide controls](#show-or-hide-controls-props) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
 
 ???+ info "Related information"
-    - [Overview of Core Editor](index.md)
+    - [Core Editor](index.md)
     - [Configuring Core Editor](configuration.md)
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
     - [Adding behavior to Core Editor with featureConfig](plugins/feature_config.md)

@@ -150,7 +150,7 @@ For the log messages and the trace strings of the Plugin Manifest Server, and fo
 - The server does not send CORS headers. An application on a different origin needs a reverse proxy.
 
 ???+ info "Related information"
-    - [Overview of Core Editor](index.md)
+    - [Core Editor](index.md)
     - [Configuring Core Editor](configuration.md)
     - [Configuring Core Editor for authoring applications](configuring_applications.md)
     - [Plugins included with Core Editor](plugins/index.md)

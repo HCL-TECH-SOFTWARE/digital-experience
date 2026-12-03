@@ -283,7 +283,7 @@ For the other security considerations, including secrets and integrity values, r
 For help with problems, refer to [Logging and tracing for Core Editor](../logging_and_tracing.md).
 
 ???+ info "Related information"
-    - [Overview of Core Editor](../index.md)
+    - [Core Editor](../index.md)
     - [Plugins included with Core Editor](index.md)
     - [Adding behavior to Core Editor with featureConfig](feature_config.md)
     - [Understanding the Plugin Manifest Server](../plugin_manifest_server.md)

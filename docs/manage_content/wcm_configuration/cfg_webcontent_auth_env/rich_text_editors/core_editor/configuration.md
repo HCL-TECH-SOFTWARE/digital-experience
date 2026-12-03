@@ -1,6 +1,6 @@
 # Configuring Core Editor
 
-This topic describes how to enable Core Editor, set it as the in-place editor for Site Manager, set it as the default rich text editor (RTE), and disable it. For the supported features and limitations, refer to [Overview of Core Editor](index.md).
+This topic describes how to enable Core Editor, set it as the in-place editor for Site Manager, set it as the default rich text editor (RTE), and disable it. For the supported features and limitations, refer to [Core Editor](index.md).
 
 The settings in this topic apply to the WCM authoring portlet and to Site Manager. Content Composer and Presentation Designer always use Core Editor, independent of these settings.
 
@@ -41,8 +41,8 @@ Core Editor is an optional RTE that is available by default. It is not set as th
         | Property | Default | Description |
         |----------|---------|-------------|
         | `core.editor.enabled` | `true` | If `true`, Core Editor appears as an RTE option in the authoring portlet and is accepted as a valid in-place RTE. If `false`, Core Editor is hidden and any existing selections fall back silently to the platform default. |
-        | `authoring.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for new or unconfigured authoring portlet instances. Other supported value: `TinyMCE`. |
-        | `inplaceEdit.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for in-place editing in Site Manager. Other supported value: `TinyMCE`. |
+        | `authoring.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for new or unconfigured authoring portlet instances (recommended). You can also set the value to `TinyMCE`. |
+        | `inplaceEdit.defaultRichTextEditor` | *(unset)* | Set to `CoreEditor` to make Core Editor the default RTE for in-place editing in Site Manager (recommended). You can also set the value to `TinyMCE`. |
 
     2. Restart the Portal server.
 
@@ -100,5 +100,5 @@ Disabling Core Editor does not affect Content Composer and Presentation Designer
     - [Editor options](../../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)
     - [Web content authoring options](../../authoring_portlet/wcm_config_prop_authoring.md)
     - [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
-    - [Overview of Core Editor](index.md)
+    - [Core Editor](index.md)
     - [Logging and tracing for Core Editor](logging_and_tracing.md)

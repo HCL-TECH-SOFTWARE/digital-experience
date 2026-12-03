@@ -1,6 +1,6 @@
 # Logging and tracing for Core Editor
 
-Use the messages that Core Editor writes in the browser and on the server to find the cause when Core Editor does not behave as expected. The topic describes where to find the messages, what they mean, and how to switch on trace. For the supported features and limitations, refer to [Overview of Core Editor](index.md).
+Use the messages that Core Editor writes in the browser and on the server to find the cause when Core Editor does not behave as expected. The topic describes where to find the messages, what they mean, and how to switch on trace. For the supported features and limitations, refer to [Core Editor](index.md).
 
 ## Core Editor is not available
 
@@ -167,7 +167,7 @@ kubectl logs <pod> -n <namespace> -c system-out-log | grep -E "com.hcl.dx.wcm.co
 ```
 
 ???+ info "Related information"
-    - [Overview of Core Editor](index.md)
+    - [Core Editor](index.md)
     - [Configuring Core Editor](configuration.md)
     - [Configuring Core Editor for authoring applications](configuring_applications.md)
     - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)

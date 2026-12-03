@@ -1,6 +1,6 @@
 # Plugins included with Core Editor
 
-Core Editor includes a set of plugins that add editing features. The plugins are provided in the file `core-rte-plugins.js`, which the Plugin Manifest Server serves to the editors. This topic describes each plugin in detail, including its settings. For a short list of the plugins, refer to [Overview of Core Editor](../index.md#plugins).
+Core Editor includes a set of plugins that add editing features. The plugins are provided in the file `core-rte-plugins.js`, which the Plugin Manifest Server serves to the editors. This topic describes each plugin in detail, including its settings. For a short list of the plugins, refer to [Core Editor](../index.md#plugins).
 
 - To change the settings of a plugin, refer to [Plugin settings](#plugin-settings) and to the section of the plugin.
 - To add your own plugin, refer to [Creating and deploying a Core Editor plugin](creating_plugins.md).
@@ -495,7 +495,7 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
 - Plugin labels, dialogs, messages, and accessible names are provided in English unless a translation is available. Missing messages use English text. Right-to-left languages set the matching direction in the plugin dialogs. Host editor controls are not translated by the plugins.
 
 ???+ info "Related information"
-    - [Overview of Core Editor](../index.md)
+    - [Core Editor](../index.md)
     - [Creating and deploying a Core Editor plugin](creating_plugins.md)
     - [Adding behavior to Core Editor with featureConfig](feature_config.md)
     - [Configuring Core Editor for authoring applications](../configuring_applications.md)

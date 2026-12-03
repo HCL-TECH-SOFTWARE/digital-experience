@@ -1,4 +1,4 @@
-# Overview of Core Editor
+# Core Editor
 
 This topic describes Core Editor in HCL Web Content Manager (WCM), including its supported features, plugins, and content security. For instructions on enabling and configuring Core Editor, refer to [Configuring Core Editor](configuration.md).
 
