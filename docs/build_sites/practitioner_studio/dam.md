@@ -4,7 +4,7 @@ HCL Digital Asset Management (DAM) delivers a central platform to store and incl
 
 Follow these steps to install, configure, and use the HCL DX 9.5 DAM features.
 
-- **[Configure HCL Digital Asset Management](../../manage_content/digital_assets/configuration/index.md)**  
+- **[Configuring HCL Digital Asset Management](../../manage_content/digital_assets/configuration/index.md)**  
 This section provides steps on how to configure HCL DAM for specific use.
 - **[Usage of HCL Digital Asset Management](../../manage_content/digital_assets/usage/index.md)**  
 This section provides steps on upload, manage, and modify rich media assets and collections using HCL DAM.

@@ -1,0 +1,7 @@
+title: Authoring portlet
+nav:
+    - index.md
+    - wcm_install_configtasks_authoringportlet.md
+    - wcm_config_authoringportlet_manual.md
+    - wcm_config_advanced_search.md
+    - wcm_config_prop_authoring.md

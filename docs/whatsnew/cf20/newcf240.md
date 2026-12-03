@@ -19,6 +19,7 @@ The following features and updates are available to customers installing HCL Dig
 - Deploying DX and OpenSearch using GitOps
 - Helm values updates
 - Expanded DAM PostgreSQL username characters
+- PostgreSQL 18 support for external DAM databases
 - WAS, JDK, UBI, and iFix versions
 
 **Notices of deprecation**
@@ -105,6 +106,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "Containers"
     CF240 expands the allowed characters for DAM PostgreSQL usernames. Usernames can now include `@`, `-`, `*`, and `.`, in addition to the previously supported characters. The existing requirements for lowercase characters, maximum length, and reserved names still apply. For the complete requirements and configuration examples, see [Digital Asset Management PostgreSQL usernames](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#digital-asset-management-postgresql-usernames).
+
+### PostgreSQL 18 support for external DAM databases
+
+=== "Containers"
+    DX now supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
 
 ### WAS, JDK, UBI, and iFix versions
 

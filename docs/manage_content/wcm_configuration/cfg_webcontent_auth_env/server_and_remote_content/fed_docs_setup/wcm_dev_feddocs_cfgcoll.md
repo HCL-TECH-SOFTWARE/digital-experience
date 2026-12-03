@@ -2,7 +2,7 @@
 
 To retrieve metadata information for documents on remote content management systems, configure the federated documents feature with information about the remote system and the settings that are used to handle communication with the system.
 
-Because the federated documents feature uses the AJAX proxy component to access the remote content management system, you can use the global AJAX proxy configuration to customize the outgoing HTTP traffic, such as applying specific HTTP timeout values or configuring an outbound HTTP proxy server. You must list the individual content management servers to be accessed through the federated documents feature as allowed request targets in the AJAX proxy configuration, and enable LTPA cookie forwarding for those requests. To do this, map the URL patterns for the content management server to the `federated_documents_policy` dynamic policy using the `WP ConfigService` configuration service.
+Because the federated documents feature uses the AJAX proxy component to access the remote content management system, you can use the global AJAX proxy configuration to customize the outgoing HTTP traffic, such as applying specific HTTP timeout values or configuring an outbound HTTP proxy server. You must list the individual content management servers to be accessed through the federated documents feature as allowed request targets in the AJAX proxy configuration, and enable Lightweight Third-Party Authentication (LTPA) cookie forwarding for those requests. To do this, map the URL patterns for the content management server to the `federated_documents_policy` dynamic policy using the `WP ConfigService` configuration service.
 
 1.  Log in to the WebSphere® Integrated Solutions Console.
 
@@ -37,7 +37,8 @@ Because the federated documents feature uses the AJAX proxy component to access 
 
         The value of the property key `suffix` can be any value as long as it is unique within the set of keys mapping to the `default_policy` dynamic policy.
 
-        **Important:** To prevent security token forwarding to untrusted servers, be sure that you do not use the `federated_documents_policy` dynamic policy for those servers.
+        !!!important
+            To prevent security token forwarding to untrusted servers, be sure that you do not use the `federated_documents_policy` dynamic policy for those servers.
 
     2.  Create additional properties as needed for any other ATOM feed servers that you need to access through the federated documents feature.
 
@@ -46,5 +47,5 @@ Because the federated documents feature uses the AJAX proxy component to access 
 
 
 ???+ info "Related information"
-    - [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
+    - [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
 

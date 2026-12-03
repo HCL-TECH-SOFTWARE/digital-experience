@@ -103,13 +103,15 @@ security:
 
 ## Digital Asset Management PostgreSQL usernames
 
-Starting with CF240, the Helm schema allows `@`, `-`, `*`, and `.` in Digital Asset Management (DAM) PostgreSQL usernames. Configure the usernames using the following values under `security.digitalAssetManagement`, or set the `username` key in the corresponding custom Secret:
+Starting with CF240, the Helm schema allows `@`, `-`, `*`, and `.` in Digital Asset Management (DAM) PostgreSQL usernames. Configure the usernames under `security.digitalAssetManagement` in your Helm values:
 
-| Helm value | Custom Secret reference |
-| --- | --- |
-| `dbUser` | `customDBSecret` |
-| `damUser` | `customDamSecret` |
-| `replicationUser` | `customReplicationSecret` |
+```yaml
+security:
+  digitalAssetManagement:
+    dbUser: 'db-user@example.com'
+    damUser: 'dam-user@example.com'
+    replicationUser: 'rep_user-1'
+```
 
 Usernames must meet the following requirements:
 
@@ -120,15 +122,7 @@ Usernames must meet the following requirements:
 
 An effective username must not be empty. If you use a custom Secret, the corresponding Helm value can be empty, but the Secret's `username` must meet these requirements.
 
-Use the following example to configure usernames in your `custom-values.yaml` file. For password settings, refer to [Adjusting default credentials](#adjusting-default-credentials). To use custom Secrets instead, refer to [Configuring Credentials from Secrets](#configuring-credentials-from-secrets).
-
-```yaml
-security:
-  digitalAssetManagement:
-    dbUser: 'db-user@example.com'
-    damUser: 'dam-user@example.com'
-    replicationUser: 'rep_user-1'
-```
+For password settings, refer to [Adjusting default credentials](#adjusting-default-credentials). To use custom Secrets instead, refer to [Configuring Credentials from Secrets](#configuring-credentials-from-secrets).
 
 !!! note
     Do not use uppercase letters, spaces, or characters other than those listed above. Enter the username without adding double quotes as part of its value. The same requirements apply to usernames in custom Secrets.
