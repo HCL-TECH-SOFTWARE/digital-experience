@@ -1,164 +1,186 @@
 # Static elements
 
-Static elements are predefined elements that display content exactly as it looks, ensuring a What You See Is What You Get (WYSIWYG) experience. After you add these elements in your presentation template, they do not change, even if you apply them to different content items. This consistency helps users create organized layouts with confidence, knowing that the design remains the same regardless of the content.
+Static elements are predefined elements that display content exactly as it appears, which provides a What You See Is What You Get (WYSIWYG) experience. After you add a static element to a presentation template, it does not change, even when you apply the template to different content items. This behavior keeps your layout consistent across content items.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Elements_Panel.png)
 
 ## Container
 
-The Container element (```<div>...</div>```) serves as a foundational block for organizing and structuring content. This element allows users to group elements together. 
-
-You can resize the container directly on the canvas by dragging the handles (top, right, bottom, or left) that appear around its edges. If your container's dimensions are set to relative units (such as `%` or `auto`) in the **Style items** panel, dragging a resize handle automatically converts those dimensions into a concrete pixel (`px`) measurement based on the element's current size on the screen. Once you release the handle, the newly computed pixel values are committed to the active override stylesheet and display in your **Style items** panel.
-
-Alternatively, you can resize the container through the **Style items** panel by setting its width and height to fit different design needs. You can also apply other styling options to a container and add other user elements inside it.
+The Container element (```<div>...</div>```) is a block that groups other elements. You can place other user elements inside a container and apply styling options.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Container.png)
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Container_Applied_Styles.png)
 
-!!! note
-    The root `Container` (the main canvas boundary) does not display drag handles and cannot be resized directly on the canvas.
+To add and resize a container, perform the following steps:
+
+1. Open the Add items panel.
+2. In the Source list, select Static elements.
+3. Drag the **Container** element onto the canvas.
+4. To resize the container, use one of the following methods:
+
+    - On the canvas: Drag a handle on the top, right, bottom, or left edge.
+    - In the style items panel: In the Dimensions section, enter values in the Width and Height fields.
+
+    !!! note
+        - After you resize the container, Presentation Designer converts relative units, such as `%` or `auto`, to pixel (`px`) values, saves the values to the active override stylesheet, and updates the **Style items** panel.
+        - The root `Container` (the main canvas boundary) does not display drag handles and cannot be resized directly on the canvas.
 
 ## Text
 
-Static text elements (for example, ```<p>Content goes here</p>```) are used to display text content which you can also edit on the canvas itself. These elements can include headers, paragraphs, and any other textual information. You can apply formatting and styling from the **Style items** panel to enhance readability and visual appeal. To edit the text content, click the text element and enter your desired text.
+Static text elements (such as `<p>Content goes here</p>`) display text that you edit directly on the canvas, including headings, paragraphs, and other text.
+
+To add and edit the text, perform the following steps:
+
+1. Drag the **Text** element onto the canvas.
+2. Select the Text element.
+3. Type your message.
+4. Format or style the text in the Style items panel.
+
+The following screenshot shows three text elements in different states:
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Text.png)
 
-- The first line of text shows the placeholder text that appears when you drag and drop a static text element on the canvas. 
-- The second line of text is a static text element with actual text content after user input. 
-- The third line of text is a static text element with actual text content and applied styles.
+- **First line:** A placeholder text that appears when you drag and drop a text element onto the canvas.
+- **Second line:** A text element with the message you entered.
+- **Third line:** A text element with your message and applied styles.
 
 !!! note
-    Placeholder text for the static text element is only a visual representation in Presentation Designer. It represents an empty value for the text content. The words "Static text element" is not saved in the actual markup.
+    Placeholder text in Presentation Designer is visual only and represents an empty text value. The words "Static text element" are not saved in the markup.
 
 ## Link
 
-Static links (for example, ```<a href="https://example.com">Click Here</a>```) enable users to create clickable hyperlinks to other websites or resources. You can edit the display text for the link element the same way as editing a text element. Different styling options are also available.
+Static link elements (for example, ```<a href="https://example.com">Click Here</a>```) create clickable hyperlinks to websites or other resources. You can edit the link text directly on the canvas and apply styles in the Style items panel.
+
+<!--screenshot needs to be updated-->
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Link.png)
 
-- The first line of text shows the default display text that appears when you drag and drop a static link element on the canvas.
-- The second line of text shows the placeholder text that appears when you remove the default display text of the link element.
-- The third line of text is a static link element with modified display text content after user input.
-- The fourth line of text is a static link element with modified display text content and applied styles.
+- **First line:** The default display text that appears when you drag a link element onto the canvas.
+- **Second line:** The placeholder text that appears after you delete the default text.
+- **Third line:** The link element with updated display text.
+- **Fourth line:** The link element with updated display text and applied styles.
 
-To set the `href` attribute, click the **Configure** button and enter the URL.
+To set the destination URL (`href` attribute), perform the following steps:
 
-![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Link_Configure.png)
+1. Select the **Link** element on the canvas.
+2. Select **Configure** on the element toolbar.
+3. Enter the destination URL.
+
+    ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Link_Configure.png)
 
 !!! note
-    When you click a static link element on the canvas, you are not redirected to the configured URL. To test the link, preview the presentation template in the Authoring portlet.
+    Selecting a link element on the canvas does not open the configured URL. To test the link, preview the presentation template in the Authoring portlet.
 
 ### Display the link as an image
 
-By default, a static link shows text. You can also change it to an image link, so that the user clicks on an image instead of text. In the markup, the image comes inside the link, for example `<a href="https://example.com"><img src="image-url.jpg" alt="Description"/></a>`.
+By default, a link element displays text. Users can select an image to follow the link. For example, `<a href="https://example.com"><img src="image-url.jpg" alt="Description"/></a>`.
 
-1. Select the static link element on the canvas, and then select **Configure** on the element toolbar.
-2. Enter the URL in the **Add Link** field.
-3. Click the **Display as text** button at the end of the **Add Link** field, and then select **Display as image**.
+To display a link as an image, complete the following steps:
+
+1. Select the **Link** element on the canvas.
+2. Select **Configure** on the element toolbar.
+3. Enter the destination URL.
+4. Select **Display as image**.
+5. In the **Asset source** dropdown, choose one of the following:
+
+    - **Add image from URL:** In the Add URL field, enter the image path. For example: `https://picsum.photos/id/106/300/200`.
+    - **HCL DAM:** Select the **Open picker** icon, browse to an asset in the DAM Picker dialog box, and then click the **Select** button.
+
+        !!!note
+            If the DAM picker is not configured or available in the environment, the **HCL DAM** option appears disabled.
+            <!--If the DAM picker is not configured or available in your environment, HCL DAM is disabled.->
+
+6. (Optional) In the Alternate text field, enter a description of the image.
+7. (Optional) Select **Open link in new tab** checkbox to open the link in a new browser tab.
 
     ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Link_Display_As_Image.png)
     <!-- TODO: Add a screenshot of the Display as dropdown in the Link configuration. -->
 
-4. Select an option from the **Asset source** dropdown:
-
-    - **Add image from URL:** Enter the image path directly in the **Add URL** field. For example: `https://picsum.photos/id/106/300/200`.
-
-    - **HCL DAM:** Click the **Open picker** icon button, browse and select an asset in the DAM Picker dialog, and then choose **Select**.
-
-        !!!note
-            If the DAM picker is not configured or available in the environment, the **HCL DAM** option appears disabled.
-
-5. (Optional) Enter an alternate text for the image in the **Alternate text** field.
-6. (Optional) Select the **Open link in new tab** check box, if you want the link to open in a new browser tab.
-
 !!! note
-    The **Style items** panel changes based on the display type. For **Display as text**, it shows the **Typography**, **Appearance**, **Layout**, **Spacing**, **Borders**, and **Position** sections. For **Display as image**, it shows the **Dimensions**, **Borders**, and **Appearance** sections. For more information, refer to [Styling options](../styling_options.md).
+    The sections that the Style items panel displays depend on the display type:
+     
+     - **Display as text:** Typography, Appearance, Layout, Spacing, Borders, and Position.
+     - **Display as image:** Dimensions, Borders, and Appearance.
+
+     For more information, refer to [Styling options](../styling_options.md).
 
 ## Button
 
-The Button element (for example, `<a href="..." class="pd-button-defclass">`) functions as a pre-styled link configured as a button. Use it to add call-to-action links without writing markup manually.
+The Button element (for example, `<a href="..." class="pd-button-defclass">`) creates a pre-styled call-to-action link without requiring custom markup.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Button_Sample.png)
 
-Select the button on the canvas to edit text inline. You can also configure the destination URL in the **Button configuration** menu, and customize button styles using options in the **Style items** panel.
+To add and customize a button, perform the following steps:
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Button.png)
 
+1. Drag the **Button** element onto the canvas.
+2. Select the button element on the canvas and type the button label.
+3. Select **Configure** on the element toolbar.
+4. Enter the destination URL.
+5. (Optional) Adjust visual styling in the Style items panel.
+
 !!! note
-    Selecting the button element on the canvas does not redirect to the configured URL. Preview the presentation template to test the link.
+    Selecting a Button element on the canvas does not open the configured URL. To test the link, preview the presentation template in the Authoring portlet.
 
 ## Image
 
-Static images (for example, ```<img src="image-url.jpg" alt="Description"/>```) are used to render visuals from various sources. You can add images in Presentation Designer using a URL, or using the Digital Asset Management (DAM) feature of HCL DX:
+Static image elements (for example, `<img src="image-url.jpg" alt="Description"/>`) display images from an external URL or from HCL DX DAM.
+
+To add an image from a URL, perform the following steps:
 
 1. Drag an **Image** element onto the canvas.
 2. Select **Configure** on the element toolbar.
-3. Select an option from the **Asset source** dropdown:
+3. In the Asset source dropdown, choose one of the following options:
 
-    - **Import from URL:** Enter the image path directly in the Add URL field. For example: `https://picsum.photos/id/106/300/200`.
+    - **Import from URL:** In the Add URL field, enter the image path. For example: `https://picsum.photos/id/106/300/200`.
 
-    - **HCL DAM:**
+    - **HCL DAM:** Select the **Open picker** icon button, browse and select an asset in the DAM Picker dialog, and then choose **Select**.
 
         !!!note
             If the DAM picker is not configured or available in the environment, the **HCL DAM** source option appears disabled.
+            <!--If the DAM picker is not configured or available in your environment, HCL DAM is disabled.-->
 
-        1. Choose the **Select image** button that appears.
+        1. Select the **Select image** button.
 
             ![](../../../../../assets/HCL_Presentation_Designer_DAM_Picker_Select_Image_Button.png)
 
-        2. Browse and select an asset inside the DAM Picker dialog.
+        2. Browse to and select an asset inside the DAM Picker dialog box.
 
             ![](../../../../../assets/HCL_Presentation_Designer_DAM_Picker_Select_Image.png)
 
-        3. Choose **Select** to apply the image to the canvas.
+        3. Click **Select** to apply the image to the canvas.
 
-4. (Optional) Enter an alternate text for the image in the **Alternate text** field.
+4. (Optional) In the Alternate text field, enter a description of the image.
 
 !!! note
-    - The static image element displays a placeholder image icon when there is no image URL set. This placeholder is only a visual representation in Presentation Designer and no image source is saved.
+    - When no image URL is set, the image element shows a placeholder icon. The placeholder is visual only in Presentation Designer and does not save an image source.
     - Switching the asset source back to URL clears DAM-specific values to prevent stale data.
     - The selected image label displays only for DAM-compatible image URLs.
-    - Custom styles can be applied to DAM images through the **Style items** panel after selection.
+    - After selecting a DAM image, you can apply custom styles in the Style items panel.
 
 ## Grid
 
-The **Grid** element (for example, ```<div class="grid">...</div>```) allows for a structured layout of multiple elements in rows and columns. This element is useful for organizing content in a visually appealing way, enabling practitioners to customize the grid structure to fit their content needs.
-
-Aside from adjusting the width and height of the grid in the **Style items** panel, you can also easily resize the Grid container's overall footprint directly on the canvas by dragging the handles around its edges.
-
-When you use the canvas drag handles, any existing non-pixel units (such as `%` or `auto`) are automatically converted into an exact pixel (`px`) measurement to guarantee precise sizing. Releasing the handle commits the final computed pixel values to the active override stylesheet, and these updated `px` values are immediately replace the previous units in your **Style items** panel. This commit targets the currently active device viewport, allowing you to easily set responsive, per-device sizing overrides.
-
-!!! note
-    Drag handles are only available for the main `Grid` container. Individual `GridCell` cannot be resized using drag handles. Their sizing remains controlled using row and column span settings.
-
-To manage responsive layouts, you can customize row and column counts for each device context, configure **Auto flow** settings to control how content wraps on smaller screens, and apply layout changes dynamically using device-specific stylesheet media blocks (`@media` rules).
+The Grid element (for example, `<div class="grid">...</div>`) arranges elements in rows and columns so you can structure layouts visually. By default, the element displays a 1 x 3 grid. To change the number of rows and columns, or to apply other styling options, use the Style items panel.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Grid.png){: style="display: block; margin: 0 auto;"}
 
-!!! note
-    The **Grid** element displays a 1 x 3 grid by default. You can adjust the number of rows and column in the **Style items** panel. Different styling options for the grid element are also available.
+To create a 3 x 3 grid, perform the following:
 
 1. Drag a **Grid** element onto the canvas.
-2. Enter the following values in the **Style items** panel:
+2. In the Style items panel, enter the following values:
+
+    | Section | Field | Value |
+    | --- | --- | --- |
+    | **Layout** | **Rows** | 3 |
+    | **Layout** | **Columns** | 3 |
+    | **Dimensions** | **Height** | 500px |
+    | **Spacing** | **Padding top** | 4px |
+    | **Spacing** | **Padding right** | 4px |
+    | **Spacing** | **Padding bottom** | 4px |
+    | **Spacing** | **Padding left** | 4px |
 
     ![](../../../../../assets/HCL_Presentation_Designer_Grid_Styles.png)
-
-    **Layout**
-
-    - **Rows**: 3
-    - **Columns**: 3
-
-    **Dimensions**
-
-    - **Height**: 500px
-
-    **Spacing**
-
-    - **Padding top**: 4px
-    - **Padding right**: 4px
-    - **Padding bottom**: 4px
-    - **Padding left**: 4px
 
 3. Add static text to each cell.
 
@@ -168,38 +190,59 @@ To manage responsive layouts, you can customize row and column counts for each d
 
     ![](../../../../../assets/HCL_Presentation_Designer_Grid_new_sections.png)
 
-    - **Auto flow:** Controls how grid elements are distributed within the layout. Options include **Row**, **Column**, **Row dense**, and **Column dense**.
-    - **Area Layout:** Provides a count-based layout override that automates responsiveness for **Tablet** and **Mobile**. It dynamically balances rows and columns based on the specified track count to keep cells uniform without manual calculations.
+    - **Auto flow:** Controls how elements are distributed in the grid. Options include **Row**, **Column**, **Row dense**, and **Column dense**.
+    - **Area layout:** Provides a count-based layout override that automates responsiveness for **Tablet** and **Mobile**. It balances rows and columns based on the specified track count so that cells stay uniform without manual calculations.
+    
+To resize a grid, use one of the following methods:
+
+- On the canvas: Drag a handle on the top, right, bottom, or left edge of the Grid container.
+- In the Style items panel: In the Dimensions section, enter values in the Width and Height fields.
+
+!!! note
+    - After you resize the container, Presentation Designer converts relative units, such as `%` or `auto`, to pixel (`px`) values, saves the values to the active override stylesheet, and updates the **Style items** panel.
+    - Only the main `Grid` container displays drag handles. You cannot resize an individual `GridCell` with drag handles. Row and column span settings control the size.
 
 ### Device viewports
 
-**Grid** properties adapt dynamically to the active device context. Use the viewport switcher at the top of the canvas to configure and preview how these settings behave across different screen sizes:
+Grid properties adapt to the active device context. To manage responsive layouts, set the row and column counts for each device context, and use **Auto flow** to control how content wraps on smaller screens. To apply other device-specific changes, use stylesheet media blocks (@media rules).
 
-- The **Desktop** serves as the baseline layout. It disables the **Area layout** option and uses your primary **Rows** and **Columns** settings. Changing the **Auto flow** direction alters the sequence flow. For example:
+To configure and preview each context, use the viewport switcher at the top of the canvas.
 
-    **Row** sequences elements from left to right.
+- **Desktop:** The Desktop view is the baseline layout. The grid uses your Rows and Columns settings, and Area layout remains disabled. The **Auto flow** direction sets the order in which elements fill the grid. For example:
 
+    **Row:** Elements fill the grid from left to right.
+        
     ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_row.png)
 
-    **Column** sequences elements from top to bottom.
+    **Column:** Elements fill the grid from top to bottom.
 
     ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_column_in_desktop.png)
 
-- Switching to **Tablet** view enables **Area layout**, which initially inherits your baseline settings.
+- **Tablet:** Switching to **Tablet** view enables **Area layout**, which initially inherits your baseline settings. To configure a grid for tablet devices, perform the following steps:
 
-    ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_column_in_tablet.png)
+    1. Use the viewport switcher to switch to **Tablet** view.
 
-    Changing either the **Rows** or **Columns** count automatically recalculates the opposite value to maintain a uniform layout balance. For example, reducing **Rows** to `2` automatically scales **Columns** to `5` to balance the remaining cells uniformly.
+        ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_column_in_tablet.png)
 
-    ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_column_in_tablet_change_value.png)
+    2. Change the **Rows** or **Columns** value.
+        
+        Presentation Designer recalculates the opposite value to keep the layout uniform. For example, reducing Rows to `2` changes Columns to `5` to balance the remaining cells uniformly.
 
-- Switching to **Mobile** view resets properties to the **Desktop** baseline. Adjustments made in **Tablet** view do not carry over.
+        ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_column_in_tablet_change_value.png)
 
-    ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_row_in_phone.png)
+- **Mobile:** To configure a grid for mobile devices, perform the following steps:
 
-    Reducing the **Columns** count forces the grid tracks to recalculate and stack content vertically for smaller screens. For example, changing **Columns** to `1` automatically updates **Rows** to `9`.
+    1. Use the viewport switcher to switch to Mobile view.
 
-    ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_row_in_phone_change_column.png)
+        The grid resets to the Desktop baseline. Adjustments that you make in the Tablet view does not carry over.
+
+        ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_row_in_phone.png)
+
+    2. Reduce the Columns value.
+
+        Reducing the **Columns** recalculates the grid tracks and stacks the content vertically for smaller screens. For example, changing **Columns** to `1` automatically updates **Rows** to `9`.
+
+        ![](../../../../../assets/HCL_Presentation_Designer_Grid_area_layout_row_in_phone_change_column.png)
 
 !!!note
     - **Area layout** values calculate automatically from device-specific row and column settings.
@@ -208,14 +251,22 @@ To manage responsive layouts, you can customize row and column counts for each d
 
 ## Video
 
-The Video element (for example, `<video>` or `<iframe>`) adds video content to presentation templates without manual HTML editing. You can configure the source URL in the **Video configuration** menu, and customize properties such as **Width**, **Height**, **Margins**, **Padding**, and **Borders** using the **Style items** panel.
+The Video element (for example, `<video>` or `<iframe>`) adds video content to presentation templates without manual HTML editing.
+
+To add a video, perform the following:
+
+1. Drag the **Video** element onto the canvas.
+2. Select **Configure** on the element toolbar.
+3. Enter the video URL.
+4. (Optional) In the Fallback text field, enter alternative text for the video.
+5. (Optional) In the Style items panel, adjust properties such as Width, Height, Margins, Padding, and Borders.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Video_Sample.png)
 
 The Video element operates in three render states on the canvas:
 
-- Displays a 300x200 pixel gray box with a video icon when sources are empty or the video flag is broken. The placeholder resets when entering a URL in the **Video configuration** menu.
-- Supports native video formats, such as MP4 files supplied from an external URL or an HCL DAM video asset URL.
+- Displays a 300x200 pixel gray box with a video icon when source is empty or the video flag is broken. The placeholder resets when you enter a URL in the **Video configuration** menu.
+- Supports native video formats, such as MP4 files from an external URL or an HCL DAM video asset URL.
 - Embeds YouTube videos automatically using pattern matching for the following formats:
     - `[youtube.com/watch?v=](https://youtube.com/watch?v=)`
     - `[youtube.com/embed/](https://youtube.com/embed/)`
@@ -228,39 +279,52 @@ The Video element operates in three render states on the canvas:
 
 ## Custom HTML
 
-The Custom HTML element allows you to embed raw HTML markup directly into a presentation template. Use it to add third-party widgets (such as forms or analytics snippets), custom styles, or pre-built HTML fragments without modifying existing structured components.
+The **Custom HTML** element embeds raw HTML markup directly into a presentation template. Use the element to add third-party widgets (such as forms or analytics snippets), custom styles, or pre-built HTML fragments without modifying existing structured components.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Custom_HTML_Canvas.png)
 
-To add and edit your markup, select **Configure** on the element toolbar to open the resizable, syntax-highlighted code editor.
+To add and edit your markup, perform the following:
+
+1. Drag the **Custom HTML** element onto the canvas.
+2. Select **Configure** on the element toolbar to open the resizable, syntax-highlighted code editor.
+3. Enter your HTML markup.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Custom_HTML_Editor.png)
 
+The custom HTML element behaves as follows:
+
 - On the canvas, the element renders inside a shadow DOM host so custom `<style>` rules do not leak into the document layout.
-- Scripts and event handlers are disabled during authoring but run normally in saved output.
+- Presentation Designer disables scripts and event handlers during authoring but they run normally in saved output.
 - The editor also wraps orphaned closing tags in HTML comments to prevent structural breaks in your layout.
 
 ## Rich text
 
-The Rich text element displays formatted content, such as headings, lists, links, and styled text, in a single element. Use it when a Text element is not enough and you want to format parts of the content differently without adding separate elements to the layout.
+The **Rich text** element displays formatted content, such as headings, lists, links, and styled text, in a single element. Use the element when a Text element is not enough and you want to format parts of the content differently without adding separate elements to the layout.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Rich_Text.png)
 <!-- TODO: Add a screenshot of the Rich text element on the canvas. -->
 
-You can edit the content in two ways:
+You can edit the content on the canvas or in the editor dialog. 
 
-- **Inline on the canvas:** Click the element and type the content. Use `Ctrl/Cmd + B`, `Ctrl/Cmd + I`, and `Ctrl/Cmd + U` to apply bold, italic, and underline. Pasted content is inserted as plain text, so formatting from the source is not carried over. To turn existing text into a link, select the text and paste a URL.
-- **In the editor dialog:** Select **Edit** icon on the element toolbar to open the **Static rich text** dialog, which contains the Core Editor with its full formatting toolbar.
+To edit the content on the canvas, perform the following:
 
-![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Rich_Text_Editor.png)
-<!-- TODO: Add a screenshot of the Static rich text editor dialog. -->
+1. Drag the **Rich text** element onto the canvas.
+2. Select the element and type your content.
+3. (Optional) Format the text with the following keyboard shortcuts: `Ctrl/Cmd + B`, `Ctrl/Cmd + I`, and `Ctrl/Cmd + U` to apply bold, italic, and underline
+4. (Optional) To turn existing text into a link, select the text and paste a URL.
 
-To edit the content in the dialog:
+To edit the content in the editor dialog, perform the following:
 
-1. Drag a **Rich text** element onto the canvas.
-2. Select **Edit** on the element toolbar.
-3. Wait for the editor to load, and then enter and format your content using the editor toolbar.
-4. Select **Apply** to save your changes to the element, or **Cancel** to discard them.
+1. Drag the **Rich text** element onto the canvas.
+2. Select the **Edit** icon on the element toolbar.
+    
+    The Static rich text dialog opens and contains the Core Editor with its full formatting toolbar.
+
+    ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Rich_Text_Editor.png)
+    <!-- TODO: Add a screenshot of the Static rich text editor dialog. -->
+
+3. Enter and format your content.
+4. Select **Apply** to save your changes to the element, or **Cancel** to discard.
 
 ### Configure Core Editor plugins for the Rich text element
 
