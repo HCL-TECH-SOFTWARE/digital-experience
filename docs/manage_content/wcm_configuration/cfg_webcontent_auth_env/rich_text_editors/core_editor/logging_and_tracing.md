@@ -4,7 +4,7 @@ Use the messages that Core Editor writes in the browser and on the server to fin
 
 ## Core Editor is not available
 
-If Core Editor does not appear in the rich text editor (RTE) dropdown, or the platform default editor is used although Core Editor is set as the default, check that `core.editor.enabled` is not set to `false`. When `core.editor.enabled` is `false`, Core Editor is hidden and the default setting is ignored. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor) and [Setting Core Editor as the default RTE](configuration.md#setting-core-editor-as-the-default-rte).
+If Core Editor does not appear in the rich text editor dropdown, or the platform default editor is used although Core Editor is set as the default, check that `core.editor.enabled` is not set to `false`. When `core.editor.enabled` is `false`, Core Editor is hidden and the default setting is ignored. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor) and [Setting Core Editor as the default rich text editor](configuration.md#setting-core-editor-as-the-default-rich-text-editor).
 
 ## Core Editor does not load or behave unexpectedly
 

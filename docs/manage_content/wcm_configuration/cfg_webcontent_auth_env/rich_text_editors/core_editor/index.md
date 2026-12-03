@@ -2,7 +2,7 @@
 
 This topic describes Core Editor in HCL Web Content Manager (WCM), including its supported features, plugins, and content security. For instructions on enabling and configuring Core Editor, refer to [Configuring Core Editor](configuration.md).
 
-Core Editor is a rich text editor (RTE) available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE).
+Core Editor is a rich text editor available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE).
 
 ![Core Editor with the toolbar of the included plugins and sample content](../../../../../images/core_editor_banner.png){ width="900" }
 
