@@ -1,5 +1,6 @@
 title: Rich text editors
 nav:
     - index.md
+    - configuring_rich_text_editor.md
     - wcm_config_ephox_custom.md
     - core_editor
