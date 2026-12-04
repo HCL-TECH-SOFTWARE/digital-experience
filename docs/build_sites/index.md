@@ -14,8 +14,8 @@ HCL DX provides features to build and manage digital portals seamlessly. The fol
 Setting up a website includes creating pages, adding navigation, setting up search, and adding content to the site.
 - **[Blueprint](./blueprint.md)**  
 Blueprint is a design system aimed at accelerating the implementation of new sites in the HCL DX platform.
-- **[IQ](./iq/index.md)**  
-IQ is an AI-powered assistant integrated into HCL DX that handles content creation and management through real-time, context-aware automation.
+- **[DX IQ](./iq/index.md)**  
+DX IQ is an AI-powered assistant integrated into HCL DX that handles content creation and management through real-time, context-aware automation.
 - **[Mobile](./mobile/index.md)**  
 The HCL DX platform presents mobile-enabled services support that enables you to deliver consistent, personalized cross-channel experiences quickly.
 - **[Manage site settings](./portal_settings/index.md)**  

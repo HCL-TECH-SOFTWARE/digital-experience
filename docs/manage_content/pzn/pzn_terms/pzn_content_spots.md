@@ -1,20 +1,49 @@
 # Content spots
 
-Learn what a content spot is, why it is used and how to personalize content spot for a rule on a Web page.
+You can use a content spot to act as a placeholder or slot for a rule on a webpage. When a user views the page, the content spot uses rule mapping to determine which rule to execute and applies any actions defined within the rule.
 
-A content spot is a placeholder or slot for a rule on a Web page. When the page is viewed, the content spot uses its rule mapping to determine which rule to execute. When the rule is executed, any actions defined within the rule take place. Each content spot has a unique name. A content spot's content type must be defined when it is created and should not be changed.
+A content spot requires a unique name within a project and a defined content type that cannot be changed after creation. You can optionally specify an output type to map rules of differing content types to the same content spot. The following output types are available:
 
-Content spots are created by developers using the Content Spot wizard in Rational Application Developer and also in the Personalization workspace by selecting **New \> Content Spot**. After creating the spot, the developer can place it on a JSP, or invoke it programmatically from any Java class.
+- `All types`: Allows any rule to be mapped to the content spot.
+- `ResourceBean`: Used by "Pluggable Resources" resource collection.
+- `User`: Used by "Portal Users" resource collection.
+- `SocialObjectResource`: Used by "Social Objects" resource collection.
+- `GenericECMResource`: Used by "Federated Documents" resource collection.
+- `WcmComponentResource`: Used by "Web Components" resource collection.
+- `WcmContentResource`: Used by "Web Content" resource collection.
 
-To make the spot available to the Personalization engine, it should be on the classpath of any application which invokes it. If you are using a portlet or Web project in Rational Application Developer, the classpath information updates automatically when you deploy the application.
+For more information about HCL Digital Experience (DX) Personalization terminology, refer to [Personalization terms](./index.md).
 
-To make the content spot available to the Personalization authoring portlets, the content spot must be created in the workspace by selecting **New \> Content Spot**. The name given to the content spot in the authoring portlet should match the display name given to it in the Rational Application Developer wizard or the name by which it is invoked using the com.ibm.websphere.personalization.ContentSpot programming interface. Content spots may be placed into folders by either using a display name which fully qualifies this folder, or by setting the execution scope to match the folder at runtime. So, if you want your content spot to be called MyDataSpot in a folder called ProductData, then the content spot's display name should be specified in the wizard as ProductData/MyDataSpot.
+!!!note
+    Using a content spot is optional. You can use the `com.ibm.websphere.personalization.ContentSpot` class to directly execute a rule by rule name.
 
-Users of the Personalization workspace specify which rule to place in a content spot. This is also known as mapping the rule to the content spot, or creating a rule mapping. When finished, a workspace user with authority to publish rules and rule mappings publishes them from the workspace server to the run-time environment. Publishing is optional, and is used to move objects between servers. Content spots, rules and all other objects created in Personalization are live as soon as they are created. Rule mappings can be changed at any time and are effective immediately upon publication, or upon the rule mapping start date, whichever comes later. Rule mappings expire on the rule mapping end date.
+## Creating a content spot
 
-Content spots can be accessed in the workspace through the Personalization authoring portlets. You can see a list of all the content spots in the project, along with their content type and the name of their mapped rules, by navigating the browser view.
+Developers use the Content Spot wizard in Rational Application Developer. 
+You can also create a content spot in the [Personalization workspace](../personalization/personalization_2/index.md). To create a content spot, follow these steps:
 
-Use of content spots is optional. The com.ibm.websphere.personalization.ContentSpot class can be used to directly execute a rule by the rule name.
+1. Log in to HCL DX as an administrator.
+2. Navigate to **Personalization \> Business Rules**.
+3. Select **New \> Content Spot**.
+4. Enter a name for the content spot. The name must be unique within the project.
+
+    - To enable for [Personalization authoring portlets](../../wcm_authoring/authoring_portlet/content_management_artifacts/elements/pzn_element/wcm_dev_elements_pzn_creating.md), ensure the name matches the display name in the Rational Application Developer wizard or the name invoked by the `com.ibm.websphere.personalization.ContentSpot` programming interface.
+
+5. Select the location path.
+6. Enter a description for the content spot.
+7. Select an output type. The default is All types.
+8. Select a rule for mapping.
+9. Select **Save**.
+
+After you create the content spot, developers can place it on a JSP or invoke programmatically from any Java class. You can access content spots in the workspace through the Personalization authoring portlets. In the browser view, you can view a list of all content spots in the project, along with their content types and mapped rules.
+
+!!!note
+    - **Classpath configuration:** To enable the content spot for the Personalization engine, add the content spot to the classpath of the application. If you use a portlet or web project in Rational Application Developer, the classpath information updates automatically when you deploy the application.
+    - **Folder placement:** You can place content spots into folders by either using a display name that fully qualifies the folder or setting the execution scope to match the folder at runtime. For example, to create a content spot named `MyDataSpot` in a folder named `ProductData`, specify `ProductData/MyDataSpot` as the display name in the wizard.
+    - **Rule mapping:** Users of the Personalization workspace specify which rule to place in a content spot (known as mapping the rule to the content spot or creating a rule mapping). Rule-mapping behaviors are as follows:
+        - Content spots, rules, and all other objects created in Personalization are live upon creation.
+        - You can change rule mappings at any time. A change takes effect when you publish it or on the rule mapping start date, whichever is later.
+        - Rule mappings expire on the rule mapping end date.
 
 
 

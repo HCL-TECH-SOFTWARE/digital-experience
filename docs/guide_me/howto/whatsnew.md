@@ -20,6 +20,9 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
+|Migrated|Configuration|[How to add a new supported locale or language to HCL DX](./configuration/addSupportedLang.md)|
+|Migrated|API|[How to determine the size of file and image components in a WCM library within a specified date range](./api/WCM_LIB_File_Image_Sizes.md)|
+|Migrated|Search|[How to include files located in WCM File Resource Components in search results](./search/IncludeFilesInSearchResults.md)|
 |Migrated|API|[How to retrieve the file name of a file resource element using WCM API](./api/retrieveFileNameInResourceElement.md)|
 
 ## CF239
@@ -78,7 +81,6 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
-|Migrated|Administration|[How to clear stale favorites from the portal dashboard](./administration/ClearStaleFavorites.md)|
 |Migrated|Administration|[How to determine the HCL DX application server runtime](./administration/DetermineWebsphereAppServer.md)|
 |Migrated|Configuration|[How to change the default portlet configuration](./configuration/DefaultPortletConfig.md)|
 |Migrated|Container|[How to manually renew the DX Core certificate and Kubernetes secret](./container/ManualDXCoreCertUpdate.md)|

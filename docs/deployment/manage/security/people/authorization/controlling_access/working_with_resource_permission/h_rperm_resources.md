@@ -1,12 +1,12 @@
-# What are the different ways to access the Resource Permissions portlet?
+# Accessing the Resource Permissions portlet
+
+Use the Resource Permissions portlet to assign roles to users and control whether a resource inherits or propagates role assignments through the resource hierarchy. Follow these steps to access the portlet:
+
+1. Log in to HCL Digital Experience (DX) as an administrator. 
+2. Navigate to **Administration** \> **Security** \> **Resource Permissions**.
+3. Select the Resource Type. For example, Pages.
+4. Select **Assign access** icon next to the resource. 
 
 
-
-Learn the different ways to access the Resource Permissions portlet within the user interface.
-
-There methods for accessing the Resource Permissions portlet are:
-
--   Choose **Administration** \> **Access** \> **Resource Permissions** .
--   Click **Assign permissions** in a contextual menu, for example click **Assign Page Permissions** in the contextual menu for a page.
--   Click the **Assign access** icon. This icon displays on various pages and portlets, such as, but not limited to, the Resource Permissions portlet and the Manage Web Modules portlet.
-
+!!!note
+    The **Assign Access** icon also appears in other pages and portlets, such as the Manage Web Modules portlet.
