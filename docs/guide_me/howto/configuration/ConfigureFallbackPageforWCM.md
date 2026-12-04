@@ -56,7 +56,7 @@ From the command line:
 
     **Note:** On Windows, use `stopServer.bat` and `startServer.bat`.
 
-From the WebSphere Integrated Solutions Console on an clustered environment:
+From the WebSphere Integrated Solutions Console on a clustered environment:
 
 1. Log in to the IBM WebSphere Integrated Solutions Console as an administrator.
 2. Navigate to **Servers > Server Types > WebSphere application servers**.
