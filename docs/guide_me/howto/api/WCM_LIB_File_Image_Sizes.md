@@ -41,7 +41,7 @@ To determine the size of all file and image components in a WCM library within a
             byte[] filebytes = null;
             SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
             Date fromDate = format.parse ( "2020-04-01" ); //<---------Modify from date
-            Date toDate = format.parse ( "2024-04-30" ); //<---------Modify to date
+            Date toDate = format.parse ( "2026-04-30" ); //<---------Modify to date
             long total = 0;
             Workspace myworkspace = WCM_API.getRepository().getSystemWorkspace();
             myworkspace.login();
@@ -95,7 +95,7 @@ To determine the size of all file and image components in a WCM library within a
     ```
 
     - `Date fromDate = format.parse ( "2020-04-01" )`: The start date of the range to query, in the yyyy-MM-dd format.
-    - `Date toDate = format.parse ( "2024-04-30" )`: The end date of the range to query, in the yyyy-MM-dd format.
+    - `Date toDate = format.parse ( "2026-04-30" )`: The end date of the range to query, in the yyyy-MM-dd format.
     - `Library lib = myworkspace.getDocumentLibrary("jdrLibrary")`: The name of the WCM library to query.
 
 3. Run the JSP by opening a URL similar to the following in a browser:
@@ -105,4 +105,4 @@ To determine the size of all file and image components in a WCM library within a
     ```
 
     - `<host>`: The host name or IP address of the HCL DX server.
-    - `<port>`: The port number of the HCL DX server.
+    - `<port>`: The port number of the HCL DX server.  
