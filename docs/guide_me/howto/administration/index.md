@@ -40,4 +40,3 @@ Learn how to reset the Web Content Viewer portlet to clear corrupted preference 
 Learn how to specify a custom temporary directory using the `-Djava.io.tmpdir` parameter when running ConfigEngine tasks in HCL DX.
 - **[How to use JavaScript to find and replace text on a Portal page](./UseJavaScriptToReplaceText.md)**  
 Learn how to use custom JavaScript to find and replace specific text strings on HCL DX Portal pages.
-

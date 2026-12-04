@@ -1,8 +1,8 @@
 # Extensibility Configurations
 
-This topic describes how to configure DAM extensibility in the configuration folder for Helm packages.
+This topic describes how to configure Digital Asset Management (DAM) extensibility in the configuration folder for Helm packages.
 
-## Configure DAM extensibility
+## Configuring DAM extensibility
 
 Rendition, plug-in, Kaltura configurations are expected to be config maps in DAM. And these are maintained in the values.yaml and can be deployed through a Helm upgrade.
 
@@ -146,7 +146,7 @@ configuration:
                         url: "/metadata"
 ```
 
-## Configure plug-in security
+## Configuring plug-in security
 
 When using DAM extensibility, plug-ins come with security enabled by default. API requests are authenticated with the security key, which is sent and validated in both `Plugin-API` and `Callback-API` requests. You can configure these under the same config file \(under security configuration\) with the value authenticationKey. This value is sent for the plug-in configuration key attribute, and is sent by DAM with each request to authenticate.
 
@@ -159,7 +159,7 @@ When using DAM extensibility, plug-ins come with security enabled by default. AP
       authenticationKey: "hKey"
 ```
 
-## Configure custom renditions
+## Configuring custom renditions
 
 Similar to default renditions, DAM also supports custom renditions and this can be configured in values.yaml under DAM configurations. for example, below steps for adding custom rendition for jpeg image mime-type
 
@@ -276,7 +276,7 @@ configuration:
             metadata: {}
 ```
 
-## Configure metadata
+## Configuring metadata
 
 Similar to rendition and thumbnail actions such as crop and resize, the Image processor plugin also supports metadata extraction so that DAM invokes the Image processor plugin by default. In the case of a custom plugin, the corresponding API can be configured in the Plugins configuration as follows.
 
