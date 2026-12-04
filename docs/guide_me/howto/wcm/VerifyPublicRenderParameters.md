@@ -53,13 +53,10 @@ To verify that your code can read public render parameters in the Web Content Vi
     !!! note
         The selected page must contain a Web Content Viewer portlet. Configure the viewer to receive links from **Other portlets and this portlet**. Otherwise, the preview might not render.
 
-3. If the local portal page preview option does not appear:
-    
-    a. Select **Preferences > Edit Shared Settings > Previewing options**.
-    
-    b. Under Allow authors to preview content in the local portal pages selected below, select **Content Root > Applications > Content > Web Content Preview**.
-    
-    c. Select **OK**.
+3. If the local portal page preview option does not appear:  
+    a. Select **Preferences > Edit Shared Settings > Previewing options**.  
+    b. Under Allow authors to preview content in the local portal pages selected below, select **Content Root > Applications > Content > Web Content Preview**.  
+    c. Select **OK**.  
 
 4. Select **Preview** to display the portal page in a new browser window.
 
@@ -76,8 +73,7 @@ To verify that your code can read public render parameters in the Web Content Vi
     ```
 
     !!!note
-        Another render parameter listed in `portlet.xml` allows rendering custom or arbitrary content:
-
+        Another render parameter listed in `portlet.xml` allows rendering custom or arbitrary content:  
         ```xml
         <public-render-parameter>
          <description>Custom context that can be used for arbitrary render state information</description>
@@ -85,4 +81,4 @@ To verify that your code can read public render parameters in the Web Content Vi
          <qname xmlns:wcm="http://www.ibm.com/xmlns/prod/datatype/content">wcm:custom-context</qname>
         </public-render-parameter>
         ```  
-        You will need to implement a custom context pre-processor to set the property.
+        You will need to implement a custom context pre-processor to set the property.  
