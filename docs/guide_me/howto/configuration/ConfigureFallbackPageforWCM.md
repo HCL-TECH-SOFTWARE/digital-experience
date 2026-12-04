@@ -44,19 +44,19 @@ From the command line:
 1. Open a command prompt on the HCL DX server, and navigate to the `wp_profile/bin` directory.
 2. Stop the server:
 
-    ```
+    ```bash
     ./stopServer.sh WebSphere_Portal -username <ADMIN_USER> -password <ADMIN_PASSWORD>
     ```
 
 3. Start the server:
 
-    ```
+    ```bash
     ./startServer.sh WebSphere_Portal
     ```
 
     **Note:** On Windows, use `stopServer.bat` and `startServer.bat`.
 
-From the WebSphere Integrated Solutions Console:
+From the WebSphere Integrated Solutions Console on an clustered environment:
 
 1. Log in to the IBM WebSphere Integrated Solutions Console as an administrator.
 2. Navigate to **Servers > Server Types > WebSphere application servers**.
