@@ -21,7 +21,7 @@ To resolve WCM image rendering discrepancies across cluster nodes, perform the f
 
 1. Log in to the WebSphere Integrated Solutions Console as an administrator.
 2. Navigate to **Resources > Resource Environment > Resource Environment Providers**.
-3. Set the Scope to the specific node and server where the issue occurs (for example, **Node=<nodeName>, Server=WebSphere_Portal**).
+3. Set the Scope to the specific node and server where the issue occurs (for example, `Node=<nodeName>, Server=WebSphere_Portal`).
 4. Select **WCM_WCMConfigService** from the list of providers.
 5. Select **Custom Properties**.
 6. Check for properties defining context roots or paths.
