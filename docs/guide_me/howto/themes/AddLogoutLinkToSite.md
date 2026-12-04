@@ -27,6 +27,6 @@ To add a logout link to the header of your theme, perform the following steps:
     - `<portal-fmt:text>`: Retrieves the localized display text for the logout link using the link.logout key from the nls.engine resource bundle.
 
 3. Save the file and redeploy your theme.
-4. Invalidate the cache with the theme analyzer. Alternatively, select **Themes** \> **Analyzer** \> **Utilities** \> **Control Center** \> **Invalidate cache**. <!--should we expand the instructions? for step 4 can't test out the theme analyzer, can you assist where i can find this? I found the steps in another article-->
+4. Invalidate the cache with the theme analyzer by selecting **Themes** \> **Analyzer** \> **Utilities** \> **Control Center** \> **Invalidate cache** in the Portal Administration.
 5. Clear the browser cache.
-6. Load a page that uses your custom theme to see the logout link.
+6. Load a page that uses your custom theme to see the logout link.  
