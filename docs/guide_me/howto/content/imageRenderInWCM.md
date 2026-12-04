@@ -8,7 +8,7 @@
 
 You can maintain consistent rendering of Web Content Manager (WCM) images across all cluster nodes in HCL Digital Experience (DX). Inconsistent rendering across nodes typically occurs when individual cluster nodes use conflicting WCM context roots. This article explains how to align WCM context configurations across cluster nodes.
 
-Example symptom: 
+Example symptom:  
 
 ```plaintext
 Primary Node URL: /mywps/wcm/connect/[uuid]/image.gif
@@ -20,7 +20,7 @@ Secondary Node URL: /wps/wcm/connect/[uuid]/image.gif
 To resolve WCM image rendering discrepancies across cluster nodes, perform the following steps:
 
 1. Log in to the WebSphere Integrated Solutions Console as an administrator.
-2. Go to **Resources > Resource Environment > Resource Environment Providers**.
+2. Navigate to **Resources > Resource Environment > Resource Environment Providers**.
 3. Set the Scope to the specific node and server where the issue occurs (for example, **Node=<nodeName>, Server=WebSphere_Portal**).
 4. Select **WCM_WCMConfigService** from the list of providers.
 5. Select **Custom Properties**.
