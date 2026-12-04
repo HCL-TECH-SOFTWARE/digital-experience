@@ -1,4 +1,6 @@
-# Locating and Downloading DX Products
+---
+title: Locating and downloading DX products
+---
 
 At this point, you should have been able to register an account and secure access to the License and Delivery Portal site. For more information, refer to the [HCL Digital Experience offerings are now available for download from the My HCLSoftware portal](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0120373){target="_blank"} knowledge article.
 

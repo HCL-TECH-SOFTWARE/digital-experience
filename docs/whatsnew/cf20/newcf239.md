@@ -20,9 +20,9 @@ The following features and updates are available to customers installing HCL Dig
 
 **Digital Experience 9.5 Container Version**
 
+- DX IQ - Configuring cross-session memory
+- DX IQ - HTTPS support for the MCP Server
 - Helm values updates
-- IQ - Configuring cross-session memory
-- IQ - HTTPS support for the MCP Server
 - Search V2 - Search Admin UI
 - WAS, JDK, UBI, and iFix versions
 
@@ -39,10 +39,10 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Blueprint updates
 
 === "Containers"
-    The HCL DX Blueprint design system has been updated for CF239. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
+    The HCL DX Blueprint design system has been updated for CF239. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/239.0.0/?path=/docs/overview-changelog--documentation){target="_blank"}.
 
 === "On-Premises"
-    The HCL DX Blueprint design system has been updated for CF239. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
+    The HCL DX Blueprint design system has been updated for CF239. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/239.0.0/?path=/docs/overview-changelog--documentation){target="_blank"}.
 
 ### My HCLSoftware delivery portal
 
@@ -114,39 +114,36 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 ## Digital Experience 9.5 Container Version
 
+### DX IQ - Configuring cross-session memory
+
+=== "Containers"
+   You can now enable the optional cross-session memory feature in DX IQ. This feature allows DX IQ to store and reference context from past conversations. To enable cross-session memory, set `RAG_ENABLED` to `true` in your `custom-iq-values.yaml` file and upgrade the Helm release. For more information, refer to [Configuring cross-session memory](../../build_sites/iq/installation/enable-rag.md).
+
+### DX IQ - HTTPS support for the MCP Server
+
+=== "Containers"
+    DX IQ now supports HTTPS to secure connections between the MCP server and the DX IQ Integrator. HTTPS is disabled by default. For configuration instructions, refer to [Enabling HTTPS for the MCP Server](../../build_sites/iq/installation/configuring-mcp.md#enabling-https-for-the-mcp-server).
+
 ### Helm values updates
 
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf239).
-
-### IQ - Configuring cross-session memory
-
-=== "Containers"
-   You can now enable the optional cross-session memory feature in IQ. This feature allows IQ to store and reference context from past conversations. To enable cross-session memory, set `RAG_ENABLED` to `true` in your `custom-iq-values.yaml` file and upgrade the Helm release. For more information, refer to [Configuring cross-session memory](../../build_sites/iq/installation/enable-rag.md).
-
-### IQ - HTTPS support for the MCP Server
-
-=== "Containers"
-    IQ now supports HTTPS to secure connections between the MCP server and the IQ Integrator. HTTPS is disabled by default. For configuration instructions, refer to [Enabling HTTPS for the MCP Server](../../build_sites/iq/installation/configuring-mcp.md#enabling-https-for-the-mcp-server).
 
 ### Search V2 - Search Admin UI
 
 === "Containers"
     The Search Admin UI provides a centralized interface for managing Search V2 components. Administrators can configure content sources, crawlers, common field mappings, and native language support (NLS) translations from a single dashboard. You can access the UI either as a standalone application or directly within Practitioner Studio. For more information, refer to [Search Admin UI](../../build_sites/search_v2_admin_ui/index.md).
 
-### WAS, JDK, UBI, and iFix versions <!--update values-->
+### WAS, JDK, UBI, and iFix versions
 
 === "Containers"
     HCL DX 9.5 CF239 contains the following:
 
-    - [WebSphere Application Server (WAS) 9.0.5.28](../../get_started/system_requirements/traditional/supported_config.md#websphere-application-server)
-    - [Java Development Kit (JDK) 8.0.8.65](../../get_started/system_requirements/traditional/supported_config.md#java-sdk)
+    - [WebSphere Application Server (WAS) 9.0.5.29](../../get_started/system_requirements/traditional/supported_config.md#websphere-application-server)
+    - [Java Development Kit (JDK) 8.0.8.71](../../get_started/system_requirements/traditional/supported_config.md#java-sdk)
     - [Red Hat Universal Base Image (UBI)](../../deployment/install/container/image_list.md#hcl-dx-ubi-levels):
-        - Core and Remote Search: XXXXXXXXXXXXXX
-        - Other Images: XXXXXXXXXXXXXX
-    - iFix PH71453
-    - iFix PH71454
-    - iFix PH71590
+        - Core, Remote Search, and PostgreSQL Replication Manager: 8.10-1792742827
+        - Other Images: 9.8-1792742033
 
     For more information, refer to [WAS, JDK, UBI, and iFix versions](../../get_started/system_requirements/kubernetes/kubernetes-runtime.md#was-jdk-ubi-and-ifix-versions).
 
@@ -173,11 +170,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     The Woodburn Studio demo site in HCL DX was deprecated on August 05, 2025 and reached End of Support (EOS) on August 04, 2026. For more information, refer to [Deprecated features](../deprecated_features.md). It has been replaced by [Nex Haven](../../build_sites/nex_haven.md).
 
-## Access the latest HCL Digital Experience 9.5 Education Materials on HCLSoftware U <!--Update URL-->
+## Access the latest HCL Digital Experience 9.5 Education Materials on HCLSoftware U
 
 !!!note
     - Access HCLSoftware U resources for free. [Log in](https://hclsoftwareu.hcl-software.com/login-page){target="_blank"} or [Sign up](https://hclsoftwareu.hcl-software.com/hclsoftwareu-signup){target="_blank"} to get started. If you have further questions, [Contact us](https://hclsoftwareu.hcl-software.com/contactus){target="_blank"} or check the [FAQ](https://hclsoftwareu.hcl-software.com/frequently-asked-questions){target="_blank"}.
-    - To learn more about the new features in CF239, take the [DX CF239 interactive lesson](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D4727){target="_blank"} on HCLSoftware U. <!--Update URL-->
+    - To learn more about the new features in CF239, take the [DX CF239 interactive lesson](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D4745){target="_blank"} on HCLSoftware U.
 
 HCLSoftware U offers technical education for the HCLSoftware product portfolio, organized by practitioner role.
 

@@ -4,7 +4,7 @@ This section describes the DAM API that allows you to create a friendly URL for 
 
 !!! note
     -   Starting with CF207, the collection unique-name option is added, which can be used in the friendly URLs instead of the collection IDs.
-    -   By default, friendly URL feature is disabled. For instructions on how to enable and configure the friendly URLs, refer [Configure Friendly URLs](../../../manage_content/digital_assets/configuration/configure_dam_friendlyUrl.md).
+    -   By default, friendly URL feature is disabled. For instructions on how to enable and configure the friendly URLs, refer [Configuring Friendly URLs for DAM](../../../manage_content/digital_assets/configuration/configure_dam_friendlyUrl.md).
     -   A section called "URLs" has been added to the asset's inspector panel to allow users to copy the friendly URL & API URL
 
 !!!important "**Important:**"

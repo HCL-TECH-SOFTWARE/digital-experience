@@ -6,6 +6,8 @@ This section includes how-to articles about API-related content in HCL Digital E
 Learn how to create and execute a JSP file using the WCM API to update library access permissions and user roles in HCL DX.
 - **[How to create a JSP using the WCM `QueryService` API](./createJSPUsingWCMAPI.md)**  
 Learn how to create a JSP that uses the WCM `QueryService` API to select content based on an authoring template and a specific range of last modified dates.
+- **[How to determine the size of file and image components in a WCM library within a specified date range](./WCM_LIB_File_Image_Sizes.md)**  
+Learn how to run a JSP code sample that calculates the total size of file components and image components in a WCM library within a specified date range.  
 - **[How to limit the number of items returned by an iterator when using the WCM API](./LimitIteratorWCMAPI.md)**  
 Learn how to configure the `iterator.pagesize` custom property in HCL DX to control the maximum number of items returned by an iterator when using the WCM API.
 - **[How to use WCM API `findByName` method to retrieve top-level site areas](./findTopLevelSiteArea.md)**  
