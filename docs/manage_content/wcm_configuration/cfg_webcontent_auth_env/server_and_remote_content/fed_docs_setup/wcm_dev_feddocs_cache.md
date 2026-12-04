@@ -4,7 +4,7 @@ The federated documents feature uses the document list cache, the document data 
 
 -   The document list cache contains the list of document identifiers that are contained in the rule selection result of a specific user and a specific selection rule. The cache is activated by default with a default cache entry lifetime of 10 minutes.
 -   The document data cache contains the metadata of a specific document. The cache is activated by default with a default cache entry lifetime of 10 minutes.
--   The feed type cache contains the type of feed for a feed URL. The feed type can be Document Services, CMIS, or ATOM. The cache is activated by default with a default cache entry lifetime of 24 hours.
+-   The feed type cache contains the type of feed for a feed URL. The feed type can be Document Services, Content Management Interoperability Services, or ATOM. The cache is activated by default with a default cache entry lifetime of 24 hours.
 
 To tune these caches, you can configure the Cache Manager Service \(`WP CacheManagerService`\) in the WebSphere® Integrated Solutions Console by using the following properties:
 
@@ -22,5 +22,5 @@ The user-specific document list cache is explicitly invalidated each time the us
 
 
 ???+ info "Related information"
-    - [Setting service configuration properties](../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
+    - [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
 

@@ -7,6 +7,7 @@ The following features and updates are available to customers installing HCL Dig
 - Blueprint updates
 - My HCLSoftware delivery portal
 - New How-to articles now available
+- Selective ConfigEngine execution in `applyCF`
 
 **Digital Experience 8.5 and 9.0 Versions**
 
@@ -15,12 +16,15 @@ The following features and updates are available to customers installing HCL Dig
 
 **Digital Experience 9.5 Container Version**
 
+- Deploying DX and OpenSearch using GitOps
 - Helm values updates
+- PostgreSQL 18 support for external DAM databases
 - WAS, JDK, UBI, and iFix versions
 
 **Notices of deprecation**
 
 - Advanced Rich Text Editor (8.5, 9.0, and 9.5)
+- PostgreSQL 11 runtime in DAM `persistence-node` container (9.5)
 - Removal of automated Pod restart on ConfigMap updates (9.5)
 - Woodburn Studio demo site (9.5)
 
@@ -63,6 +67,14 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     A new batch of How-to articles has been migrated from the knowledge base to the HCL DX Help Center. For more information, refer to the [New and migrated articles](../../guide_me/howto/whatsnew.md#cf240) section.
 
+### Selective ConfigEngine execution in `applyCF`
+
+=== "Containers"
+    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
+
+=== "On-Premises"
+    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
+
 ## Digital Experience 8.5 and 9.0 Versions
 
 ### Extended Support option now available for DX versions 8.5 and 9.0
@@ -79,10 +91,20 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 ## Digital Experience 9.5 Container Version
 
+### Deploying DX and OpenSearch using GitOps
+
+=== "Containers"
+    The `hcl-dx-deployment` and `hcl-dx-search` Helm charts now support offline rendering with the `global.disableHelmLookupFunctions` flag, so you can deploy HCL DX and OpenSearch by using GitOps controllers such as Argo CD. For more information, refer to [Deploying DX using GitOps](../../deployment/install/container/helm_deployment/gitops_dx_deployment.md) and [Deploying OpenSearch using GitOps](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_gitops_opensearch.md).
+
 ### Helm values updates
 
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf240).
+
+### PostgreSQL 18 support for external DAM databases
+
+=== "Containers"
+    DX now supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
 
 ### WAS, JDK, UBI, and iFix versions
 
@@ -107,6 +129,13 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     The Advanced rich text editor (CKEditor) component in HCL DX was deprecated on August 05, 2025 and reached End of Support (EOS) on August 04, 2026. For more information, refer to [Deprecated features](../deprecated_features.md).
 
+### PostgreSQL 11 runtime in DAM `persistence-node` container (9.5)
+
+=== "Containers"
+    Starting from CF240, the DAM `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
+
+    Deployments running CF219 or earlier must first be upgraded to CF239 to migrate the PostgreSQL 11 data before upgrading to CF240. For more information, refer to [Upgrading to CF240 from CF219 or earlier](../../get_started/plan_deployment/container_deployment/dam_persistence_architecture.md#upgrading-to-cf240-from-cf219-or-earlier) and [Recently unsupported features](../unsupported_features.md#recently-unsupported-features).
+
 ### Removal of automated Pod restart on ConfigMap updates (9.5)
 
 === "Containers"
@@ -120,11 +149,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     The Woodburn Studio demo site in HCL DX was deprecated on August 05, 2025 and reached End of Support (EOS) on August 04, 2026. For more information, refer to [Deprecated features](../deprecated_features.md). It has been replaced by [Nex Haven](../../build_sites/nex_haven.md).
 
-## Access the latest HCL Digital Experience 9.5 Education Materials on HCLSoftware U <!--Update link-->
+## Access the latest HCL Digital Experience 9.5 Education Materials on HCLSoftware U
 
 !!!note
     - Access HCLSoftware U resources for free. [Log in](https://hclsoftwareu.hcl-software.com/login-page){target="_blank"} or [Sign up](https://hclsoftwareu.hcl-software.com/hclsoftwareu-signup){target="_blank"} to get started. If you have further questions, [Contact us](https://hclsoftwareu.hcl-software.com/contactus){target="_blank"} or check the [FAQ](https://hclsoftwareu.hcl-software.com/frequently-asked-questions){target="_blank"}.
-    - To learn more about the new features in CF240, take the [DX CF240 interactive lesson](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D4745){target="_blank"} on HCLSoftware U.
+    - To learn more about the new features in CF240, take the [DX CF240 interactive lesson](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcomponent%2Fsplms%2Flesson%2F%3Fid%3D4841){target="_blank"} on HCLSoftware U.
 
 HCLSoftware U offers technical education for the HCLSoftware product portfolio, organized by practitioner role.
 

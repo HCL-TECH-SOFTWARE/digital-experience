@@ -1,6 +1,6 @@
 # Configuring DAM Indexing
 
-This page contains instructions on how to add configurations of the OpenSearch middleware and enable Digital Asset Management (DAM) Indexing.
+This page contains instructions on how to add configurations of the OpenSearch middleware and enable Digital Asset Management (DAM) indexing.
 
 ## Prerequisite
 

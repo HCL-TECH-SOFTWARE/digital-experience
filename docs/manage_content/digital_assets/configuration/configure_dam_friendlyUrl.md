@@ -1,6 +1,6 @@
-# Configure Friendly URLs for Digital Asset Management
+# Configuring Friendly URLs for DAM
 
-Optional custom path definition to access the DAM resources using friendly URLs. A new context route is created based on the value defined in `friendlyUrlContextRoot`. By default, this feature is disabled with no value set for `friendlyUrlContextRoot`.
+Optional custom path definition to access the Digital Asset Management (DAM) resources using friendly URLs. A new context route is created based on the value defined in `friendlyUrlContextRoot`. By default, this feature is disabled with no value set for `friendlyUrlContextRoot`.
 
 ```yaml
 configuration:
