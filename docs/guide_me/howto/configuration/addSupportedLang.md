@@ -9,7 +9,7 @@
 You can configure and render localized content across your portal by registering new locales directly in HCL Digital Experience (DX). This article explains how to add a new supported locale to your HCL DX environment.
 
 !!!note
-     Before configuring the new locale, ensure that all relevant custom and standard portlets are updated to support the new language resource bundles. For more information, refer to [Adding a new language to render localized content](../../../deployment/manage/portal_admin_tools/language_support/supporting_new_language/add_newlanguage.md).
+     Before configuring the new locale, ensure that all relevant custom and standard portlets are updated to support the new language resource bundles. For more information, refer to [Adding a new language to render localized content](../../../deployment/manage/portal_admin_tools/language_support/supporting_new_language/add_newlanguage.md){target="_blank"}.
 
 ## Instructions
 
@@ -36,14 +36,12 @@ To register a new locale in the portal using XMLAccess, perform the following st
 
 2. To import the XML to the HCL DX server using XMLAccess:
 
-     1. Open a command prompt and navigate to the directory containing the XMLAccess client:
-          
+     1. Open a command prompt and navigate to the directory containing the XMLAccess client:  
           Windows: `wp_profile_root\PortalServer\bin`
-          
+
           Linux: `wp_profile_root/PortalServer/bin`
-     
-     2. Run the `xmlaccess` command with your administrator credentials, portal URL, and the XML input file:
-          
+
+     2. Run the `xmlaccess` command with your administrator credentials, portal URL, and the XML input file:  
           Windows:
 
           ```dos
@@ -55,15 +53,15 @@ To register a new locale in the portal using XMLAccess, perform the following st
           ```bash
           ./xmlaccess.sh -user admin_user_id -pwd admin_password -url http://hostname:port/wps/config -in input_file.xml -out result.xml
           ```
-     
+
           - `admin_user_id`: Change to the administrator username for your portal environment.
           - `admin_password`: Change to the password associated with your administrator user account.
           - `hostname:port`: Change to the fully qualified domain name (or IP address) and the HTTP port of your HCL DX server.
           - `input_file.xml`: Change to the full or relative path to the XML file created in step 1.
           - `result.xml`: Specify the file path where XMLAccess should output execution logs and server response messages.
 
-3. Alternatively, to import the XML file in HCL DX:
-     
+3. Alternatively, to import the XML file in HCL DX:  
+
      1. Log in to your HCL DX environment as an administrator.
      2. Open the **Administration** menu.
      3. In the left navigation pane, select **Production > XML Import**.
