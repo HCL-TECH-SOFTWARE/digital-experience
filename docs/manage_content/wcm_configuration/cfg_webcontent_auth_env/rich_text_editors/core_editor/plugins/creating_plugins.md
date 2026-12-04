@@ -192,7 +192,7 @@ You deploy a plugin by placing the file in the plugin directory of every Core po
     - The Helm value is available with the HCL DX Helm chart for CF240 and later.
     - For the WebEngine, use `configuration.webEngine.customConfigMaps` with the same values.
 
-    For a quick test, you can copy a file into a pod instead. A file that you copy this way is not kept when the pod is re-created. Copy the file to a temporary name that starts with a dot, and then rename it. The server serves only names that end in `.js`, so a file with the temporary name `.<file>.js.tmp` is never served. Do not use a temporary name that ends in `.js`. Run the commands from a system that has `kubectl` access to the cluster:
+    For a quick test, you can copy a file into a pod instead. A file that you copy this way reaches only the pod that you copy it to, and it is not kept when the pod is re-created. Copy the file to a temporary name that starts with a dot, and then rename it. The server serves only names that end in `.js`, so a file with the temporary name `.<file>.js.tmp` is never served. Do not use a temporary name that ends in `.js`. Run the commands from a system that has `kubectl` access to the cluster:
 
     1. Set the variables. Use `kubectl get pods -n <namespace>` to find the name of the Core pod.
 

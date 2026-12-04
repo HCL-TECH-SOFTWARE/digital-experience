@@ -478,7 +478,7 @@ Shows the keyboard shortcuts of the editor in a dialog. If the page provides a C
 
 ### word-count
 
-Shows the number of words below the editor. The plugin has no toolbar button and no settings. Hyphenated words such as `well-known` count as one word. URLs and email addresses count as one word. Emoji are not counted. For Chinese, Japanese, and Thai text, the count can differ from the Enhanced Editor. In a browser without word segmentation support, words are counted by spaces.
+Shows the number of words below the editor. The plugin has no toolbar button and no settings. Hyphenated words such as `well-known` count as one word. URLs and email addresses count as one word. Emoji are not counted. The plugin uses the word segmentation of the browser, and every browser has its own word counting rules. The same content can therefore show a different word count in different browsers, for example in Safari and Chrome. Use the count as a guide. For Chinese, Japanese, and Thai text, the count can also differ from the Enhanced Editor. In a browser without word segmentation support, words are counted by spaces.
 
 ### power-paste
 
