@@ -105,7 +105,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Expanded DAM PostgreSQL username characters
 
 === "Containers"
-    CF240 expands the allowed characters for DAM PostgreSQL usernames. Usernames can now include `@`, `-`, `*`, and `.`, in addition to the previously supported characters. The existing requirements for lowercase characters, maximum length, and reserved names still apply. For the complete requirements and configuration examples, see [Digital Asset Management PostgreSQL usernames](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#digital-asset-management-postgresql-usernames).
+    CF240 expands the allowed characters for DAM PostgreSQL usernames to include `@`, `-`, `*`, and `.` alongside the previously supported characters. Existing requirements for lowercase characters, length (up to 63 characters), and reserved names still apply.
+
+    In CF219, `Persistence DAM User Credential secret` usernames could start only with a lowercase letter or underscore and contain only lowercase letters, digits, underscores, and dollar signs.
+    
+    For full requirements and configuration examples, refer to [Digital Asset Management PostgreSQL usernames](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#digital-asset-management-postgresql-usernames).
 
 ### PostgreSQL 18 support for external DAM databases
 
