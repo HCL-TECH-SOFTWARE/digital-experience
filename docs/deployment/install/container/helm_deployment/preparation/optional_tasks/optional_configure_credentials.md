@@ -7,24 +7,28 @@ HCL Digital Experience (DX) 9.5 uses several credentials in its deployment to ma
 Upon initial deployment, passwords in HCL DX 9.5 are randomized and stored in secrets. Retrieve the randomized credentials using the following commands:
 
 To get the credentials for HCL DX Core administrative access, use:
+
 ```bash
 kubectl get secret <release-name>-core-wps --namespace <namespace> -o=jsonpath="{.data.username}" | base64 --decode | base64 --decode && echo
 kubectl get secret <release-name>-core-wps --namespace <namespace> -o=jsonpath="{.data.password}" | base64 --decode | base64 --decode && echo
 ```
 
 To get the credentials for IBM WebSphere Application Server (WAS) administrative access, use:
+
 ```bash
 kubectl get secret <release-name>-core-was --namespace <namespace> -o=jsonpath="{.data.username}" | base64 --decode | base64 --decode && echo
 kubectl get secret <release-name>-core-was --namespace <namespace> -o=jsonpath="{.data.password}" | base64 --decode | base64 --decode && echo
 ```
 
 To get the credentials for Config Wizard administrative access, use:
+
 ```bash
 kubectl get secret <release-name>-core-configwizard --namespace <namespace> -o=jsonpath="{.data.username}" | base64 --decode | base64 --decode && echo
 kubectl get secret <release-name>-core-configwizard --namespace <namespace> -o=jsonpath="{.data.password}" | base64 --decode | base64 --decode && echo
 ```
 
 To get the Remote Search credentials for IBM WAS administrative access, use:
+
 ```bash
 kubectl get secret <release-name>-remote-search-was --namespace <namespace> -o=jsonpath="{.data.username}" | base64 --decode | base64 --decode && echo
 kubectl get secret <release-name>-remote-search-was --namespace <namespace> -o=jsonpath="{.data.password}" | base64 --decode | base64 --decode && echo
@@ -145,7 +149,7 @@ If an LDAP is configured as the user registry, you must manually set the securit
 After you update the DAM database credentials, apply the updated Helm values or custom secrets by running a Helm upgrade. To confirm that the upgrade succeeded, perform the following steps:
 
 1. Run the Helm upgrade with your updated Helm values or custom secrets. For more information about the Helm upgrade command, refer to [Updating a Helm deployment](../../update_helm_deployment.md).
-    
+  
     ```bash
     helm upgrade -n <namespace> -f <custom-values-file> <release-name> <chart-package>
     ```
@@ -156,7 +160,7 @@ After you update the DAM database credentials, apply the updated Helm values or 
     - `<chart-package>`: The path to the HCL DX Helm chart package that you extracted during the preparation steps, for example, `hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz`.
 
 2. Load updated credentials into Pgpool.
-      
+
     If your chart version includes credential checksums, the upgrade automatically restarts Pgpool to load the updated credentials and a manual restart is not required.
 
     For older chart versions without credential checksums, restart Pgpool manually by running the following command:
@@ -181,19 +185,22 @@ After you update the DAM database credentials, apply the updated Helm values or 
     - `<release-name>`: The name of your Helm release.
     - `<namespace>`: The Kubernetes namespace of your HCL DX deployment.
 
-3. Verify that the `STATUS` column shows `Running` and the `READY` column shows `1/1`.
+4. Verify that the `STATUS` column shows `Running` and the `READY` column shows `1/1`.
 
 ## Upgrading credentials
 
 Before upgrading, ensure that the current credentials are [set properly](#updating-credentials) in the Helm values.
 
 ## Core security credentials
+
 The security credentials defined in the `security` section of the Helm values are necessary to pass the user credentials to the IBM WAS and HCL DX Core startup scripts. The behavior slightly differs depending on the user registry that is configured for HCL DX. Refer to [Registry Types](#registry-types).
 
 ## Remote Search security credentials
+
 Same as Core, when Remote Search is enabled, WAS admin credentials can be configured from the Helm chart. The behavior slightly differs depending on the user registry that is configured for HCL DX. Refer to [Registry Types](#registry-types).
 
 ## Config Wizard security credentials
+
 The following only takes effect when [Config Wizard is enabled](./optional_configure_apps.md#configuration-wizard-configuration).
 
 ### For CF212 and below upgrading to CF213 and beyond:
@@ -219,16 +226,17 @@ Alternatively, you can set the username `wpsadmin` and the correct password in a
     Please follow [the steps above](#for-cf212-and-below-upgrading-to-cf213-and-beyond) to resolve the error for the initial startup.
 
 Similar to Core and Remote Search, you can configure the Config Wizard admin credentials from the Helm chart. The behavior slightly differs depending on the user registry that is configured for HCL DX. Refer to [Registry Types](#registry-types).
- 
 
 ## Registry Types
 
 ### LDAP
+
 If [LDAP is configured](./optional_configure_apps.md#supported-ldap-configuration) in the Helm values under `configuration.core.ldap`, the core security credentials need to be manually set to the credentials of the administrator user(s) from LDAP and kept up to date manually in the helm chart if the users are changed in the LDAP. The credentials are used in several startup and configuration scripts. Changes in the helm values will not cause any changes to the LDAP users.
 
 To learn how to manually change credentials, refer to [Updating user ID and passwords](../../../../../manage/security/people/authentication/updating_userid_pwd/index.md).
 
 ### File-based user registry
+
 If no LDAP is configured in the Helm values, HCL DX is configured with a default file-based user repository. In this case, the security credentials for Core, Config Wizard and Remote Search that are specified in the `custom-values.yaml` are applied to the file-based registry. This means that any changes to the values are automatically reflected in the administrator user accounts for Websphere and DX.
 
 | Value | Effect |
@@ -325,7 +333,7 @@ Once the secret is created inside the cluster, you can now reference them in the
 
 #### 3. Check the Required Attributes in Secrets
 
-There are multiple credentials used in HCL DX 9.5. Each application has different required attributes for credentials. If you want to use a secret to configure credentials for a specific application, check the data attributes of the secret that you are using. This is for the Helm chart to map and have those values passed or cascaded accordingly to each application. 
+There are multiple credentials used in HCL DX 9.5. Each application has different required attributes for credentials. If you want to use a secret to configure credentials for a specific application, check the data attributes of the secret that you are using. This is for the Helm chart to map and have those values passed or cascaded accordingly to each application.
 
 The username in the `Persistence DAM User Credential secret` must meet the [DAM PostgreSQL username requirements](#digital-asset-management-postgresql-usernames).
 
@@ -335,7 +343,7 @@ The username in the `Persistence DAM User Credential secret` must meet the [DAM 
 Here's a list of the required credential attributes for each application:
 
 | Secrets | Helm Reference | Required Attributes | Application |
-|-----------------------------------------------|--------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|-------------------|
+|---------|----------------|---------------------|-------------|
 | Core WAS Credential secret | `security.core.customWasSecret` | `username` <br> `password` | Core |
 | Core WPS Credential secret | `security.core.customWpsSecret` | `username`  <br> `password` | Core |
 | Core Config Wizard Credential secret | `security.core.customConfigWizardSecret` | `username`  <br> `password` | Core (Config Wizard) |
@@ -354,6 +362,7 @@ Here's a list of the required credential attributes for each application:
 | Remote Search WAS Credential secret | `security.remoteSearch.customWasSecret` | `username` <br> `password` | Remote Search |
 
 **Core WAS Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -370,6 +379,7 @@ type: "Opaque"
 ```
 
 **Core WPS Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -386,6 +396,7 @@ type: "Opaque"
 ```
 
 **Core Config Wizard Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -402,6 +413,7 @@ type: "Opaque"
 ```
 
 **Core LDAP Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -445,6 +457,7 @@ type: "Opaque"
 ```
 
 **Core Content AI Secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -459,6 +472,7 @@ type: "Opaque"
 ```
 
 **DAM Plugin Google Vision Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -475,6 +489,7 @@ type: "Opaque"
 ```
 
 **DAM Plugin Kaltura Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -491,6 +506,7 @@ type: "Opaque"
 ```
 
 **Persistence Connection Pool Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -507,6 +523,7 @@ type: "Opaque"
 ```
 
 **Persistence DAM User Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -523,6 +540,7 @@ type: "Opaque"
 ```
 
 **Persistence Replication Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -539,6 +557,7 @@ type: "Opaque"
 ```
 
 **Persistence User Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -555,6 +574,7 @@ type: "Opaque"
 ```
 
 **Image Processor Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -569,6 +589,7 @@ type: "Opaque"
 ```
 
 **License Manager Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -585,6 +606,7 @@ type: "Opaque"
 ```
 
 **Open LDAP Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
@@ -601,6 +623,7 @@ type: "Opaque"
 ```
 
 **Remote Search WAS Credential secret**
+
 ```yaml
 apiVersion: "v1"
 kind: "Secret"
