@@ -23,6 +23,7 @@ This section contains the newly created and migrated how-to articles. The articl
 |Migrated|Configuration|[How to add a new supported locale or language to HCL DX](./configuration/addSupportedLang.md)|
 |Migrated|API|[How to determine the size of file and image components in a WCM library within a specified date range](./api/WCM_LIB_File_Image_Sizes.md)|
 |Migrated|Search|[How to include files located in WCM File Resource Components in search results](./search/IncludeFilesInSearchResults.md)|
+|Migrated|API|[How to retrieve the file name of a file resource element using WCM API](./api/retrieveFileNameInResourceElement.md)|
 
 ## CF239
 

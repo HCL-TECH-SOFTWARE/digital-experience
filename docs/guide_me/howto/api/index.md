@@ -10,6 +10,8 @@ Learn how to create a JSP that uses the WCM `QueryService` API to select content
 Learn how to run a JSP code sample that calculates the total size of file components and image components in a WCM library within a specified date range.  
 - **[How to limit the number of items returned by an iterator when using the WCM API](./LimitIteratorWCMAPI.md)**  
 Learn how to configure the `iterator.pagesize` custom property in HCL DX to control the maximum number of items returned by an iterator when using the WCM API.
+- **[How to retrieve the file name of a file resource element using WCM API](./retrieveFileNameInResourceElement.md)**  
+Learn how to use WCM API to iterate through content items and extract the file name stored within a file resource element.
 - **[How to use WCM API `findByName` method to retrieve top-level site areas](./findTopLevelSiteArea.md)**  
 Learn how to retrieve top-level site areas using the WCM API `findByName` method and `DocumentTypes.Site` parameter.
 - **[How to use WCM API to generate a URL based on the locale of the request](./generateURLWCMAPI.md)**  

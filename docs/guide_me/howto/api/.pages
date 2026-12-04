@@ -5,6 +5,7 @@ nav:
     - createJSPUsingWCMAPI.md
     - WCM_LIB_File_Image_Sizes.md
     - LimitIteratorWCMAPI.md
+    - retrieveFileNameInResourceElement.md
     - findTopLevelSiteArea.md
     - generateURLWCMAPI.md
     - searchPagesInPortalSiteLibrary.md
