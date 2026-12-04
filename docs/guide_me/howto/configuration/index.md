@@ -2,6 +2,8 @@
 
 This section includes how-to articles about configuration in HCL Digital Experience (DX).  
 
+- **[How to add a new supported locale or language to HCL DX](./addSupportedLang.md)**  
+Learn how to register a new supported language or locale in HCL DX by preparing and importing an XMLAccess configuration script.
 - **[How to add a robots.txt file in DX container environments](./DeployRobots.md)**  
 Learn how to add a robots.txt file in your HCL DX environment to control how search engines crawl and index your site.  
 - **[How to change cell and node names in a standalone HCL DX environment](./ChangeCellandNodeName.md)**  
