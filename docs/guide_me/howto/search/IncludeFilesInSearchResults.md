@@ -19,7 +19,7 @@ The WCM seedlist indexes WCM content items, which provide the required rendering
   
 If files linked through content items do not appear in search results, verify that attachment indexing is enabled in the search service properties:
 
-1. Log in to  WebSphere Integrated Solutions Console as an administrator.
+1. Log in to the IBM WebSphere Integrated Solutions Console as an administrator.
 
     Example:
 
@@ -38,4 +38,4 @@ If files linked through content items do not appear in search results, verify th
 6. Select **Apply**.
 
 !!!note
-    For more information, refer to [Configuring Web Content Manager search options](../../../build_sites/search/cfg_dx_search/wcm_config_search.md).  
+    For more information, refer to [Configuring Web Content Manager search options](../../../build_sites/search/cfg_dx_search/wcm_config_search.md){target="_blank"}.  
