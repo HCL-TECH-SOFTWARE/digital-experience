@@ -77,6 +77,6 @@ Map the HTML Component inside a Presentation Template to render the form on your
 1. In HCL DX, go to **Web Content > Authoring**.
 2. Open an existing Presentation Template.
 3. Select **Insert Tag**.
-4. For tag type, select **Component** and choose the HTML component you created. 
+4. For tag type, select **Component** and choose the HTML component you created.  
 5. Select **OK > Save and Close**.  
-6. Preview or go to the published page to send a test email and verify successful delivery and redirection.
+6. Preview or go to the published page to send a test email and verify successful delivery and redirection.  
