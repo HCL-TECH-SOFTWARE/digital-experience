@@ -1,9 +1,9 @@
-# Accessing IQ
+# Accessing DX IQ
 
-This section explains how to access the IQ AI assistant from within HCL Digital Experience (DX).
+This section explains how to access the HCL Digital Experience (DX) IQ AI assistant from within DX.
 
 !!! info "Availability"
-    The IQ chat button is only visible to users whose environment and accounts meet the core [IQ Prerequisites](enable.md#prerequisites).
+    The DX IQ chat button is only visible to users whose environment and accounts meet the core [DX IQ Prerequisites](enable.md#prerequisites).
 
 To open the assistant, select the **Open IQ chat** button. Depending on the page or application you are using, the button location and display mode vary:
 
@@ -19,7 +19,7 @@ On standard DX pages, access the assistant by selecting the **Open IQ chat** spa
 1. Log in to HCL DX and navigate to the **Dashboard**.
 2. Select the **Open IQ chat** button in the toolbar.
 
-    ![IQ Side Panel Opens](../../assets/HCL_IQ_Side_Panel_Initial_View.png "IQ side panel opens"){: style="display: block; margin: 0 auto;"}
+    ![DX IQ Side Panel Opens](../../assets/HCL_IQ_Side_Panel_Initial_View.png "DX IQ side panel opens"){: style="display: block; margin: 0 auto;"}
 
 ## Opening the compact view
 
@@ -29,4 +29,4 @@ On pages where the panel view is incompatible with the page layout (such as **Si
 
 2. Select the **Open IQ chat** button at the bottom-corner of the page to open the compact view chat window.
 
-    ![IQ Compact view Opens](../../assets/HCL_IQ_Compact_Chat_Initial_View.png "IQ Compact view opens"){: style="display: block; margin: 0 auto;"}
+    ![DX IQ Compact view Opens](../../assets/HCL_IQ_Compact_Chat_Initial_View.png "DX IQ Compact view opens"){: style="display: block; margin: 0 auto;"}

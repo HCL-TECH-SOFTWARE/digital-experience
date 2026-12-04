@@ -1,4 +1,4 @@
-# Configure aspect ratios for crop
+# Configuring aspect ratios for crop
 
 `cropAspectRatio` can be configured in `values.yaml` under `configurations` section of `digitalAssetManagement`.
 
@@ -14,7 +14,7 @@ configuration:
       - "5:4"
 ```
 
-`cropAspectRatio` is an array of aspect ratio string, which is passed to DAM as an environment variable.
+`cropAspectRatio` is an array of aspect ratio string, which is passed to Digital Asset Management (DAM) as an environment variable.
 
 Newly added aspect ratios can be seen while editing an image:
 

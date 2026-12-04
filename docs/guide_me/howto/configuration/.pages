@@ -1,6 +1,7 @@
 title: Configuration
 nav:
     - index.md
+    - addSupportedLang.md
     - DeployRobots.md
     - ChangeCellandNodeName.md
     - DefaultPortletConfig.md

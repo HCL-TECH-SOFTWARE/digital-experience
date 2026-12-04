@@ -1,4 +1,6 @@
-# Managing your MHS portal account
+---
+title: Managing your My HCLSoftware portal account
+---
 
 For instructions on how to view the software entitlements and associated maintenance for your organization in My HCLSoftware (MHS), refer to the HCL Support knowledge article: [How to Manage account membership in My HCLSoftware portal (MHS)](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0120188){target="_blank"}.
 
