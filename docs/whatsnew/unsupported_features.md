@@ -9,6 +9,7 @@ Newly unsupported features and themes must be removed prior to migration.
 
 |Category|Unsupported|Recommended Action|Effective Date|
 |--------|-----------|------------------|--------------|
+|Deploying|PostgreSQL 11 runtime in the Digital Asset Management (DAM) `persistence-node` container|Starting CF240, the DAM `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. Deployments running CF219 or earlier must first be upgraded to CF239 to migrate the PostgreSQL 11 data before upgrading to CF240. For more information, refer to [Digital Asset Management persistence](../get_started/plan_deployment/container_deployment/dam_persistence_architecture.md#supported-postgresql-and-replication-manager-components).|CF240|
 |Configuring Web Content Manager|Ephox EditLive! Java based Rich Text Editor|The Ephox EditLive! Java based Rich Text Editor is no longer supported. You can also use the CK Editor as an alternative to Ephox EditLive!|December 2020|
 
 ## Previously unsupported features

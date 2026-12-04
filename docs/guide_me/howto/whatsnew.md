@@ -20,13 +20,14 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
+|Migrated|API|[How to determine the size of file and image components in a WCM library within a specified date range](./api/WCM_LIB_File_Image_Sizes.md)|
 |Migrated|Search|[How to include files located in WCM File Resource Components in search results](./search/IncludeFilesInSearchResults.md)|
-
 
 ## CF239
 
 | Type | Category | Article |
 |------|----------|---------|
+|Migrated|Administration|[How to add applications to the Application Palette in batches](./administration/AddAppsInBatches.md)|
 |Migrated|Administration|[How to deny IBM Integrated Solutions Console access in Kubernetes](./administration/DenyAdminConsoleIngressk8.md)|
 |Migrated|Administration|[How to hide the impersonation button for non-administrator users](./administration/HideImpersonationButton.md)|
 |Migrated|Administration|[How to use a custom temporary directory with ConfigEngine](./administration/ConfigEngineAltTempDir.md)|

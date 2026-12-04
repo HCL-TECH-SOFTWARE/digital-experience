@@ -5,7 +5,26 @@ This page summarizes Helm values updates across DX releases. Each table below de
 !!!note
     For more information on the keys described in this page, including their possible values and usage, refer to the downloadable sample `values.yaml` in [Prepare Configuration - The default HCL DX 9.5 `values.yaml` file](../deployment/install/container/helm_deployment/preparation/mandatory_tasks/prepare_configuration.md#the-default-hcl-dx-95-valuesyaml-file).
 
+### CF240
+
 ### CF239
+
+**Added Keys:**
+
+| Key | Default Value |
+|-----|---------------|
+| configuration.searchMiddleware.adminUI.enabled | false | <!-- Commit: dc08172f, Author: Kristine Gazeline Apalla, Date: 2026-09-24 -->
+| configuration.webEngine.propertiesFilesAdditions | {} | <!-- Commit: 1e217300, Author: Niki Phon, Date: 2026-09-28 -->
+
+**Removed Keys:**
+
+| Key |
+|-----|
+| incubator.configuration.searchMiddleware.adminUI.enabled | 
+
+**Changed Values:**
+
+None
 
 ### CF238
 

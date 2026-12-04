@@ -1,0 +1,7 @@
+title: Server and remote content settings
+nav:
+    - index.md
+    - wcm_config_ecm_whitelist.md
+    - Setting up support for federated documents: fed_docs_setup
+    - wcm_config_importbuffer.md
+    - wcm_config_time-outs.md
