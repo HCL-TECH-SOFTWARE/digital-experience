@@ -19,4 +19,5 @@ nav:
     - HideXPoweredByHeader.md
     - RemoveStateInformationFromURL.md
     - WcmImageDisplayIssueInFirefox.md
+    - sendEmailUsingWCMMailModule.md  
     - SetGenericJVMArgumentsCorePod.md
