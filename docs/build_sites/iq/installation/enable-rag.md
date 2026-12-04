@@ -1,15 +1,15 @@
 # Configuring cross-session memory
 
-This topic describes how to enable and configure cross-session memory for IQ. Enabling this feature allows IQ to store semantic chunks of past conversations in a vector database. When processing a query, IQ retrieves relevant context from the database and injects it into the system prompt so the model can reference information from previous sessions.
+This topic describes how to enable and configure cross-session memory for HCL Digital Experience (DX) IQ. Enabling this feature allows DX IQ to store semantic chunks of past conversations in a vector database. When processing a query, DX IQ retrieves relevant context from the database and injects it into the system prompt so the model can reference information from the same user's previous sessions. Without cross-session memory, the model can use only the context of the active session.
 
-Cross-session memory is powered by Retrieval-Augmented Generation (RAG) and uses `pgvector`, a PostgreSQL extension, for vector storage. The PostgreSQL database used for IQ session persistence stores RAG chunks alongside your IQ data.
+Cross-session memory is powered by Retrieval-Augmented Generation (RAG) and uses `pgvector`, a PostgreSQL extension, for vector storage. The PostgreSQL database used for DX IQ session persistence stores RAG chunks alongside your DX IQ data.
 
 ## Prerequisites
 
 Before enabling cross-session memory, verify that the following conditions are met:
 
-- A PostgreSQL database is connected to IQ and has the `pgvector` extension enabled. For setup instructions, refer to [Preparing the database](prepare-database.md) and Step 6 of [Configuring an external database](prepare-database.md#configuring-an-external-database).
-- Your LiteLLM proxy has the embedding model aliases registered. IQ calls one of two fixed aliases, `iq-multilingual-embed` or `iq-embed`, depending on the value of `USE_MULTILINGUAL_EMBEDDINGS`. For instructions, refer to [Registering embedding models for cross-session memory](deploy-litellm.md#registering-embedding-models-for-cross-session-memory).
+- A PostgreSQL database is connected to DX IQ and has the `pgvector` extension enabled. For setup instructions, refer to [Preparing the database](prepare-database.md) and Step 6 of [Configuring an external database](prepare-database.md#configuring-an-external-database).
+- Your LiteLLM proxy has the embedding model aliases registered. DX IQ calls one of two fixed aliases, `iq-multilingual-embed` or `iq-embed`, depending on the value of `USE_MULTILINGUAL_EMBEDDINGS`. For instructions, refer to [Registering embedding models for cross-session memory](deploy-litellm.md#registering-embedding-models-for-cross-session-memory).
 - The value of `EMBEDDING_DIMENSIONS` matches the output dimension of the registered embedding model.
 
 ## Configuring parameters
@@ -30,7 +30,7 @@ environment:
 
 ### Configuring the embedding model
 
-IQ selects which LiteLLM proxy alias to call based on the `USE_MULTILINGUAL_EMBEDDINGS` setting.
+DX IQ selects which LiteLLM proxy alias to call based on the `USE_MULTILINGUAL_EMBEDDINGS` setting.
 
 - Set to `true` (default) to call `iq-multilingual-embed` through LiteLLM.
 - Set to `false` to call `iq-embed` through LiteLLM.
@@ -52,7 +52,7 @@ environment:
 
 #### Embedding model compatibility
 
-IQ is tested and validated with Cohere v4 for the `iq-multilingual-embed` model. Alternative embedding models might work, but compatibility is not guaranteed.
+DX IQ is tested and validated with Cohere v4 for the `iq-multilingual-embed` model. Alternative embedding models might work, but compatibility is not guaranteed.
 
 If you choose to use alternative embedding models:
 
@@ -61,7 +61,7 @@ If you choose to use alternative embedding models:
 
 ### Configuring chunking behavior
 
-IQ splits conversation messages into overlapping text chunks before embedding them. The chunking parameters determine chunk boundaries, which controls how many vector entries are created and indexed in the database.
+DX IQ splits conversation messages into overlapping text chunks before embedding them. The chunking parameters determine chunk boundaries, which controls how many vector entries are created and indexed in the database.
 
 !!! warning "Locked parameters"
     Changing `RAG_CHUNK_SIZE`, `RAG_CHUNK_OVERLAP`, or `RAG_CHUNK_SEPARATORS` after initial startup requires recreating the RAG tables. For instructions, refer to [Changing RAG and embedding configuration](#changing-rag-and-embedding-configuration).
@@ -105,30 +105,30 @@ environment:
 | Parameter | Default | Description |
 | --------- | ------- | ----------- |
 | `RAG_TOP_K` | `5` | The maximum number of relevant chunks to retrieve per query. |
-| `RAG_MIN_SIMILARITY` | `0` | The minimum cosine similarity score (`0` to `1`) a chunk must reach to be included in the results. Set a value such as `0.6` to filter out low-relevance chunks. |
+| `RAG_MIN_SIMILARITY` | `0.35` | The minimum cosine similarity score (`0` to `1`) a chunk must reach to be included in the results. Set a value such as `0.6` to filter out low-relevance chunks. |
 
 For example, setting `RAG_TOP_K` to `8` and `RAG_MIN_SIMILARITY` to `0.7` retrieves up to eight context chunks per query while discarding any chunk with a cosine similarity score lower than `0.7`.
 
 ## Applying the configuration
 
-To apply your parameter settings and enable cross-session memory, upgrade the IQ Helm release:
+To apply your parameter settings and enable cross-session memory, upgrade the DX IQ Helm release:
 
 !!! important
-    Include all RAG variables in the same `custom-iq-values.yaml` file used for your IQ deployment. Because all RAG configuration is injected through `environment.pod.integrator`, a `helm upgrade` run without `-f custom-iq-values.yaml` resets these variables to their defaults and silently disables cross-session memory.
+    Include all RAG variables in the same `custom-iq-values.yaml` file used for your DX IQ deployment. Because all RAG configuration is injected through `environment.pod.integrator`, a `helm upgrade` run without `-f custom-iq-values.yaml` resets these variables to their defaults and silently disables cross-session memory.
 
 ```bash
 helm upgrade <IQ_RELEASE_NAME> \
   https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-  --namespace <IQ_NAMESPACE> \
+  --namespace <DX_NAMESPACE> \
   -f custom-iq-values.yaml
 ```
 
-- `<IQ_RELEASE_NAME>`: The IQ Helm release name (for example, `dx-iq`).
-- `<IQ_NAMESPACE>`: The namespace where IQ is deployed.
+- `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
 - `<YOUR_REPOSITORY_FQDN_AND_PATH>`: The repository fully qualified domain name (FQDN) and path.
-- `<IQ_HELM_CHART_VERSION>`: The IQ Helm chart version.
+- `<IQ_HELM_CHART_VERSION>`: The DX IQ Helm chart version.
+- `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
 
-On startup, IQ creates the `rag_chunks` and `rag_embedding_metadata` tables in the existing IQ database if they do not exist. Manual schema migration is not required.
+On startup, DX IQ creates the `rag_chunks` and `rag_embedding_metadata` tables in the existing DX IQ database if they do not exist. Manual schema migration is not required.
 
 ## Changing RAG and embedding configuration
 
@@ -143,9 +143,9 @@ The following parameters are locked after initial startup because they determine
 Changing locked parameters in an active deployment invalidates existing stored data. To apply new values, drop the RAG tables and upgrade the Helm release.
 
 !!! warning
-    Dropping RAG tables permanently deletes cross-session memory for all users. IQ recreates the tables when the pod restarts, but historical context is lost. Before changing the RAG configuration in a production deployment, take a full IQ database backup. For more information, refer to [Backing up and restoring data](backup-restore.md).
+    Dropping RAG tables permanently deletes cross-session memory for all users. DX IQ recreates the tables when the pod restarts, but historical context is lost. Before changing the RAG configuration in a production deployment, take a full DX IQ database backup. For more information, refer to [Backing up and restoring data](backup-restore.md).
 
-1. Connect to your IQ PostgreSQL database.
+1. Connect to your DX IQ PostgreSQL database.
 2. Drop the RAG tables:
 
     ```sql
@@ -154,20 +154,23 @@ Changing locked parameters in an active deployment invalidates existing stored d
     ```
 
 3. Update your `custom-iq-values.yaml` file with the new parameter values.
-4. Upgrade the IQ Helm release to apply the new values:
+4. Upgrade the DX IQ Helm release to apply the new values:
 
     ```bash
     helm upgrade <IQ_RELEASE_NAME> \
       https://<YOUR_REPOSITORY_FQDN_AND_PATH>/<IQ_HELM_CHART_VERSION>.tgz \
-      --namespace <IQ_NAMESPACE> \
+      --namespace <DX_NAMESPACE> \
       -f custom-iq-values.yaml
     ```
 
-    IQ automatically recreates the RAG tables on pod startup with the new configuration.
+    - `<IQ_RELEASE_NAME>`: The DX IQ Helm release name (for example, `dx-iq`).
+    - `<DX_NAMESPACE>`: The Kubernetes namespace where DX is deployed (for example, `dxns`).
+
+    DX IQ automatically recreates the RAG tables on pod startup with the new configuration.
 
 ## Managing stored data
 
-IQ does not automatically delete RAG chunks. You must schedule and run SQL cleanup on your database.
+DX IQ does not automatically delete RAG chunks. You must schedule and run SQL cleanup on your database.
 
 ### Checking table size
 
@@ -201,7 +204,7 @@ DELETE FROM rag_chunks
 WHERE "userId" = '<USER_ID>';
 ```
 
-`<USER_ID>`: The IQ user identifier for the user whose data you are erasing.
+`<USER_ID>`: The DX IQ user identifier for the user whose data you are erasing.
 
 !!! tip "Audit logging for compliance"
     For GDPR and data governance compliance, ensure that your organization maintains audit logs of all data deletion operations. Most database management systems and cloud providers support query auditing. Consider enabling database audit logging to track who executed deletion queries, when they were executed, and what data was affected. Refer to your database provider's documentation for audit logging configuration.
@@ -215,7 +218,7 @@ DELETE FROM rag_chunks
 WHERE "sessionId" = '<SESSION_ID>';
 ```
 
-`<SESSION_ID>`: The IQ session identifier.
+`<SESSION_ID>`: The DX IQ session identifier.
 
 ## Next steps
 
@@ -223,11 +226,11 @@ After configuring cross-session memory:
 
 1. [Validate the deployment](validation.md).
 2. [Set up database backups](backup-restore.md) to protect stored context.
-3. [Review IQ environment variables](environment-variables.md) to configure optional settings.
+3. [Review DX IQ environment variables](environment-variables.md) to configure optional settings.
 
 ???+ info "Related information"
     - [Deploying LiteLLM](deploy-litellm.md)
-    - [IQ environment variables](environment-variables.md)
+    - [DX IQ environment variables](environment-variables.md)
     - [Preparing the database](prepare-database.md)
-    - [Deploying IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
+    - [Deploying DX IQ services](../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_deploy_iq_services.md)
     - [Troubleshooting cross-session memory (RAG)](../troubleshooting.md#cross-session-memory)
