@@ -20,6 +20,7 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
+|Migrated|Themes|[How to add a logout link to your site theme](./themes/AddLogoutLinkToSite.md)|
 |Migrated|Configuration|[How to add a new supported locale or language to HCL DX](./configuration/addSupportedLang.md)|
 |Migrated|Configuration|[How to configure a default fallback page for rendering WCM content](./configuration/ConfigureFallbackPageforWCM.md)|
 |Migrated|API|[How to determine the size of file and image components in a WCM library within a specified date range](./api/WCM_LIB_File_Image_Sizes.md)|
