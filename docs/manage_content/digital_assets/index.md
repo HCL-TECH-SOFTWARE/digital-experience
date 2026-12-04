@@ -22,7 +22,7 @@ You can also view this demo in other languages:
 
 Follow these steps to install, configure, and use the HCL DX 9.5 DAM features.
 
-- **[Configure HCL Digital Asset Management](./configuration/index.md)**  
+- **[Configuring HCL Digital Asset Management](./configuration/index.md)**  
 This section provides steps on how to configure HCL DAM for specific use.
 - **[Usage of HCL Digital Asset Management](./usage/index.md)**  
 This section provides steps on upload, manage, and modify rich media assets and collections using HCL DAM.

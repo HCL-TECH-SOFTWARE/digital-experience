@@ -20,12 +20,21 @@ This section contains the newly created and migrated how-to articles. The articl
 
 | Type | Category | Article |
 |------|----------|---------|
+|Migrated|Themes|[How to add a logout link to your site theme](./themes/AddLogoutLinkToSite.md)|
+|Migrated|Configuration|[How to add a new supported locale or language to HCL DX](./configuration/addSupportedLang.md)|
+|Migrated|Configuration|[How to configure a default fallback page for rendering WCM content](./configuration/ConfigureFallbackPageforWCM.md)|
+|Migrated|API|[How to determine the size of file and image components in a WCM library within a specified date range](./api/WCM_LIB_File_Image_Sizes.md)|
 |Migrated|Administration|[How to identify which hosts are sending requests to HCL DX](./administration/IdentifyHostsSendingRequeststoDX.md)|
+|Migrated|Search|[How to include files located in WCM File Resource Components in search results](./search/IncludeFilesInSearchResults.md)|
+|Migrated|API|[How to retrieve the file name of a file resource element using WCM API](./api/retrieveFileNameInResourceElement.md)|
+|Migrated|Configuration|[How to send emails using the WCM mail module](./configuration/sendEmailUsingWCMMailModule.md)|
+|Migrated|WCM|[How to verify public render parameters in the HCL DX Web Content Viewer](./wcm/VerifyPublicRenderParameters.md)|
 
 ## CF239
 
 | Type | Category | Article |
 |------|----------|---------|
+|Migrated|Administration|[How to add applications to the Application Palette in batches](./administration/AddAppsInBatches.md)|
 |Migrated|Administration|[How to deny IBM Integrated Solutions Console access in Kubernetes](./administration/DenyAdminConsoleIngressk8.md)|
 |Migrated|Administration|[How to hide the impersonation button for non-administrator users](./administration/HideImpersonationButton.md)|
 |Migrated|Administration|[How to use a custom temporary directory with ConfigEngine](./administration/ConfigEngineAltTempDir.md)|

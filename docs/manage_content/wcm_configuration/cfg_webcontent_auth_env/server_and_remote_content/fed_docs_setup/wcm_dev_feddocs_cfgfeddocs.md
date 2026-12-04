@@ -5,7 +5,7 @@ Configure the federated documents feature to specify information about the sourc
 When the portal retrieves documents from a remote server, authentication might be required to access the documents on the remote server. You can use several types of authentication:
 
 -   Single sign-on \(SSO\) between the portal and the remote server
--   User name and password information in the user interface. Only HTTP basic authentication is supported for CMIS servers.
+-   User name and password information in the user interface. Only HTTP basic authentication is supported for Content Management Interoperability Services (CMIS) servers.
 -   Credential vault slots that handle HTTP authentication
 
 In addition to enabling or disabling credential vault slots for authentication, you can identify the servers that provide documents. For each server, you can define characteristics such as the type of document that the server returns and the title that is used to identify the server.
@@ -129,5 +129,5 @@ In addition to enabling or disabling credential vault slots for authentication, 
 
 
 ???+ info "Related information"
-    - [Creating a federated documents selection rule](../../../wcm_authoring/authoring_portlet/content_management_artifacts/feddocs/wcm_dev_feddocs_createrule.md)
+    - [Creating a federated documents selection rule](../../../../wcm_authoring/authoring_portlet/content_management_artifacts/feddocs/wcm_dev_feddocs_createrule.md)
 
