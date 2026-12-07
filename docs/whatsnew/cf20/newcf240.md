@@ -18,6 +18,7 @@ The following features and updates are available to customers installing HCL Dig
 
 - Deploying DX and OpenSearch using GitOps
 - Helm values updates
+- Presentation Designer - Feature updates
 - WAS, JDK, UBI, and iFix versions
 
 **Notices of deprecation**

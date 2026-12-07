@@ -6,7 +6,7 @@ Static elements are predefined elements that display content exactly as it appea
 
 ## Container
 
-The Container element (```<div>...</div>```) is a block that groups other elements. You can place other user elements inside a container and apply styling options.
+The **Container** element (```<div>...</div>```) is a block that groups other elements. You can place other user elements inside a container and apply styling options.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Container.png)
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Container_Applied_Styles.png)
@@ -27,7 +27,7 @@ To add and resize a container, perform the following steps:
 
 ## Text
 
-Static text elements (such as `<p>Content goes here</p>`) display text that you edit directly on the canvas, including headings, paragraphs, and other text.
+Static **text** element (such as `<p>Content goes here</p>`) displays text that you edit directly on the canvas, including headings, paragraphs, and other text.
 
 To add and edit the text, perform the following steps:
 
@@ -49,7 +49,7 @@ The following screenshot shows three text elements in different states:
 
 ## Link
 
-Static link elements (for example, ```<a href="https://example.com">Click Here</a>```) create clickable hyperlinks to websites or other resources. You can edit the link text directly on the canvas and apply styles in the **Style items** panel.
+Static **link** element (for example, ```<a href="https://example.com">Click Here</a>```) creates clickable hyperlinks to websites or other resources. You can edit the link text directly on the canvas and apply styles in the **Style items** panel.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Link.png)
 
@@ -66,7 +66,7 @@ To set the destination URL (`href` attribute), perform the following steps:
 
 ### Display the link as an image
 
-By default, a link element displays text. To display a link as an image (for example, `<a href="https://example.com"><img src="image-url.jpg" alt="Description"/></a>`), complete the following steps:
+By default, a **link** element displays text. To display a link as an image (for example, `<a href="https://example.com"><img src="image-url.jpg" alt="Description"/></a>`), complete the following steps:
 
 1. Select the **Link** element on the canvas.
 2. Select **Configure** on the element toolbar.
@@ -105,7 +105,7 @@ By default, a link element displays text. To display a link as an image (for exa
 
 ## Button
 
-The Button element (for example, `<a href="..." class="pd-button-defclass">`) creates a pre-styled call-to-action link configured as a button.
+The **Button** element (for example, `<a href="..." class="pd-button-defclass">`) creates a pre-styled call-to-action link configured as a button.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Button_Sample.png)
 
@@ -125,7 +125,7 @@ To add and customize a button, perform the following steps:
 
 ## Image
 
-Static image elements (for example, `<img src="image-url.jpg" alt="Description"/>`) display images from an external URL or from HCL DX DAM.
+Static **image** elements (for example, `<img src="image-url.jpg" alt="Description"/>`) display images from an external URL or from HCL DX DAM.
 
 To add an image from a URL, perform the following steps:
 
@@ -160,7 +160,7 @@ To add an image from a URL, perform the following steps:
 
 ## Grid
 
-The Grid element (for example, `<div class="grid">...</div>`) arranges elements in rows and columns so you can structure layouts visually. By default, the element displays a 1 x 3 grid. To change the number of rows and columns or apply other styling options, use the **Style items** panel.
+The **Grid** element (for example, `<div class="grid">...</div>`) arranges elements in rows and columns so you can structure layouts visually. By default, the element displays a 1 x 3 grid. To change the number of rows and columns or apply other styling options, use the **Style items** panel.
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Grid.png){: style="display: block; margin: 0 auto;"}
 
@@ -256,7 +256,7 @@ To configure a grid for mobile devices, perform the following steps:
 
 ## Video
 
-The Video element (for example, `<video>` or `<iframe>`) adds video content to presentation templates without manual HTML editing.
+The **Video** element (for example, `<video>` or `<iframe>`) adds video content to presentation templates without manual HTML editing.
 
 To add a video, perform the following:
 
@@ -268,7 +268,7 @@ To add a video, perform the following:
 
 ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Video_Sample.png)
 
-The Video element operates in three render states on the canvas:
+The **Video** element operates in three render states on the canvas:
 
 - Displays a 300x200 pixel gray box with a video icon when a source is empty or the video flag is broken. The placeholder resets when you enter a URL in the **Video configuration** menu.
 - Supports native video formats, such as MP4 files from an external URL or an HCL DAM video asset URL.
