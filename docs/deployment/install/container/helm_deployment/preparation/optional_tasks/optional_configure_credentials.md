@@ -107,7 +107,17 @@ security:
 
 ## DAM PostgreSQL usernames
 
-Starting with CF240, the Helm schema allows `@`, `-`, `*`, and `.` in DAM PostgreSQL usernames. Configure the usernames under `security.digitalAssetManagement` in your Helm values:
+DAM usernames must meet the following requirements:
+
+- Start with a lowercase letter (`a` to `z`) or an underscore (`_`).
+- Contain only lowercase letters (`a` to `z`), digits (`0` to `9`), underscores (`_`), dollar signs (`$`), at signs (`@`), hyphens (`-`), asterisks (`*`), or periods (`.`).
+- Contain a maximum length of 63 characters.
+- Do not begin with `pg_`.
+- Do not use the reserved names `public` or `none`.
+- Do not use uppercase letters, spaces or characters others than those listed in these requirements.
+- Do not include double quotation marks as part of the username value.
+
+Configure the usernames under `security.digitalAssetManagement` in your Helm values:
 
 ```yaml
 security:
@@ -121,22 +131,7 @@ security:
 - `damUser: 'dam-user@example.com'`: The username for the DAM persistence user (corresponds to `customDamSecret`).
 - `replicationUser: 'rep_user-1'`: The username used for replication between database nodes (corresponds to `customReplicationSecret`).
 
-### Username requirements
-
-Usernames must meet the following requirements:
-
-- Start with a lowercase letter (`a` to `z`) or an underscore (`_`).
-- Contain only lowercase letters (`a` to `z`), digits (`0` to `9`), underscores (`_`), dollar signs (`$`), at signs (`@`), hyphens (`-`), asterisks (`*`), or periods (`.`).
-- Contain a maximum length of 63 characters.
-- Do not begin with `pg_`.
-- Do not use the reserved names `public` or `none`.
-
-An effective username must not be empty. If you use a custom secret, the corresponding Helm value can be empty but the `username` value must meet these requirements.
-
-For more information about password settings, refer to [Adjusting default credentials](#adjusting-default-credentials). To use custom secrets instead, refer to [Configuring Credentials from Secrets](#configuring-credentials-from-secrets).
-
-!!! note
-    Do not use uppercase letters, spaces, or characters other than those listed in the requirements. Enter the username without double quotation marks as part of its value. The same requirements apply to usernames in custom secrets.
+To define the usernames in custom secrets instead of Helm values, refer to [Configuring Credentials from Secrets](#configuring-credentials-from-secrets). If you use a custom secret, the corresponding Helm value can be empty but the `username` value must meet these requirements.
 
 ## Updating credentials
 
@@ -146,9 +141,9 @@ If an LDAP is configured as the user registry, you must manually set the securit
 
 ### Updating DAM database credentials
 
-After you update the DAM database credentials, apply the updated Helm values or custom secrets by running a Helm upgrade. To confirm that the upgrade succeeded, perform the following steps:
+To apply the updated DAM database credentials and confirm that the changes took effect, perform the following steps:
 
-1. Run the Helm upgrade with your updated Helm values or custom secrets. For more information about the Helm upgrade command, refer to [Updating a Helm deployment](../../update_helm_deployment.md).
+1. Run a Helm upgrade with your updated values or custom secrets. For more information, refer to [Updating a Helm deployment](../../update_helm_deployment.md).
   
     ```bash
     helm upgrade -n <namespace> -f <custom-values-file> <release-name> <chart-package>
@@ -157,13 +152,13 @@ After you update the DAM database credentials, apply the updated Helm values or 
     - `<namespace>`: The Kubernetes namespace of your HCL DX deployment.
     - `<custom-values-file>`: The path to your updated `custom-values.yaml` file.
     - `<release-name>`: The name of the Helm release that you used when you installed HCL DX.
-    - `<chart-package>`: The path to the HCL DX Helm chart package that you extracted during the preparation steps, for example, `hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz`.
+    - `<chart-package>`: The path to the HCL DX Helm chart package that you extracted during the preparation steps (for example, `hcl-dx-deployment-vX.X.X_XXXXXXXX-XXXX.tar.gz`).
 
-2. Load updated credentials into Pgpool.
+2. Load updated credentials into `Pgpool`.
 
-    If your chart version includes credential checksums, the upgrade automatically restarts Pgpool to load the updated credentials and a manual restart is not required.
+    If your chart version includes credential checksums, the upgrade automatically restarts `Pgpool` to load the updated credentials and a manual restart is not required.
 
-    For older chart versions without credential checksums, restart Pgpool manually by running the following command:
+    For older chart versions without credential checksums, restart `Pgpool` manually by running the following command:
 
     ```bash
     kubectl rollout restart deployment/<pgpool-resource> -n <namespace>
@@ -174,7 +169,7 @@ After you update the DAM database credentials, apply the updated Helm values or 
     - `<namespace>`: The Kubernetes namespace of your HCL DX deployment.
 
     !!!note
-        The Pgpool rollout can briefly interrupt database connections.
+        The `Pgpool` rollout can briefly interrupt database connections.
 
 3. Check the status of the DAM pod:
 
@@ -335,10 +330,9 @@ Once the secret is created inside the cluster, you can now reference them in the
 
 There are multiple credentials used in HCL DX 9.5. Each application has different required attributes for credentials. If you want to use a secret to configure credentials for a specific application, check the data attributes of the secret that you are using. This is for the Helm chart to map and have those values passed or cascaded accordingly to each application.
 
-The username in the `Persistence DAM User Credential secret` must meet the [DAM PostgreSQL username requirements](#digital-asset-management-postgresql-usernames).
-
-!!! note
-    Helm validates the inputs and the deployment will not be applied if required attributes are not set properly in the custom secrets.
+!!!note
+  - The username in the `Persistence DAM User Credential secret` must meet the [DAM PostgreSQL username requirements](#digital-asset-management-postgresql-usernames).
+  - Helm validates the inputs and does not apply the deployment if the required attributes in the custom secrets are missing or incorrect.
 
 Here's a list of the required credential attributes for each application:
 
@@ -528,7 +522,7 @@ type: "Opaque"
 apiVersion: "v1"
 kind: "Secret"
 data:
-  # Required attribute. Must meet the DAM PostgreSQL username requirements documented above.
+  # Required attribute. Must meet the DAM PostgreSQL username requirements.
   username: <username>
   # Required attribute
   password: <password>

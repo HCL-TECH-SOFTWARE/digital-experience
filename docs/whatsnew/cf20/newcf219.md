@@ -27,7 +27,7 @@ The following features and updates are available to customers installing HCL Dig
 
 - Container resource management
 - Helm options to spread pods across nodes
-- Previous Digital Asset Management - damUser credential limitation
+- Digital Asset Management - damUser credential limitation
 
 Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0013939&sys_kb_id=519ebc84db1c341055f38d6d13961959) for the list of software fixes, including Container Update releases.
 
@@ -154,10 +154,10 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "Containers"
     There are several ways you can distribute pods across nodes. The topic [Options to spread pods across nodes](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_options_spread_pods_across_nodes.md) enumerates and provides more information about the following options: using `nodeSelector`, using affinity and anti-affinity, using `nodeName`, using pod topology spread constraints, and using taints and tolerations.
 
-### Previous Digital Asset Management - damUser credential limitation
+### Digital Asset Management - damUser credential limitation
 
 === "Containers"
-    In CF219, `Persistence DAM User Credential secret` usernames were limited to lowercase letters, numbers, underscores, and dollar signs, with a maximum length of 63 characters. CF240 expands the allowed character set; see the current [DAM PostgreSQL username requirements](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#digital-asset-management-postgresql-usernames).
+    Persistence DAM User Credential secret` has a username limitation. The username can begin with lowercase letters or an underscore and can contain only lowercase letters, numbers, underscore, or a dollar sign. The maximum length is 63 characters. For more information, refer to [Configure Credentials](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#digital-asset-management-postgresql-usernames).
 
 ## Access the latest HCL Digital Experience 9.5 Education Materials on HCLSoftware U
 
