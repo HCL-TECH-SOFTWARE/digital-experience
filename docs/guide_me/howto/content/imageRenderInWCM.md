@@ -36,14 +36,34 @@ To resolve WCM image rendering discrepancies across cluster nodes, perform the f
 7. If a context root property is explicitly defined at the server level, verify whether the value differs from the other nodes.
 8. Edit the property to match the correct configuration and select **Apply**.
 9. Repeat these steps for all remaining nodes in the cluster.
-10. Ensure the `variables.xml` file is identical across nodes at the following path:
 
-    ```bash
-    <wp_profile_root>\config\cells\<cellName>\nodes\<nodeName>\servers\WebSphere_Portal\variables.xml
+### Verifying the `variable.xml` file
+
+To verify the `variable.xml` file has the same value on all nodes at every scope, perform the following steps:
+
+1. In WebSphere Integrated Solutions Console, navigate to **Environment > WebSphere variables**.
+2. Select one of the following scope:
+
+    !!!note
+        A variable defined at a narrower scope overrides the same variable defined at a broader scope, in the following order: server, node, cluster, and cell.
+
+    ```plaintext
+    Server scope: <wp_profile_root>\config\cells\<cellName>\nodes\<nodeName>\servers\WebSphere_Portal\variables.xml
+    Node scope: <wp_profile_root>\config\cells\<cellName>\nodes\<nodeName>\variables.xml
+    Cluster scope: <wp_profile_root>\config\cells\<cellName>\clusters\<clusterName>\variables.xml
+    Cell scope: <wp_profile_root>\config\cells\<cellName>\variables.xml
     ```
 
-    Example entry in `variables.xml`:
+    - `<wp_profile_root>`: The HCL DX profile root directory.
+    - `<cellName>`: The name of your cell.
+    - `<nodeName>`: The name of the node.
+    - `<clusterName>`: The name of your cluster.
+
+3. Locate `WCM_CONTEXT_ROOT` and verify values. For example the entry in `variables.xml`:
 
     ```xml
     <entries xmi:id="VariableSubstitutionEntry_1" symbolicName="WCM_CONTEXT_ROOT" value="wps/wcm" description="WCM Context Root"/>
     ```
+
+    !!!note
+        If a narrower scope contains a conflicting value, update it in **Environment > WebSphere variables** (or remove the override so this inherits the expected broader-scope value).
