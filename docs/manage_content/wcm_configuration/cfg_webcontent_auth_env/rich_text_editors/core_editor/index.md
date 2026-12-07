@@ -1,46 +1,34 @@
 # Core Editor
 
-This topic describes Core Editor in HCL Web Content Manager (WCM), including its supported features, plugins, and content security. For instructions on enabling and configuring Core Editor, refer to [Configuring Core Editor](configuration.md).
+Core Editor is a rich text editor available in the Web Content Manager (WCM) feature of HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE).
 
-Core Editor is a rich text editor available in HCL Digital Experience (DX). It provides support for text formatting, content structuring, and styling features. You can extend it with plugins, and you can customize it for each application with configuration files. You can use Core Editor as an alternative to the Enhanced Editor (TinyMCE).
+![Core Editor with the toolbar of the included plugins and sample content](../../../../../images/core_editor_banner.png){ width="900" style="display: block; margin: 0 auto;" }
 
-![Core Editor with the toolbar of the included plugins and sample content](../../../../../images/core_editor_banner.png){ width="900" }
+!!!warning
+    When you open content from another editor, Core Editor drops content that does not match its schema, then updates the saved markup when you edit and save. Saving without edits leaves the original markup unchanged.
 
-Core Editor is available in the following applications:
+    - Use Core Editor primarily for new content.
+    - Test existing content in Core Editor before editing it, including content opened in Content Composer.
 
-- **[WCM authoring portlet](../../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md)**: Used for editing rich text elements in the traditional authoring form.
-- **[Site Manager](../../../../wcm_authoring/inline_editing/index.md)**: Used for in-place editing of rich text content directly on the rendered page.
-- **[Content Composer](../../../../wcm_authoring/content_composer/index.md)**: Used for editing rich text elements. Core Editor is the only rich text editor of Content Composer.
-- **[Presentation Designer](../../../../wcm_authoring/presentation_designer/index.md)**: Used by the **Rich text** element.
+You can use Core Editor in the following authoring applications:
 
-Many of the features that are described in this topic are provided by plugins. The plugins and the configuration files are served to the editors by the Plugin Manifest Server. For more information, refer to [Understanding the Plugin Manifest Server](plugin_manifest_server.md).
+- In [WCM authoring portlet](../../../../../build_sites/create_sites/authoring_tools/site_auth_portlet.md), you can edit rich text elements in the traditional authoring form.
+- In [Site Manager](../../../../wcm_authoring/inline_editing/index.md), you can edit rich text content in place, directly on the rendered page.
+- In [Content Composer](../../../../wcm_authoring/content_composer/index.md), you can edit rich text elements. Core Editor is the only rich text editor of Content Composer.
+- In [Presentation Designer](../../../../wcm_authoring/presentation_designer/index.md), you can edit content in the **Rich text** element.
 
-!!! warning "Content can change when it is opened in Core Editor"
-    Content that does not match the editor schema is removed when the content is loaded or saved. Opening and saving a rich text element or a rich text component that was created with another editor (Enhanced or Advanced) in Core Editor therefore transforms the saved markup, even if no visible changes are made.
+## Features
 
-    Use Core Editor for new content, or test existing content in it first. Core Editor is the only rich text editor of Content Composer, so test existing content before you open it there. For more information, refer to [Content security](#content-security) and [Limitations](#limitations).
+Core Editor includes the following features:
 
-## Using Core Editor in the WCM authoring portlet
+- You can use the editor controls to format, structure, and edit content.
+- You can use plugins to work with WCM content, images, tables, and code.
 
-You can use Core Editor in the WCM authoring portlet to edit rich text elements.
+### Editor controls
 
-To set Core Editor as the RTE:
+Core Editor lets you show or hide each control for each application. The following table lists the editor controls that Core Editor supports. For more information on how to configure editor controls, refer to [Showing or hiding controls](configuring_applications.md#showing-or-hiding-controls).
 
-1. On the authoring portlet page, go to **Preferences > Edit Shared Settings**.
-2. Open the **Editor Options** menu.
-3. In the **Select the rich text editor to use in rich text fields** dropdown menu, select **Core Editor**.
-4. Select **OK**.
-
-!!! note
-    You can also set the editor through the **Configure** mode, which sets the default for all users of that portlet instance. **Edit Shared Settings** overrides the **Configure** value when both are set. For more information, refer to [Authoring portlet settings](../../../../wcm_authoring/authoring_portlet/auth_portlet_settings/index.md).
-
-## Supported features
-
-### Built-in features
-
-Core Editor supports the following editing features:
-
-| Feature | Description |
+| Control | Description |
 |---------|-------------|
 | Bold, italic, underline, strikethrough | Applies inline text emphasis and decoration styles. |
 | Subscript, superscript | Applies subscript or superscript formatting to selected text. |
@@ -57,73 +45,69 @@ Core Editor supports the following editing features:
 | Emoji | Inserts emoji characters from a built-in emoji picker. |
 | Line height | Adjusts the line spacing of selected text. |
 | Clear formatting | Removes all inline formatting from selected text. |
-| Fullscreen mode | Expands the editor to fill the entire viewport. Fullscreen mode is on by default in the WCM authoring portlet and in Content Composer, and off by default in Site Manager. An administrator can change it for each application. |
-| Image support | Keeps images in the content. Authors insert images with the WCM image picker of the `wcm-image` plugin. Image upload is off by default. For more information, refer to [image](plugins/feature_config.md#image). |
+| Fullscreen mode | Expands the editor to fill the entire viewport. Fullscreen mode is on by default in the WCM authoring portlet and Content Composer, and off by default in Site Manager. An administrator can change it for each application. |
+| Image support | Keeps images in the content. Authors insert images with the WCM image picker of the `wcm-image` plugin. Image upload is off by default. |
 
 ### Plugins
 
-Core Editor includes the following plugins. The plugins are loaded from the Plugin Manifest Server. For a detailed description of each plugin, refer to [Plugins included with Core Editor](plugins/index.md). You can remove a plugin for an application with the `plugins.exclude` setting of its configuration file, and you can add your own plugins. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md) and [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md).
+Plugins provide features such as tables, the WCM image and link pickers, code view, and the accessibility checker. The Plugin Manifest Server serves the plugins and the configuration files to the editors. You can change which plugins Core Editor offers for each application, and you can create your own plugins. For more information, refer to [Core Editor plugins](plugins.md).
 
-| Plugin | Description |
-|--------|-------------|
-| [`wcm-image`](plugins/index.md#wcm-image) | Inserts an image with the WCM image picker, which gives access to WCM libraries and to Digital Asset Management (DAM). |
-| [`wcm-link`](plugins/index.md#wcm-link) | Inserts or edits a link with the WCM link picker, which can link to managed content. |
-| [`wcm-tag`](plugins/index.md#wcm-tag) | Inserts a WCM tag. |
-| [`wcm-remote-doc-link`](plugins/index.md#wcm-remote-doc-link) | Inserts a link to a remote document. |
-| [`edit-image`](plugins/index.md#edit-image) | Crops, resizes, rotates, and flips the selected image, and applies filters such as brightness, contrast, and invert. |
-| [`table`](plugins/index.md#table) | Inserts and edits tables, including cell, row, and column actions, sorting, table properties, and resizing. |
-| [`code-view`](plugins/index.md#code-view) | Opens a dialog in which authors view and edit the HTML source of the content. |
-| [`accordion`](plugins/index.md#accordion) | Inserts an expandable section that uses the `details` and `summary` elements. |
-| [`anchor`](plugins/index.md#anchor) | Inserts a named anchor or wraps content in one. |
-| [`media`](plugins/index.md#media) | Inserts video or audio. |
-| [`page-embed`](plugins/index.md#page-embed) | Embeds a page in an `iframe`. Disabled until an administrator enables it. |
-| [`insertdatetime`](plugins/index.md#insertdatetime) | Inserts the date or time in a format that the author selects. |
-| [`charmap`](plugins/index.md#charmap) | Inserts special characters from a searchable list that includes recently used characters. |
-| [`nonbreaking`](plugins/index.md#nonbreaking) | Inserts a non-breaking space. |
-| [`page-break`](plugins/index.md#page-break) | Inserts a page break for printing. |
-| [`case-change`](plugins/index.md#case-change) | Changes the selected text to upper case, lower case, title case, or sentence case. |
-| [`format-painter`](plugins/index.md#format-painter) | Copies the formatting of one piece of text and applies it to another. |
-| [`font-color`](plugins/index.md#font-color-and-background-color), [`background-color`](plugins/index.md#font-color-and-background-color) | Provide the color pickers. |
-| [`adv-list`](plugins/index.md#adv-list) | Provides menus for the list styles. |
-| [`directionality`](plugins/index.md#directionality) | Switches the text direction of a block, for example for right-to-left languages. |
-| [`inline-code`](plugins/index.md#inline-code) | Marks text as inline code. |
-| [`code-block`](plugins/index.md#code-block) | Converts text blocks to a code block. |
-| [`markdown`](plugins/index.md#markdown) | Copies the selected content as Markdown and inserts content that is pasted as Markdown. |
-| [`power-paste`](plugins/index.md#power-paste) | Cleans content that is pasted from Microsoft Word and Excel. |
-| [`spellcheck`](plugins/index.md#spellcheck) | Switches the spell check of the browser on or off. |
-| [`accessibility-checker`](plugins/index.md#accessibility-checker) | Checks the content in the editor against a subset of WCAG 2.2 AA. |
-| [`visual-blocks`](plugins/index.md#visual-blocks) | Outlines the block elements in the editor. |
-| [`visual-chars`](plugins/index.md#visual-chars) | Marks non-breaking spaces and soft hyphens in the editor. |
-| [`code-authoring-styles`](plugins/index.md#code-authoring-styles) | Applies editor-only styles to code blocks and inline code. No styles are saved in the content. |
-| [`word-count`](plugins/index.md#word-count) | Shows the word count below the editor. |
-| [`help`](plugins/index.md#help) | Shows the keyboard shortcuts. |
-| [`block-cursors`](plugins/index.md#block-cursors) | Lets the cursor sit between blocks and shows a drop indicator while a block is dragged. |
+Plugin availability varies by application, as described in the following table:
 
-Some plugins are not available in every application. For example, Content Composer does not use `word-count` in a read-only editor. For more information, refer to [Availability in the applications](plugins/index.md#availability-in-the-applications).
+| Application | Plugin availability |
+|-------------|---------------------|
+| WCM authoring portlet | All plugins are available. WCM plugins use functions provided by the authoring page. |
+| Site Manager | All plugins are available. WCM plugins use functions provided by the page.|
+| Content Composer (container deployments only) | All plugins are available except for specific element restrictions. For details, refer to [Configuring Content Composer](configuring_applications.md#configuring-content-composer). |
+| Presentation Designer | All plugins are available and follow the same loading and filtering behavior as in other applications. You can configure them in `core-editor-config-presentation.js`. |
 
+<!--
 ## Content security
 
 Core Editor keeps only the HTML elements and attributes that match its schema, including the extensions of the plugins that are loaded. This cleaning runs in the browser of the author. It is not a substitute for server-side validation, and content that is never opened in the editor is not changed.
 
-!!! danger "Content that does not match the editor schema is removed when the content is loaded or saved"
-    Core Editor keeps only the HTML elements and attributes that its schema and the loaded plugins support. It removes everything else, and the removed markup is not restored when the content is saved. Removed content can include tables (which need the `table` plugin), iframes (which need the `page-embed` plugin), custom markup, and styling that other editors allow.
+!!! danger "Core Editor removes content that it does not support"
+    When Core Editor opens content, it drops everything that its schema and the loaded plugins do not support. If you edit the content, Core Editor saves the whole field in its own format, and the dropped content is not restored. If you make no edit, the content is saved as it was. Dropped content can include tables (which need the `table` plugin), iframes (which need the `page-embed` plugin), custom markup, and styling that other editors allow.
 
     Before you exclude a plugin with `plugins.exclude`, check the content that needs it.
 
+Excluding the following plugins affects existing content:
+
+| Plugin | Effect when you exclude it |
+|--------|----------------------------|
+| `table` | Tables are removed. |
+| `page-embed` | Existing iframes are removed when the content is saved. |
+| `accordion`, `anchor`, `media`, `page-break` | Content that needs the plugin is removed. |
+| `nonbreaking` | The wrapper around the non-breaking space is removed. |
+| `adv-list`, `directionality` | The list style or the text direction is lost. |
+| `wcm-image` | The image stays, but you can no longer edit it with the WCM image picker. |
+
 - **Pasted content:** The `power-paste` plugin removes Office-specific markup, event handlers, and JavaScript URLs from content that is pasted from Microsoft Word and Excel. When authors paste Markdown in the Markdown dialog, raw HTML is escaped, and `javascript:` and non-image `data:` URLs are removed.
-- **iframes:** An `<iframe>` element cannot be created in Core Editor unless an administrator enables the `page-embed` plugin and lists the allowed source hosts. While the `page-embed` plugin is loaded, even if it is disabled, an `<iframe>` that already exists in content is kept unchanged, and an `<iframe>` that is pasted from another source is removed if it is not allowed. If you exclude `page-embed`, existing iframes are removed when the content is edited and saved. For the settings, refer to [page-embed](plugins/index.md#page-embed).
+- **iframes:** An `<iframe>` element cannot be created in Core Editor unless an administrator enables the `page-embed` plugin and lists the allowed source hosts. While the `page-embed` plugin is loaded, even if it is disabled, an `<iframe>` that already exists in content is kept unchanged, and an `<iframe>` that is pasted from another source is removed if it is not allowed. If you exclude `page-embed`, existing iframes are removed when the content is edited and saved. For the settings, refer to [page-embed](plugins.md#page-embed).
 - **Policy is not enforcement:** The allowed sources are enforced in the browser of the author. They are not enforced on the server. Allow each source in the `frame-src` directive of the content security policy of the authoring pages and of the delivery pages, and validate content on the server if you need an enforcement boundary.
+-->
+## Overview
 
-## Limitations
+Use these topics to configure, extend, and troubleshoot Core Editor:
 
-The limitations of Core Editor are described in the topic of the area that they apply to. Refer to the Limitations sections of [enabling and setting the default editor](configuration.md#limitations), [the plugins](plugins/index.md#limitations-of-the-plugins), [the configuration for the applications](configuring_applications.md#limitations), [custom plugins](plugins/creating_plugins.md#limitations), and [the Plugin Manifest Server](plugin_manifest_server.md#limitations).
+- **[Enabling and disabling Core Editor](enabling.md)**  
+Learn how to enable Core Editor, set it as the in-place editor for Site Manager or as the default editor, and disable it.
+- **[Plugin Manifest Server](plugin_manifest_server.md)**  
+Learn how the Plugin Manifest Server serves plugins and configuration files to the editors, and how to configure and secure it.
+- **[Configuring Core Editor for authoring applications](configuring_applications.md)**  
+Learn how to change the controls and plugins that Core Editor offers in each application with a configuration file.
+- **[Customizing Core Editor behavior](customizing_behavior.md)**  
+Learn how to add keyboard shortcuts and event handlers, filter emoji, set image options, and add link actions.
+- **[Core Editor plugins](plugins.md)**  
+Learn what each included plugin does, where it appears in the toolbar, and how to change its settings.
+- **[Creating a Core Editor plugin](creating_plugins.md)**  
+Learn how to create your own plugin.
+- **[Deploying Core Editor plugins](deploying_plugins.md)**  
+Learn how to deploy, update, and remove plugins.
+- **[Troubleshooting Core Editor](troubleshooting.md)**  
+Learn how to use the messages in the browser and on the server to find the cause when Core Editor does not behave as expected.
+- **[Core Editor limitations](limitations.md)**  
+Learn about the limitations of Core Editor, its configuration, and its plugins.
 
 ???+ info "Related information"
-    - [Configuring Core Editor](configuration.md)
-    - [Configuring Core Editor for authoring applications](configuring_applications.md)
-    - [Adding behavior to Core Editor with featureConfig](plugins/feature_config.md)
-    - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
-    - [Plugins included with Core Editor](plugins/index.md)
-    - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
-    - [Logging and tracing for Core Editor](logging_and_tracing.md)
     - [Editor options](../../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)

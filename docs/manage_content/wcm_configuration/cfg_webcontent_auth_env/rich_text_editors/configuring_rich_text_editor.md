@@ -4,7 +4,7 @@ This topic describes how to select the rich text editor in the HCL Web Content M
 
 ## Selecting the rich text editor in the authoring portlet
 
-You can use the Enhanced Editor or Core Editor to edit rich text elements in the WCM authoring portlet. The **Core Editor** option is available only when Core Editor is enabled. For more information, refer to [Enabling and disabling Core Editor](core_editor/configuration.md).
+You can use the Enhanced Editor or Core Editor to edit rich text elements in the WCM authoring portlet. The **Core Editor** option is available only when Core Editor is enabled. For more information, refer to [Enabling and disabling Core Editor](core_editor/enabling.md).
 
 To select the rich text editor:
 
@@ -25,7 +25,7 @@ You can set the default rich text editor for the authoring portlet and for in-pl
 | `authoring.defaultRichTextEditor` | New or unconfigured authoring portlet instances | - `CoreEditor`: Core Editor <br> - `TinyMCE`: Enhanced Editor |
 | `inplaceEdit.defaultRichTextEditor` | In-place editing in Site Manager | - `CoreEditor`: Core Editor <br> - `TinyMCE`: Enhanced Editor |
 
-For more information, refer to [Defining the default authoring rich text editor](../authoring_portlet/wcm_config_prop_authoring.md#defining-the-default-authoring-rich-text-editor), [Defining the editor used for in-place editing](../authoring_portlet/wcm_config_prop_authoring.md#defining-the-editor-used-for-in-place-editing), and [Setting Core Editor as the default rich text editor](core_editor/configuration.md#setting-core-editor-as-the-default-rich-text-editor).
+For more information, refer to [Defining the default authoring rich text editor](../authoring_portlet/wcm_config_prop_authoring.md#defining-the-default-authoring-rich-text-editor), [Defining the editor used for in-place editing](../authoring_portlet/wcm_config_prop_authoring.md#defining-the-editor-used-for-in-place-editing), and [Setting Core Editor as the default rich text editor](core_editor/enabling.md#setting-core-editor-as-the-default-rich-text-editor).
 
 ???+ info "Related information"
     - [Enhanced Editor](wcm_config_ephox_custom.md)

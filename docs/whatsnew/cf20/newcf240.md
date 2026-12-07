@@ -5,7 +5,7 @@ The following features and updates are available to customers installing HCL Dig
 **All Digital Experience Versions (8.5, 9.0, 9.5)**
 
 - Blueprint updates
-- Core Editor - Extensible and configurable rich text editing
+- Core Editor - Configurable plugins and extended application availability
 - My HCLSoftware delivery portal
 - New How-to articles now available
 - Selective ConfigEngine execution in `applyCF`
@@ -38,17 +38,26 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "Containers"
     The HCL DX Blueprint design system has been updated for CF240. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
 
-
 === "On-Premises"
     The HCL DX Blueprint design system has been updated for CF240. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
 
-### Core Editor - Extensible and configurable rich text editing
+### Core Editor - Configurable plugins and extended application availability
 
 === "Containers"
-    Core Editor, the optional rich text editor that was introduced in CF238, now provides its editing features as plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md).
+    Core Editor now provides its editing features as plugins that the Plugin Manifest Server delivers to the editor.
+
+    - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
+    - You can create custom plugins as JavaScript files and deploy them with a ConfigMap and Helm values.
+
+    Core Editor is now also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Configuring Core Editor for authoring applications](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
 
 === "On-Premises"
-    Core Editor, the optional rich text editor that was introduced in CF238, now provides its editing features as plugins that you can configure for each application, and you can add plugins of your own. Core Editor is also available as the rich text editor in Presentation Designer. For more information, refer to [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md).
+    Core Editor now provides its editing features as plugins that the Plugin Manifest Server delivers to the editor.
+
+    - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
+    - You can create custom plugins as JavaScript files and deploy them by copying them into the plugin directory.
+
+    Core Editor is now also available as the rich text editor in Presentation Designer. For more information, refer to [Configuring Core Editor for authoring applications](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
 
 ### My HCLSoftware delivery portal
 

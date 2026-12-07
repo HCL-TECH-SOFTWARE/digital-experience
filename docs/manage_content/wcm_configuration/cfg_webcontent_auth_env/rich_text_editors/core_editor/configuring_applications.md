@@ -1,6 +1,8 @@
 # Configuring Core Editor for authoring applications
 
-You can change which controls and plugins Core Editor offers for each application that uses it. You do this with a configuration file for each application, in the plugin directory of the Plugin Manifest Server. The following table shows the applications and the configuration file of each.
+You can change which controls and plugins Core Editor offers for each application that uses it. To do this, add a configuration file for each application in the plugin directory of the Plugin Manifest Server. This configuration file sets the global object `window.DxCoreEditorConfig` and tells Core Editor which controls to show and which plugins to load for a specific application.
+
+The following table shows the applications and their respective configuration files.
 
 | Application | Configuration file |
 |-------------|--------------------|
@@ -9,30 +11,20 @@ You can change which controls and plugins Core Editor offers for each applicatio
 | Content Composer | `core-editor-config-cc.js` |
 | Presentation Designer | `core-editor-config-presentation.js` |
 
-For information about how to select Core Editor as the rich text editor in the WCM authoring portlet and in Site Manager, refer to [Core Editor](index.md) and [Configuring Core Editor](configuration.md).
+Each configuration file is optional and applies only to its assigned application. The editor requests only the file that the manifest lists for its application.
 
-## Before you begin
+If a configuration file does not exist, Core Editor starts with its default settings and does not log anything. If a file is empty, contains a script error, or does not set `window.DxCoreEditorConfig`, Core Editor starts with its default settings and logs a warning to the browser console.
 
-- You need access to the plugin directory on each pod or node that serves the editor. By default, the plugin directory is `/opt/HCL/core-editor-plugins`.
+For information about how to select Core Editor as the rich text editor in the WCM authoring portlet and Site Manager, refer to [Core Editor](index.md) and [Enabling and disabling Core Editor](enabling.md).
 
-## How configuration files work
+## Prerequisite
 
-- Each configuration file is optional and applies to one application only. A file for one application never changes another application.
-- The file names are fixed. A file with a different name is not read as a configuration file. A `.js` file with a different name in the plugin directory is loaded as a plugin.
-- If a configuration file does not exist, the editor starts with its default settings, and nothing is logged. The editor requests only the file that the manifest lists for its application.
-- If a file is empty, contains a script error, or does not set `window.DxCoreEditorConfig`, the editor starts with its default settings and writes one warning to the browser console.
-- The browser loads the file once for each page. A change is applied when the page is reloaded. Use a hard reload if the browser cached the page. Editors that are already open are not changed. You do not need to restart the server.
-- The manifest lists a configuration file in `configFiles` with an integrity value. A file that changes after the manifest was read is not run. The editor then does not start.
-- Settings that Core Editor does not recognize are ignored. Each one is reported once in the browser console as `Ignored in <file>: ...`, and the editor still starts.
-- Flags with the prefix `DEVenable` are for internal testing. They are ignored in a configuration file.
-- Anyone who can reach the Plugin Manifest Server can read a configuration file, unless `core.editor.plugins.requireAuth` is `true`. Do not store secrets in it.
-- A configuration file is served to the browser. Its settings are client-side configuration and are not a security boundary.
+You must have access to the plugin directory on each pod or node that serves the editor. By default, the plugin directory is `/opt/HCL/core-editor-plugins`. For more information, refer to [Plugin directory and supported files](plugin_manifest_server.md#plugin-directory-and-supported-files).
 
-To add or change a configuration file, copy it into the plugin directory the same way as a plugin. For the steps, refer to [Deploy the plugin](plugins/creating_plugins.md#deploying-the-plugin). To return to the default settings, remove the file and reload the page.
+!!! note
+    Configuration files and plugins share the plugin directory. The Plugin Manifest Server identifies any file matching `core-editor-config-<context>.js` (where `<context>` contains lowercase letters, digits, and hyphens) as a configuration file, though applications read only the four exact file names in the table. Core Editor loads any other `.js` file in that directory as a plugin. For more information, refer to [Supported file types](plugin_manifest_server.md#supported-file-types) and [Directory rules](plugin_manifest_server.md#directory-rules).
 
-## Format of a configuration file
-
-A configuration file is a script that sets the global object `window.DxCoreEditorConfig`:
+## Configuration file format
 
 ```javascript
 window.DxCoreEditorConfig = {
@@ -45,23 +37,31 @@ window.DxCoreEditorConfig = {
 };
 ```
 
-The object has two optional parts: `props` and `plugins`.
+- `window.DxCoreEditorConfig`: The global object that the configuration file sets. It has two optional parts, `props` and `plugins`.
+- `props`: Shows or hides the built-in controls of Core Editor and sets additional settings with `featureConfig`.
+- `plugins`: Loads or excludes plugins and sets their settings.
 
-### Show or hide controls (`props`)
+### Showing or hiding controls
 
-Use `props` to show or hide the built-in controls of Core Editor. Set a flag to the Boolean value `true` or `false`. A string such as `"false"` is ignored and is not converted.
+Use the `props` key to show or hide the built-in controls of Core Editor.
+
+- Set a flag to `true` or `false`. Core Editor ignores string values such as `"false"`.
+- Set only the flags in the following table. A configuration file cannot change the settings that the application sets itself, such as `id`, `content`, `readOnly`, and `locale`. Core Editor reports these settings as ignored.
+- Do not use flags that start with `DEVenable`. Core Editor ignores these internal testing flags.
+
+The following table lists each flag and its default when no configuration file exists. The flags apply in every application. Content Composer uses the same defaults as the WCM authoring portlet.
 
 | Flag | Control | Default in the authoring portlet | Default in Site Manager |
 |------|---------|----------------------------------|-------------------------|
-| `enableBackgroundColor` | Background color | On, if the `background-color` plugin is not loaded | On, if the `background-color` plugin is not loaded |
+| `enableBackgroundColor` | Background color | On if the `background-color` plugin is not loaded | On, if the `background-color` plugin is not loaded |
 | `enableBlockquote` | Blockquote | On | On |
 | `enableBold` | Bold | On | On |
 | `enableBulletList` | Bullet list | On | On |
 | `enableClearFormatting` | Clear formatting | On | On |
 | `enableEmoji` | Emoji support (shortcodes and emoji rendering) | On | On |
-| `enableEmojiDialog` | Emoji picker in the toolbar. When it is on, it also turns on emoji support. | On | On |
+| `enableEmojiDialog` | Emoji picker in the toolbar (enables emoji support) | On | On |
 | `enableFindAndReplace` | Find and replace | On | On |
-| `enableFontColor` | Font color | On, if the `font-color` plugin is not loaded | On, if the `font-color` plugin is not loaded |
+| `enableFontColor` | Font color | On if the `font-color` plugin is not loaded | On, if the `font-color` plugin is not loaded |
 | `enableFontFamily` | Font family | On | On |
 | `enableFontSize` | Font size | On | On |
 | `enableFormattingStyle` | Formatting style | On | On |
@@ -81,130 +81,136 @@ Use `props` to show or hide the built-in controls of Core Editor. Set a flag to 
 | `enableSuperscript` | Superscript | On | On |
 | `enableTextAlign` | Text alignment | On | On |
 | `enableTextStyle` | Text style | On | On |
-| `enableToolbarOverflow` | Toolbar overflow menu. A responsive toolbar moves buttons that do not fit into this menu. | Off | Off |
+| `enableToolbarOverflow` | Toolbar overflow menu (moves buttons that do not fit on a responsive toolbar) | Off | Off |
 | `enableUnderline` | Underline | On | On |
 | `enableUndoRedo` | Undo and redo | On | On |
 
-The defaults are the values that the application sets when no configuration file exists. The same flags apply in every application. Only the starting defaults differ. Content Composer uses the same defaults as the WCM authoring portlet.
+### Customizing Core Editor behavior
 
-The settings that the application sets itself, for example `id`, `content`, `readOnly`, and `locale`, cannot be changed in a configuration file. They are reported as ignored.
+Use `props.featureConfig` to add keyboard shortcuts and event handlers, filter emoji, set image options, and add link actions. For more information about the keys, accepted values, and examples, refer to [Customizing Core Editor behavior](customizing_behavior.md).
 
-#### Additional settings (`props.featureConfig`)
+### Loading or excluding plugins
 
-Use `props.featureConfig` to add keyboard shortcuts and event handlers, to filter the emoji, to set the options for images, and to add link actions. For the keys, the accepted values, and examples, refer to [Adding behavior to Core Editor with featureConfig](plugins/feature_config.md).
-
-### Load or exclude plugins (`plugins`)
-
-Use `plugins` to control which plugins are used. A plugin file can contain several plugins. For example, `core-rte-plugins.js` contains the plugins that are included with Core Editor. For a description of each plugin, refer to [Plugins included with Core Editor](plugins/index.md).
+Use the `plugins` key to control which plugins Core Editor loads. A plugin file can contain several plugins. For example, `core-rte-plugins.js` contains the plugins included with Core Editor. For a description of each plugin, refer to [Core Editor plugins](plugins.md).
 
 | Key | Matches | Effect |
 |-----|---------|--------|
-| `includeBundles` | Plugin file names without `.js` | Only these files are downloaded. |
-| `excludeBundles` | Plugin file names without `.js` | These files are not downloaded. |
-| `include` | Plugin names | Only these plugins are used. An empty list includes none. |
-| `exclude` | Plugin names | These plugins are removed. |
+| `includeBundles` | Plugin file names without `.js` | Core Editor downloads only these files. This key takes precedence over `excludeBundles`. |
+| `excludeBundles` | Plugin file names without `.js` | Core Editor does not download these files. |
+| `include` | Plugin names | Core Editor loads only these plugins, so list every plugin you want to keep. If the list is empty, Core Editor does not load any plugins. This key takes precedence over `exclude`. |
+| `exclude` | Plugin names | Core Editor excludes these plugins, though it still downloads the files containing them. Use `excludeBundles` to prevent the download. |
 
-- `include` takes precedence over `exclude`, and `includeBundles` takes precedence over `excludeBundles`.
-- File filters run first, then plugin filters. With `exclude`, the file that contains the plugin is still downloaded. Use `excludeBundles` to prevent the download.
-- The values must be lists of strings. Anything else is ignored and reported.
-- Without `plugins`, every plugin in the plugin directory is loaded.
-- Do not use `include` unless you list every plugin that you want to keep.
-- Excluding a plugin also removes the markup that the plugin supports from existing content the next time that the content is edited and saved.
+- File filters (`includeBundles` and `excludeBundles`) run before plugin filters (`include` and `exclude`).
+- Values must be lists of strings. Core Editor ignores and reports other value types.
+- If you omit `plugins`, Core Editor loads every plugin in the plugin directory.
 
-#### Settings for plugins (`plugins.settings`)
+!!! warning 
+    Excluding a plugin also removes markup the plugin supports from existing content the next time an author edits and saves that content.
 
-A configuration file can also provide settings to plugins, in `plugins.settings`. For the format, the limits, and the settings of each plugin that is included with Core Editor, refer to [Plugin settings](plugins/index.md#plugin-settings). For the settings of a plugin that you create, refer to [Translations and settings](plugins/creating_plugins.md#translations-and-settings).
+#### Configuring plugin settings
+
+Use `plugins.settings` to configure plugin options such as spellcheck, date and time, and accessibility checker. For the format, limits, and settings of each plugin included with Core Editor, refer to [Plugin settings](plugins.md#plugin-settings).
 
 ### Examples
 
-The following file, `core-editor-config-inplace.js`, hides the built-in **Font size** control in Site Manager:
+- To hide the **Font size** control in Site Manager (`core-editor-config-inplace.js`):
 
-```javascript
-window.DxCoreEditorConfig = {
-  props: {
-    enableFontSize: false
-  }
-};
-```
-
-The following file, `core-editor-config-authoring.js`, hides the built-in **Find and replace**, **Emoji**, and **Emoji dialog** controls in the authoring portlet:
-
-```javascript
-window.DxCoreEditorConfig = {
-  props: {
-    enableFindAndReplace: false,
-    enableEmoji: false,
-    enableEmojiDialog: false
-  }
-};
-```
-
-The following example removes the `media` and `page-embed` plugins, and it does not download the plugin file `acme-legacy.js`. It also sets two settings of the plugins that are included with Core Editor: the block elements are outlined when the editor opens, and the **Source Code** dialog is 900 pixels wide and 600 pixels high:
-
-```javascript
-window.DxCoreEditorConfig = {
-  plugins: {
-    excludeBundles: ['acme-legacy'],
-    exclude: ['media', 'page-embed'],
-    settings: {
-      'core-rte-plugins': {
-        'visual-blocks': { enabled: true },
-        'code-view': { width: 900, height: 600 }
+    ```javascript
+    window.DxCoreEditorConfig = {
+      props: {
+        enableFontSize: false
       }
-    }
-  }
-};
-```
+    };
+    ```
 
+- To hide the **Find and replace**, **Emoji**, and **Emoji dialog** controls in the authoring portlet (`core-editor-config-authoring.js`):
+
+    ```javascript
+    window.DxCoreEditorConfig = {
+      props: {
+        enableFindAndReplace: false,
+        enableEmoji: false,
+        enableEmojiDialog: false
+      }
+    };
+    ```
+
+- To exclude plugins and configure the settings of included plugins:
+
+    ```javascript
+    window.DxCoreEditorConfig = {
+      plugins: {
+        excludeBundles: ['acme-legacy'],
+        exclude: ['media', 'page-embed'],
+        settings: {
+          'core-rte-plugins': {
+            'visual-blocks': { enabled: true },
+            'code-view': { width: 900, height: 600 }
+          }
+        }
+      }
+    };
+    ```
+
+    This configuration excludes the `media` and `page-embed` plugins, prevents `acme-legacy.js` from downloading, outlines block elements when the editor opens, and sets the **Source Code** dialog to 900 by 600 pixels.
+
+## Deploying configuration files
+
+To add or change a configuration file, copy it into the plugin directory using the same process as deploying a plugin. For more information, refer to [Deploying Core Editor plugins](deploying_plugins.md). To return to the default settings, remove the file and reload the page.
+
+- The browser loads the configuration file once per page load, so you do not need to restart the server. To apply changes or return to the default settings after removing the file, reload the page (use a hard reload if the page is cached). Editor instances already open in the browser keep their current settings until you reload the page.
+- If a configuration file changes after the manifest is read, the file does not run and Core Editor does not start.
+
+!!! warning
+    Because the server sends configuration files to the browser, their settings apply on the client side and do not act as a security boundary. Do not store secrets in configuration files. For more information, refer to [Endpoints](plugin_manifest_server.md#endpoints).
+
+## Next steps
+
+After you set up a configuration file, you can customize Core Editor further:
+
+- [Customize Core Editor behavior](customizing_behavior.md).
+- [Change the settings of the included plugins](plugins.md#plugin-settings).
+- [Create your own plugins](creating_plugins.md).
+
+???+ info "Related information"
+    - [Troubleshooting Core Editor](troubleshooting.md)
+    - [Core Editor limitations](limitations.md)
+
+<!--
 ## Configuring the WCM authoring portlet
 
-- **Select the editor:** Select Core Editor in the portlet settings, or set `authoring.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Configuring Core Editor](configuration.md).
-- **Configuration file:** `core-editor-config-authoring.js`.
-- **Loading failure:** If the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The editor area shows an error message and a **Retry** button.
-- **Use stylesheet, hide fonts/size/color:** In a rich text field whose authoring template has this option selected, Core Editor does not show Formatting style, Font family, Font size, Font color, and Background color, and the `font-color` and `background-color` plugins are not used. The configuration file cannot show them again for that field. The option does not change other fields. For the option, refer to [Authoring template fields](../../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md).
+- Select Core Editor in the portlet settings, or set `authoring.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Enabling and disabling Core Editor](enabling.md).
+- The configuration file for the WCM authoring portlet is `core-editor-config-authoring.js`.
+- If the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The editor area shows an error message and a **Retry** button.
+- In a rich text field whose authoring template has the **Use stylesheet, hide fonts/size/color** option selected, Core Editor does not show **Formatting style**, **Font family**, **Font size**, **Font color**, and **Background color**, and the `font-color` and `background-color` plugins are not used. The configuration file cannot show them again for that field. The option does not change other fields. For more information about this option, refer to [Authoring template fields](../../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md).
 
 ## Configuring Site Manager
 
-- **Select the editor:** Set `inplaceEdit.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Configuring Core Editor](configuration.md).
-- **Configuration file:** `core-editor-config-inplace.js`.
-- **Loading failure:** As in the authoring portlet, the editor does not start if the manifest, the configuration file, or a plugin cannot be loaded.
-- **Use stylesheet, hide fonts/size/color:** This option of an authoring template is not applied in Site Manager. The formatting controls remain available.
+- Set `inplaceEdit.defaultRichTextEditor` to `CoreEditor`. For instructions, refer to [Enabling and disabling Core Editor](enabling.md).
+- The configuration file for Site Manager is `core-editor-config-inplace.js`.
+- As in the authoring portlet, the editor does not start if the manifest, the configuration file, or a plugin cannot be loaded.
+- The **Use stylesheet, hide fonts/size/color** authoring template option does not apply in Site Manager. The formatting controls remain available.
 
 ## Configuring Content Composer
 
-- **Availability:** Content Composer is available only in container deployments.
-- **Select the editor:** Core Editor is the only rich text editor of Content Composer, so there is no setting to select it. Content Composer and Presentation Designer always use Core Editor, independent of `core.editor.enabled`.
-- **Configuration file:** `core-editor-config-cc.js`.
-- **Loading failure:** If the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The field shows an error message that contains the URL of the manifest, and the stored value is not changed. This also applies to read-only editors.
-- **Rules that a configuration file cannot change:** Content Composer applies the following rules after it reads the configuration file.
-    - For an element with **Hide font/size/color** selected (Style driven), the controls for font family, font size, font color, background color, and formatting style are off, and the `font-color` and `background-color` plugins are not used.
-    - If **Disable Source Mode** is selected for an element, the `code-view` plugin is not used.
-    - A read-only editor does not use the `word-count` plugin.
-- **WCM plugins:** The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` add toolbar buttons that open dialogs of HCL DX. Content Composer shows these buttons in the toolbar of an editable field, except the `wcm-image` button, which it shows only when Digital Asset Management (DAM) is enabled.
-- **Image upload:** Image upload is off by default. For more information, refer to [image](plugins/feature_config.md#image).
+- Content Composer is available only in container deployments.
+- Core Editor is the only rich text editor in Content Composer, so there is no setting to select it. Content Composer and Presentation Designer always use Core Editor, independent of `core.editor.enabled`.
+- The configuration file for Content Composer is `core-editor-config-cc.js`.
+- If the manifest, the configuration file, or a plugin cannot be loaded, the editor does not start. The field shows an error message that contains the URL of the manifest, and the stored value is not changed. This also applies to read-only editors.
+- Content Composer applies the following rules after it reads the configuration file, and a configuration file cannot change them:
+  - For an element with **Hide font/size/color** selected (Style driven), the controls for **Font family**, **Font size**, **Font color**, **Background color**, and **Formatting style** are off, and the `font-color` and `background-color` plugins are not used.
+  - If **Disable Source Mode** is selected for an element, the `code-view` plugin is not used.
+  - A read-only editor does not use the `word-count` plugin.
+- The plugins `wcm-image`, `wcm-link`, `wcm-tag`, and `wcm-remote-doc-link` add toolbar buttons that open HCL DX dialogs. Content Composer shows these buttons in the toolbar of an editable field, except the `wcm-image` button, which it shows only when Digital Asset Management (DAM) is enabled.
+- Image upload is off by default. For more information, refer to [`image`](customizing_behavior.md#image).
 
 !!! note
-    Opening and saving content in Core Editor can change its markup. For more information, refer to the warning in [Core Editor](index.md).
+    Editing and saving content from another editor in Core Editor can change its markup. For more information, refer to the warning in [Core Editor](index.md).
 
 ## Configuring Presentation Designer
 
-- **Where Core Editor is used:** Core Editor is the rich text editor of the **Rich text** element in Presentation Designer. Authors edit the element directly on the canvas or in the Core Editor dialog.
-- **Configuration file:** `core-editor-config-presentation.js`. It has the same format and rules as the other configuration files. Presentation Designer loads the file from the Plugin Manifest Server and applies the `props` and `plugins` settings that it contains.
-- **Independent configuration:** Use a separate file for each application, so that you can configure Presentation Designer without changing the WCM authoring portlet, Site Manager, or Content Composer.
+- Core Editor is the rich text editor for the **Rich text** element in Presentation Designer. Authors edit the element directly on the canvas or in the Core Editor dialog.
+- The configuration file for Presentation Designer is `core-editor-config-presentation.js`. It has the same format and rules as the other configuration files. Presentation Designer loads the file from the Plugin Manifest Server and applies the `props` and `plugins` settings that it contains.
+- Use a separate file for each application so that you can configure Presentation Designer without changing the WCM authoring portlet, Site Manager, or Content Composer.
+-->
 
-## Limitations
-
-- A configuration file cannot show the controls for formatting style, font family, font size, font color, and background color in a field that has **Hide font/size/color** selected. In Content Composer, it also cannot change the rules for **Disable Source Mode** and for read-only editors. For more information, refer to [Configuring the WCM authoring portlet](#configuring-the-wcm-authoring-portlet) and [Configuring Content Composer](#configuring-content-composer).
-- Each application has one configuration file, and there are no override layers.
-- You cannot modify the toolbar layout, button order, or editor appearance through configuration. You can show or hide built-in controls with `props`, and you can load or exclude plugins with `plugins`.
-- Only the flags in the table of [Show or hide controls](#show-or-hide-controls-props) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
-
-???+ info "Related information"
-    - [Core Editor](index.md)
-    - [Configuring Core Editor](configuration.md)
-    - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
-    - [Adding behavior to Core Editor with featureConfig](plugins/feature_config.md)
-    - [Plugins included with Core Editor](plugins/index.md)
-    - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
-    - [Authoring template fields](../../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md)
-    - [Logging and tracing for Core Editor](logging_and_tracing.md)

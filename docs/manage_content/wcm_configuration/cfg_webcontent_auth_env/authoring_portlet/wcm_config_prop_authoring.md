@@ -237,7 +237,7 @@ From CF208 onwards, the `inplaceEdit.defaultRichTextEditor` property controls wh
 | `CoreEditor` | Uses the Core Editor for in-place editing. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor for in-place editing. |
 
-If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Configuring Core Editor](../rich_text_editors/core_editor/configuration.md).
+If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Enabling and disabling Core Editor](../rich_text_editors/core_editor/enabling.md).
 
 ## Defining the default authoring rich text editor
 
@@ -248,7 +248,7 @@ The `authoring.defaultRichTextEditor` property controls which rich text editor i
 | `CoreEditor` | Uses the Core Editor as the default. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor as the default. |
 
-If you do not set this property, HCL Digital Experience (DX) uses the default editor (TinyMCE). If this property is set to `CoreEditor` but `core.editor.enabled` is `false`, DX falls back to TinyMCE. For more information, refer to [Configuring Core Editor](../rich_text_editors/core_editor/configuration.md).
+If you do not set this property, HCL Digital Experience (DX) uses the default editor (TinyMCE). If this property is set to `CoreEditor` but `core.editor.enabled` is `false`, DX falls back to TinyMCE. For more information, refer to [Enabling and disabling Core Editor](../rich_text_editors/core_editor/enabling.md).
 
 ## Default css styles for in-place editable fields
 

@@ -2,18 +2,18 @@
 
 ## Enabling and setting the default editor
 
-- On containers, `coreEditor.default` sets the default editor of the authoring portlet and of Site Manager together. You cannot set only one of them.
+- On containers, `coreEditor.default` sets the default editor of the authoring portlet and Site Manager together. You cannot set only one of them.
 
 ## Configuration for the applications
 
 - A configuration file cannot show the controls for formatting style, font family, font size, font color, and background color in a field that has **Hide font/size/color** selected. In Content Composer, it also cannot change the rules for **Disable Source Mode** and for read-only editors. For more information, refer to [Configuring the WCM authoring portlet](configuring_applications.md#configuring-the-wcm-authoring-portlet) and [Configuring Content Composer](configuring_applications.md#configuring-content-composer).
 - Each application has one configuration file, and there are no override layers.
 - You cannot modify the toolbar layout, button order, or editor appearance through configuration. You can show or hide built-in controls with `props`, and you can load or exclude plugins with `plugins`.
-- Only the flags in the table of [Show or hide controls](configuring_applications.md#show-or-hide-controls-props) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
+- Only the flags in the table of [Showing or hiding controls](configuring_applications.md#showing-or-hiding-controls) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
 
 ## Plugins
 
-- Only the plugins that are listed in [Plugin settings](plugins/index.md#plugin-settings) have settings. You can only include or exclude the other plugins.
+- Only the plugins that are listed in [Plugin settings](plugins.md#plugin-settings) have settings. You can only include or exclude the other plugins.
 - A dedicated spell check service (such as TinyMCEServices for the Enhanced Editor) is not included. Browser-native spell checking is supported, and the `spellcheck` plugin switches it on or off.
 - Plugin labels, dialogs, messages, and accessible names are provided in English unless a translation is available. Missing messages use English text. Right-to-left languages set the matching direction in the plugin dialogs. Host editor controls are not translated by the plugins.
 

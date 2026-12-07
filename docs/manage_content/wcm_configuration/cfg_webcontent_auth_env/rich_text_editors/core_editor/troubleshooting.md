@@ -1,10 +1,19 @@
-# Logging and tracing for Core Editor
+# Troubleshooting Core Editor
 
 Use the messages that Core Editor writes in the browser and on the server to find the cause when Core Editor does not behave as expected. The topic describes where to find the messages, what they mean, and how to switch on trace. For the supported features and limitations, refer to [Core Editor](index.md).
 
 ## Core Editor is not available
 
-If Core Editor does not appear in the rich text editor dropdown, or the platform default editor is used although Core Editor is set as the default, check that `core.editor.enabled` is not set to `false`. When `core.editor.enabled` is `false`, Core Editor is hidden and the default setting is ignored. For more information, refer to [Enabling Core Editor](configuration.md#enabling-core-editor) and [Setting Core Editor as the default rich text editor](configuration.md#setting-core-editor-as-the-default-rich-text-editor).
+If Core Editor does not appear in the rich text editor dropdown, or the platform default editor is used although Core Editor is set as the default, check that `core.editor.enabled` is not set to `false`. When `core.editor.enabled` is `false`, Core Editor is hidden and the default setting is ignored. For more information, refer to [Enabling Core Editor](enabling.md#enabling-core-editor) and [Setting Core Editor as the default rich text editor](enabling.md#setting-core-editor-as-the-default-rich-text-editor).
+
+<!--Moved verbatim from configuration.md (Enabling Core Editor, Helm tab) on 2026-12-03. To rework: "the Using REP properties tab" does not exist on this page, and the behavior of the REP properties when coreEditor.default is false is not verified (SME).-->
+These Helm values correspond to the **WCM WCMConfigService** REP custom properties that the **Using REP properties** tab describes:
+
+- `coreEditor.enabled` sets `core.editor.enabled` to the same value.
+- When `true`, `coreEditor.default` sets `authoring.defaultRichTextEditor` and `inplaceEdit.defaultRichTextEditor` to `CoreEditor`.
+
+<!--Moved verbatim from configuration.md (Setting Core Editor as the default rich text editor, Helm tab) on 2026-12-03. To rework or drop: "This parameter" has no antecedent on this page, and it repeats the bullet above. The reference sentence that followed it ("Refer to Using Helm values for the configuration reference.") was dropped because the step now gives the full key.-->
+This parameter provisions both `authoring.defaultRichTextEditor=CoreEditor` and `inplaceEdit.defaultRichTextEditor=CoreEditor`.
 
 ## Core Editor does not load or behave unexpectedly
 
@@ -43,7 +52,7 @@ Messages of the loader of plugins and configuration files start with `[DxRtePlug
 | Warning | `Failed to fetch plugin manifest from <URL>` or `Plugin manifest request failed: stall timeout after <n> ms` | The Plugin Manifest Server cannot be reached, for example because the connection is refused, or it did not send data for 10 seconds. |
 | Error | `Failed to parse plugin manifest: <error>` | The response is not JSON, for example a page of the portal or an error page of a proxy. Open the manifest URL in the browser and check the response. |
 
-In the WCM authoring portlet and in Site Manager, the editor then does not start. For the message in the editor area, refer to [Messages of the editor](#messages-of-the-editor).
+In the WCM authoring portlet and Site Manager, the editor then does not start. For the message in the editor area, refer to [Messages of the editor](#messages-of-the-editor).
 
 **Browser console, WCM authoring portlet: the manifest is not available (all log levels shown)**
 
@@ -63,7 +72,7 @@ The first message is from the browser. It reports the failed request. The warnin
 |-------|-----------------|---------|
 | Warning | `<file> did not set window.DxCoreEditorConfig (script error?); using the defaults` | The configuration file is empty, has a script error, or does not set `window.DxCoreEditorConfig`. The editor uses its default settings. |
 | Warning | `Ignored in <file>: <setting> (<reason>), ...` | The configuration file contains settings that are not supported. The message names each setting and the reason, for example `props.enableBold (must be true or false)`, `props.enableNothing (unknown)`, or `plugins.exclude (must be a list of names)`. The settings are ignored and the editor still starts. |
-| Warning, or Info for `plugin removed by filter` | `Settings at plugins.settings.<file> are unused; ...` or `Settings at plugins.settings.<file>.<plugin> are unused; ...` | The settings do not reach a plugin. The text after the semicolon gives the reason: `bundle not loaded`, `no plugin descriptor in bundle`, or `plugin removed by filter`. The first key must be the file name without `.js`, and the second key must be the plugin name. For more information, refer to [Plugin settings](plugins/index.md#plugin-settings). |
+| Warning, or Info for `plugin removed by filter` | `Settings at plugins.settings.<file> are unused; ...` or `Settings at plugins.settings.<file>.<plugin> are unused; ...` | The settings do not reach a plugin. The text after the semicolon gives the reason: `bundle not loaded`, `no plugin descriptor in bundle`, or `plugin removed by filter`. The first key must be the file name without `.js`, and the second key must be the plugin name. For more information, refer to [Plugin settings](plugins.md#plugin-settings). |
 
 **Browser console: a configuration file with settings that are not supported (all log levels shown)**
 
@@ -98,21 +107,21 @@ The first message is from the browser. It reports the failed request. The warnin
 
 | Symptom | Cause and action |
 |---------|------------------|
-| Content is changed or removed after you open it in Core Editor | Core Editor removes content that does not match its schema when the content is loaded or saved. A plugin that is not loaded cannot keep its markup. For example, tables need the `table` plugin, iframes need the `page-embed` plugin, and video and audio need the `media` plugin. Check that the plugin is loaded. For more information, refer to [Content security](index.md#content-security). |
+| Content is changed or removed after you open it in Core Editor | Core Editor removes content that does not match its schema when the content is loaded or saved. A plugin that is not loaded cannot keep its markup. For example, tables need the `table` plugin, iframes need the `page-embed` plugin, and video and audio need the `media` plugin. Check that the plugin is loaded. For more information, refer to [Core Editor](index.md). |
 | No manifest entry for your file | The file name is not valid, the file is in a subdirectory, the file is a configuration file, which the manifest lists in `configFiles` and not in `plugins`, the Portal server process cannot read the file, the file is a symbolic link that points outside the plugin directory, or the file is named `core-rte-plugins.js`. For the reason, check the [log of the Plugin Manifest Server](#plugin-manifest-server). |
 | A plugin loaded but no button appears | The plugin was left out by the `plugins` setting of the configuration file. Or its descriptor lacks `toolbarIconLabel` or `onToolbarActionClick`, so that the editor ignores the button. Or the message about an older cached copy appears. |
 | A plugin button does nothing | The page does not provide a function that the plugin calls: `performInsertImgIntoRTF` for `wcm-image`, `performInsertLinkIntoRTF` for `wcm-link`, `performInsertTagIntoField` for `wcm-tag`, and `insertEcmLink` for `wcm-remote-doc-link`. In Content Composer, the button shows an error message when the dialog cannot be opened. |
 | A feature such as tables, WCM links, WCM images, or the source code view is missing | The plugin is not loaded. Check that the manifest lists `core-rte-plugins.js`, and check `plugins.include`, `plugins.exclude`, `plugins.includeBundles`, and `plugins.excludeBundles` in the configuration file of the application. Some plugins are not offered in every application. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). |
 | A configuration file has no effect | The name of the file is not the name of the application, for example `core-editor-config-cc.js` for Content Composer, the manifest does not list the file in `configFiles`, or the page was not reloaded after the change. Hard reload the page, and check the console for the messages about the configuration file. For the names of the files, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). |
-| An embedded page is not available or is not shown | The `page-embed` plugin is disabled, the host is not in `sourcePolicies`, or the protocol is not in `allowedProtocols`. The `frame-src` directive of the content security policy can also block the page. In this case, the editor shows a generic notice. For more information, refer to [page-embed](plugins/index.md#page-embed). |
-| Content Composer shows **The rich text editor was not started because its plugins or configuration could not be loaded from <URL>. Reload the page to try again.** | The Plugin Manifest Server answers with an error or is not installed, a plugin or the configuration file failed its integrity check, or loading took too long. Content Composer does not start Core Editor without its plugins, and it has no **Retry** button. Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest`, fix the cause, and reload the page. |
+| An embedded page is not available or is not shown | The `page-embed` plugin is disabled, the host is not in `sourcePolicies`, or the protocol is not in `allowedProtocols`. The `frame-src` directive of the content security policy can also block the page. In this case, the editor shows a generic notice. For more information, refer to [page-embed](plugins.md#page-embed). |
+| Content Composer shows **The rich text editor was not started because its plugins or configuration could not be loaded from <URL>. Reload the page to try again.** | The Plugin Manifest Server answers with an error or is not installed, a plugin or the configuration file failed its integrity check, or loading took too long. Content Composer does not start Core Editor without its plugins and has no **Retry** button. Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest`, fix the cause, and reload the page. |
 
 ## Plugin Manifest Server
 
 The Plugin Manifest Server writes messages with the logger names of the package `com.hcl.dx.wcm.core.editor.plugin`. The messages at the levels INFO and WARNING are in the log of the server:
 
 - **HCL DX Core:** `SystemOut.log`, which is by default in `/opt/HCL/wp_profile/logs/WebSphere_Portal`. A message has the following parts: the timestamp, the ID of the thread, the logger name that is shortened to 13 characters, the level (`I` for INFO and `W` for WARNING), and the text.
-- **WebEngine (container deployments):** The log of the WebEngine has the timestamp, the ID of the thread, the full class name of the logger, the level, and the text.
+- **WebEngine (container deployments):** The log of WebEngine has the timestamp, the ID of the thread, the full class name of the logger, the level, and the text.
 
 In container deployments, logging sidecar containers show the logs of the server. To read the messages, run `kubectl logs <pod> -n <namespace> -c system-out-log`.
 
@@ -143,7 +152,7 @@ The image shows the messages of a start of the server, and later in the log, the
 
 ### Trace
 
-The server writes the messages at the level FINE only when trace is enabled. On HCL DX Core, these messages are not in `SystemOut.log`. By default, they are in `trace.log` in the same directory as `SystemOut.log`. The pod of the WebEngine has the sidecar container `trace-log`, which shows the trace log.
+The server writes the messages at the level FINE only when trace is enabled. On HCL DX Core, these messages are not in `SystemOut.log`. By default, they are in `trace.log` in the same directory as `SystemOut.log`. The WebEngine pod has the sidecar container `trace-log`, which shows the trace log.
 
 To trace the Plugin Manifest Server, enable one of the following trace strings. In the WebSphere Integrated Solutions Console, go to **Troubleshooting > Logs and trace**. For more information, refer to [WCM logging and tracing](../../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md).
 
@@ -160,7 +169,7 @@ To trace the Plugin Manifest Server, enable one of the following trace strings. 
 grep -E "CoreEditorPlu|RtePluginMani|PluginDirecto" /opt/HCL/wp_profile/logs/WebSphere_Portal/SystemOut.log
 ```
 
-In container deployments, run the following command. It finds the messages with the shortened and with the full logger names:
+In container deployments, run the following command. It finds the messages with the shortened and full logger names:
 
 ```bash
 kubectl logs <pod> -n <namespace> -c system-out-log | grep -E "com.hcl.dx.wcm.core.editor.plugin|CoreEditorPlu|RtePluginMani|PluginDirecto"
@@ -168,9 +177,10 @@ kubectl logs <pod> -n <namespace> -c system-out-log | grep -E "com.hcl.dx.wcm.co
 
 ???+ info "Related information"
     - [Core Editor](index.md)
-    - [Configuring Core Editor](configuration.md)
+    - [Enabling and disabling Core Editor](enabling.md)
     - [Configuring Core Editor for authoring applications](configuring_applications.md)
-    - [Understanding the Plugin Manifest Server](plugin_manifest_server.md)
-    - [Plugins included with Core Editor](plugins/index.md)
-    - [Creating and deploying a Core Editor plugin](plugins/creating_plugins.md)
+    - [Plugin Manifest Server](plugin_manifest_server.md)
+    - [Core Editor plugins](plugins.md)
+    - [Creating a Core Editor plugin](creating_plugins.md)
+    - [Deploying Core Editor plugins](deploying_plugins.md)
     - [WCM logging and tracing](../../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md)
