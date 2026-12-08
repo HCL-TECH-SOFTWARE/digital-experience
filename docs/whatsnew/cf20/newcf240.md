@@ -18,6 +18,7 @@ The following features and updates are available to customers installing HCL Dig
 
 - Deploying DX and OpenSearch using GitOps
 - Helm values updates
+- Expanded DAM PostgreSQL username characters
 - PostgreSQL 18 support for external DAM databases
 - WAS, JDK, UBI, and iFix versions
 
@@ -101,6 +102,13 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf240).
 
+### Expanded DAM PostgreSQL username characters
+
+=== "Containers"
+    DAM PostgreSQL usernames can now contain at signs (`@`), hyphens (`-`), asterisks (`*`), and periods (`.`). Previously, `Persistence DAM User Credential secret` usernames could start only with a lowercase letter or underscore and contain only lowercase letters, digits, underscores, and dollar signs. All other requirements still apply: usernames must start with a lowercase letter or an underscore, maximum of 63 characters, not begin with `pg_`, and not use the reserved names `public` or `none`.
+
+    For full requirements and configuration examples, refer to [Digital Asset Management PostgreSQL usernames](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#dam-postgresql-usernames).
+
 ### PostgreSQL 18 support for external DAM databases
 
 === "Containers"
@@ -132,7 +140,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### PostgreSQL 11 runtime in DAM `persistence-node` container (9.5)
 
 === "Containers"
-    Starting from CF240, the DAM `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
+    Starting from CF240, the Digital Asset Management (DAM) `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
 
     Deployments running CF219 or earlier must first be upgraded to CF239 to migrate the PostgreSQL 11 data before upgrading to CF240. For more information, refer to [Upgrading to CF240 from CF219 or earlier](../../get_started/plan_deployment/container_deployment/dam_persistence_architecture.md#upgrading-to-cf240-from-cf219-or-earlier) and [Recently unsupported features](../unsupported_features.md#recently-unsupported-features).
 
