@@ -29,10 +29,10 @@ The following features and updates are available to customers installing HCL Dig
 ### Guidance to configure a custom TinyMCE editor toolbar
 
 === "Containers"
-    New guidance is added to configure the [Tiny MCE Editor toolbar](https://www.tiny.cloud/docs/tinymce/6/menus-configuration-options/) and set desired icons for use both in the HCL Web Content Manager authoring portlet and with the Web Content in-place editing function. See the topic [Rich text editor toolbar configuration options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md) for more information.
+    New guidance is added to configure the [Tiny MCE Editor toolbar](https://www.tiny.cloud/docs/tinymce/6/menus-configuration-options/) and set desired icons for use both in the HCL Web Content Manager authoring portlet and with the Web Content in-place editing function. See the topic [Rich text editor toolbar configuration options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_ephox_custom.md) for more information.
 
 === "On-Premises"
-    New guidance is added to configure the [Tiny MCE Editor toolbar](https://www.tiny.cloud/docs/tinymce/6/menus-configuration-options/) and set desired icons for use both in the HCL Web Content Manager authoring portlet and with the Web Content in-place editing function. See the topic [Rich text editor toolbar configuration options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md) for more information.
+    New guidance is added to configure the [Tiny MCE Editor toolbar](https://www.tiny.cloud/docs/tinymce/6/menus-configuration-options/) and set desired icons for use both in the HCL Web Content Manager authoring portlet and with the Web Content in-place editing function. See the topic [Rich text editor toolbar configuration options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_ephox_custom.md) for more information.
 
 ### Notice of deprecation of Textbox.io Rich Text Editor
 

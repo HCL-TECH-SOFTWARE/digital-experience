@@ -4,7 +4,7 @@ Use the following steps to share the DAM repository between multiple HCL Digital
 
 Prerequisites:
 
-- Configure single sign-on \(SSO\) between the HCL Digital Experience 9.5 deployments that shares the Digital Asset Management media assets. See [Configure SSO for Digital Asset Management](../configure_dam_sso.md) topic.
+- Configure single sign-on \(SSO\) between the HCL Digital Experience 9.5 deployments that shares the Digital Asset Management media assets. See [Configuring SSO for DAM](../configure_dam_sso.md) topic.
 - Ensure the [Cross Origin Resource Sharing \(CORS\)](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS){:target="_blank"} property is configured in the deployment config map. Add the following values to your helm chart on the DX installation to deploy DAM. Then run helm upgrade.
 
     ```

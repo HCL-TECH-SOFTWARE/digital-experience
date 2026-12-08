@@ -35,4 +35,4 @@ To increase WCM feed import file size settings, perform the following steps:
 3. Save the file.
 4. Restart your DX environment to apply the changes.
 
-For more information about additional WCM file size parameters, refer to [Importing large files and images](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_importbuffer.md).  
+For more information about additional WCM file size parameters, refer to [Importing large files and images](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/server_and_remote_content/wcm_config_importbuffer.md).  

@@ -1,10 +1,12 @@
 title: Configuration
 nav:
     - index.md
+    - addSupportedLang.md
     - DeployRobots.md
     - ChangeCellandNodeName.md
     - DefaultPortletConfig.md
     - ChangeDisplayLanguage.md
+    - ConfigureFallbackPageforWCM.md
     - friendlyURLadmin.md
     - configureJMSMessages.md
     - ConfigureRAD.md
@@ -17,4 +19,5 @@ nav:
     - HideXPoweredByHeader.md
     - RemoveStateInformationFromURL.md
     - WcmImageDisplayIssueInFirefox.md
+    - sendEmailUsingWCMMailModule.md  
     - SetGenericJVMArgumentsCorePod.md

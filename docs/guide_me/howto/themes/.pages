@@ -1,6 +1,7 @@
 title: Themes
 nav:
     - index.md
+    - AddLogoutLinkToSite.md
     - WebDAVFolderName.md
     - OnlyExportThemeSkins.md
     - ThemeJSPinSegment.md
