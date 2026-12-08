@@ -14,6 +14,10 @@ The following features and updates are available to customers installing HCL Dig
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
 
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Feature updates
+
 **Digital Experience 9.5 Container Version**
 
 - Deploying DX and OpenSearch using GitOps
@@ -89,6 +93,22 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "On-Premises"
     In CF219, a feature was introduced where [DX version 9.5 is automatically applied](../../deployment/install/traditional/cf_install/index.md) to an 8.5 or 9.0 installation if the configuration setting `install_95=true` is set. Note that a later CF might apply 9.5 by default unless you set `install_95=false`. This statement is not a guarantee of future releases or their features.
+
+## Digital Experience 9.5 Version
+
+### Presentation Designer - Feature updates
+
+=== "Containers"
+    The following features are now available in Presentation Designer:
+
+    - The **Link** static element can now display an image instead of text, so users can select the image to follow the link. You can add the image from a URL or select it from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_core_editor.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
+
+=== "On-Premises"
+    The following features are now available in Presentation Designer:
+
+    - The **Link** static element can now display an image instead of text, so users can select the image to follow the link. You can add the image from a URL or select it from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_core_editor.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
 
 ## Digital Experience 9.5 Container Version
 
