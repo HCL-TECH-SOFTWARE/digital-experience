@@ -6,6 +6,12 @@ Deprecated features in HCL Digital Experience (DX) remain supported until a futu
 
 |Category|Deprecated|Recommended Action|Effective Date|
 |--------|----------|------------------|--------------|
+|Integrating|[People Service](https://help.hcl-software.com/digital-experience/9.5/CF239/extend_dx/integration/people_service/)|Deprecated on December 08, 2026. The feature will be removed from the product in future releases. People Service will reach End of Support (EOS) on June, 8, 2027.|December 8, 2026|
+|Developing|[Ring API](https://help.hcl-software.com/digital-experience/9.5/CF239/get_started/product_overview/api_access/)|Deprecated on December 08, 2026. Future DX releases will remove support for the Ring API.
+Digital Experience customers may use the [REST Services for Web Content Manager (v1 and v2)](https://help.hcl-software.com/digital-experience/9.5/latest/manage_content/wcm_development/wcm_rest/). Digital Experience Compose customers may use the [REST service for Web Content Manager v3](https://help.hcl-software.com/digital-experience/dx-compose/CF239/deploy_dx/manage/working_with_compose/wcm_rest_v3/)
+The RING API will reach EOS effective December 8, 2027|
+December 08, 2026|
+|Integrating|[IBM MobileFirst](https://help.hcl-software.com/digital-experience/9.5/CF239/extend_dx/integration/people_service/)|Deprecated and has reached EOS on December 08, 2026. Customers are advised to upgrade their solutions. Reference IBM announcement [IBM MobileFirst Platform End of Support – Next Step](https://www.ibm.com/support/pages/ibm-mobilefirst-platform-end-support-next-step)|December 8, 2026|
 |Dependent Products|Java JDK 7.x|Future DX releases will remove support for JDK 7.x. All customers must use JDK 8.0.|December 10, 2025|
 |Setting up a website|Woodburn Studio demo site|Deprecated on August 05, 2025 and removed from the product starting with CF234. Woodburn Studio is not automatically uninstalled from existing environments.|August 05, 2025|
 |Manage Content|Advanced rich text editor (CKEditor) component in HCL DX|The Advanced rich text editor (CKEditor) component in the HCL DX software will be deprecated on August 05, 2025 and will reach End of Support (EOS) on August 04, 2026. |August 05, 2025|
