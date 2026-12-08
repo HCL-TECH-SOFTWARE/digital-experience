@@ -32,10 +32,10 @@ The following features and updates are available to customers installing HCL Dig
 ## Web Content Manager Author options now include Tiny MCE
 
 === "Containers"
-    Content Authors can now choose to use TinyMCE as the default editor for creating and editing WCM content. See the topic [Web Content Author Editor options](../../manage_content/wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md), and [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_prop_authoring.md#defining-the-editor-used-for-in-place-editing) for more information.
+    Content Authors can now choose to use TinyMCE as the default editor for creating and editing WCM content. See the topic [Web Content Author Editor options](../../manage_content/wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md), and [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_prop_authoring.md#defining-the-editor-used-for-in-place-editing) for more information.
 
 === "On-Premises"
-    Content Authors can now choose to use TinyMCE as the default editor for creating and editing WCM content. See the topic [Web Content Author Editor options](../../manage_content/wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md), and [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_prop_authoring.md#defining-the-editor-used-for-in-place-editing) for more information.
+    Content Authors can now choose to use TinyMCE as the default editor for creating and editing WCM content. See the topic [Web Content Author Editor options](../../manage_content/wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md), and [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_prop_authoring.md#defining-the-editor-used-for-in-place-editing) for more information.
 
 ## Web Content Manager set SVG to disabled by default
 
@@ -51,7 +51,7 @@ The following features and updates are available to customers installing HCL Dig
     
         Note that you might have already added custom types. If that is the case, SVG image files are not disabled by default and no adjustment is necessary.
 
-    See the Help Center topic [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_prop_authoring.md) for more information. 
+    See the Help Center topic [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_prop_authoring.md) for more information. 
 
 === "On-Premises"
     Configuration updates set SVG to disabled by default.
@@ -65,7 +65,7 @@ The following features and updates are available to customers installing HCL Dig
     
         Note that you might have already added custom types. If that is the case, SVG image files are not disabled by default and no adjustment is necessary.
 
-    See the Help Center topic [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_prop_authoring.md) for more information.
+    See the Help Center topic [Web content authoring options](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_prop_authoring.md) for more information.
 
 ## Digital Asset Management set SVG to disabled by default
 

@@ -14,11 +14,16 @@ The following features and updates are available to customers installing HCL Dig
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
 
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Feature updates
+
 **Digital Experience 9.5 Container Version**
 
 - Deploying DX and OpenSearch using GitOps
 - Helm values updates
-- Presentation Designer - Feature updates
+- Expanded DAM PostgreSQL username characters
+- PostgreSQL 18 support for external DAM databases
 - WAS, JDK, UBI, and iFix versions
 
 **Notices of deprecation**
@@ -116,6 +121,18 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf240).
+
+### Expanded DAM PostgreSQL username characters
+
+=== "Containers"
+    DAM PostgreSQL usernames can now contain at signs (`@`), hyphens (`-`), asterisks (`*`), and periods (`.`). Previously, `Persistence DAM User Credential secret` usernames could start only with a lowercase letter or underscore and contain only lowercase letters, digits, underscores, and dollar signs. All other requirements still apply: usernames must start with a lowercase letter or an underscore, maximum of 63 characters, not begin with `pg_`, and not use the reserved names `public` or `none`.
+
+    For full requirements and configuration examples, refer to [Digital Asset Management PostgreSQL usernames](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#dam-postgresql-usernames).
+
+### PostgreSQL 18 support for external DAM databases
+
+=== "Containers"
+    DX now supports PostgreSQL 18 as an external database for Digital Asset Management (DAM). The bundled internal PostgreSQL database remains at version 16. For more information, refer to [Configuring an external database for DAM](../../manage_content/digital_assets/configuration/external_dam_database.md).
 
 ### WAS, JDK, UBI, and iFix versions
 

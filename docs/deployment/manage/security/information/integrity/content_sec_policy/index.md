@@ -29,7 +29,7 @@ CSP has the following limitations:
 -   We recommend the use of explicit styles in the rich text editor instead of the default inline styles.
 
 ???+ info "Related information"
-    - [Rich Text Editor Toolbar configuration options](../../../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md)
+    - [Rich Text Editor Toolbar configuration options](../../../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_ephox_custom.md)
     
 
 

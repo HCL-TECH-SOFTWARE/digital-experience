@@ -1,6 +1,6 @@
 # Increase timeouts to prevent save errors
 
-If users are experiencing timeout errors when they try to save items, you can increase the total transaction lifetime timeout setting of your HCL Portal server.
+If users are experiencing timeout errors when they try to save items, you can increase the total transaction lifetime timeout setting of your HCL Digital Experience (DX) server.
 
 The `total transaction lifetime timeout` setting is changed by using the WebSphere® Integrated Solutions Console.
 
@@ -22,4 +22,4 @@ Increasing the `total transaction lifetime timeout` setting might not always be 
 
 
 ???+ info "Related information"
-    - [WebSphere® Integrated Solutions Console](../../../deployment/manage/portal_admin_tools/WebSphere_Integrated_Solutions_Console.md)
+    - [WebSphere® Integrated Solutions Console](../../../../deployment/manage/portal_admin_tools/WebSphere_Integrated_Solutions_Console.md)

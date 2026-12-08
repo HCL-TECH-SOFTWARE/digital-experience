@@ -1,4 +1,4 @@
-# Configure Digital Asset Management in virtual portals
+# Configuring Digital Asset Management in virtual portals
 
 This section provides steps to configure Digital Asset Management support in virtual portals.
 

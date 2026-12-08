@@ -32,7 +32,7 @@ The `default-autostart-docker-applications` task restores the autostart status o
 
 ## `start-advanced-editor-applications`
 
-Beginning with CF210, if not started, the `start-advanced-editor-applications` task starts the [Enhanced Rich Text Editor (TinyMCE)](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md) applications and all accompanying server side components. This task sets all applications to autostart when the HCL DX Portal server is started.
+Beginning with CF210, if not started, the `start-advanced-editor-applications` task starts the [Enhanced Rich Text Editor (TinyMCE)](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_ephox_custom.md) applications and all accompanying server side components. This task sets all applications to autostart when the HCL DX Portal server is started.
 
 -   **Prerequisites:**
 
