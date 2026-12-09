@@ -29,8 +29,11 @@ The following features and updates are available to customers installing HCL Dig
 **Notices of deprecation**
 
 - Advanced Rich Text Editor (8.5, 9.0, and 9.5)
+- IBM MobileFirst (8.5, 9.0, and 9.5)
+- People Service (9.5)
 - PostgreSQL 11 runtime in DAM `persistence-node` container (9.5)
 - Removal of automated Pod restart on ConfigMap updates (9.5)
+- Ring API (9.5)
 - Woodburn Studio demo site (9.5)
 
 Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.hcltechsw.com/csm?id=kb_article&sysparm_article=KB0013939&sys_kb_id=519ebc84db1c341055f38d6d13961959){target="_blank"} for the list of software fixes, including Container Update releases.
@@ -157,6 +160,19 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     The Advanced rich text editor (CKEditor) component in HCL DX was deprecated on August 05, 2025 and reached End of Support (EOS) on August 04, 2026. For more information, refer to [Deprecated features](../deprecated_features.md).
 
+### IBM MobileFirst (8.5, 9.0, and 9.5)
+
+=== "Containers"
+    The IBM MobileFirst integration in HCL DX was deprecated and reached End of Support (EOS) on December 08, 2026. The IBM MobileFirst integration topics are removed from the HCL DX Help Center. For more information, refer to [Deprecated features](../deprecated_features.md).
+
+=== "On-Premises"
+    The IBM MobileFirst integration in HCL DX was deprecated and reached End of Support (EOS) on December 08, 2026. The IBM MobileFirst integration topics are removed from the HCL DX Help Center. For more information, refer to [Deprecated features](../deprecated_features.md).
+
+### People Service (9.5)
+
+=== "Containers"
+    HCL People Service was deprecated on December 08, 2026 and will reach End of Support (EOS) on June 08, 2027. For more information, refer to [Deprecated features](../deprecated_features.md).
+
 ### PostgreSQL 11 runtime in DAM `persistence-node` container (9.5)
 
 === "Containers"
@@ -168,6 +184,11 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "Containers"
     Runtime Controller triggering Pod restarts for [direct configuration changes](../../deployment/manage/container_configuration/index.md#rollout-of-configuration-changes) in ConfigMaps is removed. You must restart the appropriate Pods manually to apply the changes made to the ConfigMaps for testing configurations. For more information, see [Deprecated features](../deprecated_features.md).
+
+### Ring API (9.5)
+
+=== "Containers"
+    The Ring API was deprecated on December 08, 2026 and will reach End of Support (EOS) on December 08, 2027. HCL DX customers can use the [REST Services for Web Content Manager (v1 and v2)](../../manage_content/wcm_development/wcm_rest/index.md) instead. For more information, refer to [Deprecated features](../deprecated_features.md).
 
 ### Woodburn Studio demo site (9.5)
 
