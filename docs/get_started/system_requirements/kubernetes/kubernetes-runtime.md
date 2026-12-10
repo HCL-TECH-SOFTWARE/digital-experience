@@ -46,16 +46,14 @@ Table 2 lists the Kubernetes versions that HCL has tested and supports for HCL D
 
 This table provides information about the Kubernetes versions that are tested and supported for HCL DX CF releases. Review your chosen Kubernetes platform to ensure that it supports the following Kubernetes versions:
 
-<!-- Note: As per L2/L3, only keep three latest releases and delete older ones -->
+<!-- Note: As per L2/L3, only keep three latest releases and delete older ones, same is true for the Kubernetes versions, if dev asks to add one for the next release, delete the oldest from the release before so that we maintain a list of 4 at all times you should not update the previous releases supported versions when adding a new release  -->
 
 |CF Level|Kubernetes versions|
 |--------|-------------------|
-|CF239| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>Kubernetes 1.32<br/>Kubernetes 1.31<br/>Kubernetes 1.30<br/>Kubernetes 1.29<br/>Kubernetes 1.28<br/>Kubernetes 1.27<br/>Kubernetes 1.26<br/>|
-|CF238| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>Kubernetes 1.32<br/>Kubernetes 1.31<br/>Kubernetes 1.30<br/>Kubernetes 1.29<br/>Kubernetes 1.28<br/>Kubernetes 1.27<br/>Kubernetes 1.26<br/>|
-|CF237| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>Kubernetes 1.32<br/>Kubernetes 1.31<br/>Kubernetes 1.30<br/>Kubernetes 1.29<br/>Kubernetes 1.28<br/>Kubernetes 1.27<br/>Kubernetes 1.26<br/>|
+|CF239| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
+|CF238| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
+|CF237| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
 
-!!! important
-    To prevent a possible Kubernetes deployment failure in Kubernetes versions 1.28 and 1.29, you might need to run the `modprobe br_netfilter` command before running `kubeadm init`. This helps avoid a networking bridge/iptables issue.
 
 ## Prerequisites checker for DX deployment
 
