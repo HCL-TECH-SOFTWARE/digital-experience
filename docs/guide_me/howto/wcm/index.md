@@ -18,3 +18,5 @@ Learn how to configure WCM HTML and JSP components with JavaMail to process form
 Learn how to terminate a background WCM library deletion process and restore normal library status in HCL DX.  
 - **[How to use `RefreshAllItems` for WCM libraries](./SampleInvocationRefreshLibrary.md)**  
 Learn how to run the `RefreshAllItems` module using HTTP requests or ConfigEngine tasks to update security permissions, refresh scheduled items, or fix specific item types across WCM libraries.  
+- **[How to verify public render parameters in the HCL DX Web Content Viewer](./VerifyPublicRenderParameters.md)**  
+Learn how to verify that your code reads public render parameters in the Web Content Viewer portlet by confirming descriptor settings, configuring presentation templates, and testing the rendered preview output.
