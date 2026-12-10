@@ -25,7 +25,7 @@ The following keys are available for `featureConfig`:
 !!! note
     The keys `clearFormatting`, `table`, `plugins`, and `customActions` are reserved and set by the application and cannot be changed.
 
-For the format of a configuration file and for the other settings, refer to [Configuring Core Editor for authoring applications](configuring_applications.md).
+For the format of a configuration file and for the other settings, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
 
 !!! warning
     `featureConfig` functions run in every author's browser with the author's session privileges. Restrict write permissions for the plugin directory to administrators.
@@ -68,6 +68,8 @@ window.DxCoreEditorConfig = {
   }
 };
 ```
+
+For troubleshooting steps, refer to [Troubleshooting - Keyboard shortcuts, emoji filters, or image uploads fail](troubleshooting.md#keyboard-shortcuts-emoji-filters-or-image-uploads-fail).
 
 ## Event handlers
 
@@ -154,6 +156,8 @@ window.DxCoreEditorConfig = {
 };
 ```
 
+For troubleshooting steps, refer to [Troubleshooting - Keyboard shortcuts, emoji filters, or image uploads fail](troubleshooting.md#keyboard-shortcuts-emoji-filters-or-image-uploads-fail).
+
 ## Images
 
 The `image` key sets the options for images. This value replaces the editor's image settings. The `image` object supports the following keys:
@@ -191,6 +195,8 @@ window.DxCoreEditorConfig = {
   }
 };
 ```
+
+For troubleshooting steps, refer to [Troubleshooting - Keyboard shortcuts, emoji filters, or image uploads fail](troubleshooting.md#keyboard-shortcuts-emoji-filters-or-image-uploads-fail).
 
 ## Links
 

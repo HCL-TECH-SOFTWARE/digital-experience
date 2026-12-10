@@ -237,7 +237,7 @@ From CF208 onwards, the `inplaceEdit.defaultRichTextEditor` property controls wh
 | `CoreEditor` | Uses the Core Editor for in-place editing. Requires `core.editor.enabled=true`. |
 | `TinyMCE` | Uses the TinyMCE editor for in-place editing. |
 
-If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to the platform default. For more information, refer to [Enabling and disabling Core Editor](../rich_text_editors/core_editor/enabling.md).
+If set to `CoreEditor` but `core.editor.enabled` is `false`, the editor reverts to TinyMCE (Enhanced Editor). For more information, refer to [Enabling and disabling Core Editor](../rich_text_editors/core_editor/enabling.md).
 
 ## Defining the default authoring rich text editor
 

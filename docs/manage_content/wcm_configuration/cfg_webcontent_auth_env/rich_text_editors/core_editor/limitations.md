@@ -1,33 +1,58 @@
 # Core Editor limitations
 
-## Enabling and setting the default editor
+## Default editor settings
 
-- On containers, `coreEditor.default` sets the default editor of the authoring portlet and Site Manager together. You cannot set only one of them.
+- On container deployments, `incubator.configuration.coreEditor.default` sets the default editor of the authoring portlet and Site Manager together. You cannot set the default editor for each application independently.
 
-## Configuration for the applications
+## Configuring applications
 
-- A configuration file cannot show the controls for formatting style, font family, font size, font color, and background color in a field that has **Hide font/size/color** selected. In Content Composer, it also cannot change the rules for **Disable Source Mode** and for read-only editors. For more information, refer to [Configuring the WCM authoring portlet](configuring_applications.md#configuring-the-wcm-authoring-portlet) and [Configuring Content Composer](configuring_applications.md#configuring-content-composer).
-- Each application has one configuration file, and there are no override layers.
-- You cannot modify the toolbar layout, button order, or editor appearance through configuration. You can show or hide built-in controls with `props`, and you can load or exclude plugins with `plugins`.
-- Only the flags in the table of [Showing or hiding controls](configuring_applications.md#showing-or-hiding-controls) can be set, and only to `true` or `false`. The settings that the application sets itself cannot be changed.
+- Core Editor supports only one configuration file per application without override layers.
+- You cannot modify the toolbar layout, button order, or editor appearance in the configuration file.
+- You cannot change settings that the application sets itself, such as `id`, `content`, `readOnly`, and `locale` in `props`, or the reserved `clearFormatting`, `table`, `plugins`, and `customActions` keys in `props.featureConfig`. For the settings you can configure, refer to [Showing or hiding controls](configuring_applications.md#showing-or-hiding-controls) and [Customizing Core Editor behavior](customizing_behavior.md).
+
+### WCM authoring portlet
+
+When an authoring template has the **Use stylesheet, hide fonts/size/color** option selected for a rich text field:
+
+- Core Editor hides **Formatting style**, **Font family**, **Font size**, **Font color**, and **Background color**, and does not use the `font-color` and `background-color` plugins.
+- The configuration file cannot show those controls or plugins for that field.
+- The option does not affect other fields.
+
+For more information about this option, refer to [Authoring template fields](../../../../wcm_authoring/authoring_portlet/content_management_artifacts/authoring_templates/wcm_dev_auth-temp_fields.md).
+
+### Site Manager
+
+- The **Use stylesheet, hide fonts/size/color** authoring template option does not apply in Site Manager. Core Editor keeps the formatting controls available.
+
+### Content Composer
+
+Content Composer applies the following rules after it reads the configuration file, and the configuration file cannot override them:
+
+- When an element has **Hide font/size/color** (Style driven) selected, Core Editor hides **Font family**, **Font size**, **Font color**, **Background color**, and **Formatting style**, and does not use the `font-color` and `background-color` plugins.
+- When an element has **Disable Source Mode** selected, Core Editor does not use the `code-view` plugin.
+- In a read-only editor, Core Editor does not use the `word-count` plugin.
+
+## Content
+
+- Core Editor cleans content only in the author's browser and does not replace server-side validation.
 
 ## Plugins
 
-- Only the plugins that are listed in [Plugin settings](plugins.md#plugin-settings) have settings. You can only include or exclude the other plugins.
-- A dedicated spell check service (such as TinyMCEServices for the Enhanced Editor) is not included. Browser-native spell checking is supported, and the `spellcheck` plugin switches it on or off.
-- Plugin labels, dialogs, messages, and accessible names are provided in English unless a translation is available. Missing messages use English text. Right-to-left languages set the matching direction in the plugin dialogs. Host editor controls are not translated by the plugins.
+- Only the plugins in [Plugin settings](plugins.md#plugin-settings) support configuration settings.
+- Core Editor does not include a dedicated spell check service (such as TinyMCEServices for the Enhanced Editor). Instead, Core Editor relies on browser-native spell checking. The `spellcheck` plugin switches browser-native spell checking on or off.
+- A plugin does not translate host editor controls.
 
 ## Plugin Manifest Server
 
-- The Plugin Manifest Server is read-only. You add, change, and remove files by placing files in the plugin directory.
-- The server serves only `.js` files and `.nls.<locale>.json` translation files. A plugin cannot use style sheets or other files from the plugin directory.
-- The server serves only files that are directly in the plugin directory. It ignores subdirectories.
-- The file `core-rte-plugins.js` cannot be replaced. To replace an included plugin, exclude it and add your own plugin with a different name.
-- The server does not send CORS headers. An application on a different origin needs a reverse proxy.
+- The Plugin Manifest Server is read-only and provides no endpoints to write, upload, or delete files. You must manage plugin, translation, and configuration files in the plugin directory on-premises or through a ConfigMap on container deployments.
+- The server serves only JavaScript files (`<plugin>.js`, `core-rte-plugins.js`, and `core-editor-config-<context>.js`) and `.nls.<locale>.json` translation files, so a plugin cannot load external style sheets, images, or other asset files from the plugin directory.
+- The server serves only files directly in the plugin directory and ignores subdirectories.
+- You cannot replace the `core-rte-plugins.js` plugin file. To replace an included plugin, you must exclude that plugin and add a custom plugin with a different name in a separate plugin file.
+- The server does not send CORS headers, so an application on a different origin requires a reverse proxy.
 
 ## Custom plugins
 
-- A plugin is one `.js` file. A plugin cannot use style sheets or other files from the plugin directory. Use inline SVG for icons.
-- The `action.isActive` field is ignored.
-- The toolbar shows the icon of a plugin as an image, so the icon cannot change its color.
-- A plugin that uses TipTap must contain its own TipTap runtime.
+- Core Editor ignores the `action.isActive` key, so a custom plugin cannot use `action.isActive` to show a pressed state for a button.
+- Core Editor displays a plugin icon in the toolbar as an image, so a custom plugin cannot change its icon color.
+- A custom plugin that uses TipTap must contain its own TipTap runtime.
+- A custom plugin cannot switch off a built-in control. Only the `font-color`, `background-color`, and `wcm-link` plugins switch off the built-in color pickers and link dialog, so another plugin that adds a color picker or link button appears next to the built-in control.

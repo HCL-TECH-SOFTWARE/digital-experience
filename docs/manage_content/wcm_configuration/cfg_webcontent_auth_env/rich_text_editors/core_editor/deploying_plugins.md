@@ -79,13 +79,17 @@ On containers, wait until the pods have restarted after the `helm upgrade`.
 3. Open the browser console. The message `[DxRtePluginLoader] Plugin loading finished` shows the number of plugins that were used, including yours. The message `Loaded plugin bundle "<name>"` is a debug message. Set the console level to **Verbose** to see it.
 4. Select the new button in the toolbar and check that it works.
 
-If the configuration file uses `plugins.include`, add the plugin `name` to it. If it uses `plugins.includeBundles`, add the file name without `.js`. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md).
+!!!note
+    - If the configuration file uses `plugins.include`, add the plugin `name` to the `plugins.include` list.
+    - If the configuration file uses `plugins.includeBundles`, add the plugin file name without `.js` to the `plugins.includeBundles` list.
+    For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
+
+For troubleshooting steps, refer to:
+
+- [Troubleshooting - Plugin or configuration file is missing from the manifest](troubleshooting.md#plugin-or-configuration-file-is-missing-from-the-manifest)
+- [Troubleshooting - Deployed file fails integrity check or does not update](troubleshooting.md#deployed-file-fails-integrity-check-or-does-not-update)
 
 ## Testing a plugin in a pod
-
-<!--
-For a quick test, you can copy a file into a pod instead. A file that you copy this way reaches only the pod that you copy it to and is not kept when the pod is re-created.
--->
 
 Use these steps to test a plugin in a container deployment without running a `helm upgrade`. This method is not a supported way to deploy. The file reaches only the pod that you copy it to and is not kept when the pod is re-created.
 
@@ -100,7 +104,7 @@ Use these steps to test a plugin in a container deployment without running a `he
     ```bash
     NS=<namespace>
     POD=<pod-name>
-    CONTAINER=core
+    CONTAINER=core  # For WebEngine, use web-engine.
     DIR=/opt/HCL/core-editor-plugins
     ```
 
@@ -124,52 +128,58 @@ Use these steps to test a plugin in a container deployment without running a `he
 ## Updating or removing a plugin
 
 !!! note
-    A changed file gets a new `integrity` value and manifest `ETag`. A changed plugin is loaded when the page is loaded. An editor that was opened earlier on the same page keeps the old plugin.
+    A changed file gets a new `integrity` value and manifest `ETag`. Authors receive the changed plugin when they reload the page. An editor that is already open keeps the old plugin.
 
 === "Containers"
     - To update a plugin:
 
-        1. Modify the file in the ConfigMap
-        2. Restart the pods. 
-        
-        !!! note 
+        1. Modify the file in the ConfigMap.
+        2. Restart the pods.
+
+        !!!note
             A `subPath` mount does not update in a running pod.
 
         For example:
 
         ```bash
         kubectl create configmap dx-rte-plugins --from-file=./acme-lorem-ipsum.js -n <namespace> --dry-run=client -o yaml | kubectl apply -f -
-        kubectl rollout restart statefulset/<release-name>-core -n <namespace>
+        kubectl rollout restart statefulset/<release-name>-core -n <namespace>  # For WebEngine, use <release-name>-web-engine.
         ```
-    
+
+        `<release-name>`: The name of the Helm release.
+
     - To remove a plugin:
     
         1. Remove the `key` from `items` in your Helm values.
         2. Remove the file from the ConfigMap.
-        3. Run a `helm upgrade`. 
-        
-        If you copied the file into a pod with `kubectl cp`, delete it in every pod:
-        
-        ```bash
-        kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- rm -f "$DIR/acme-lorem-ipsum.js"
-        ```
+        3. Run a `helm upgrade`.
+        4. (Optional) If you copied the file into a pod with `kubectl cp`, delete the file in every pod. Use the variables from [Testing a plugin in a pod](#testing-a-plugin-in-a-pod):
+
+            ```bash
+            kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- rm -f "$DIR/acme-lorem-ipsum.js"
+            ```
 
 === "On-Premises"
-    - **Update:** Copy the changed file over the existing file with the same method, and reload the page.
-    - **Remove:** Delete the file from the plugin directory on every node, and reload the page.
+    - To update a plugin:
+
+        1. Copy the changed file to the plugin directory under a temporary name that starts with a dot and does not end in `.js`, for example `.acme-lorem-ipsum.js.tmp`.
+        2. Rename the file to the name of the plugin file that it replaces.
+        3. Repeat steps 1 and 2 on every node that serves the editor.
+        4. Reload the page that contains the editor.
+
+    - To remove a plugin:
+
+        1. Delete the plugin file and its translation files (`<plugin>.nls.<locale>.json`) from the plugin directory on every node.
+        2. Remove the plugin from `plugins.include`, `plugins.exclude`, and `plugins.settings` in the configuration files that list it. For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
+        3. Reload the page that contains the editor.
 
 ## Next steps
 
 After you deploy your plugin:
 
 - [Load or exclude plugins for each application](configuring_applications.md#loading-or-excluding-plugins).
-- [Troubleshoot plugins that do not load](troubleshooting.md#the-plugins).
+- [Troubleshoot plugins that do not load](troubleshooting.md#plugin-deployment-issues).
 
 ???+ info "Related information"
-    - [Core Editor](index.md)
-    - [Core Editor plugins](plugins.md)
-    - [Customizing Core Editor behavior](customizing_behavior.md)
-    - [Plugin Manifest Server](plugin_manifest_server.md)
-    - [Configuring Core Editor for authoring applications](configuring_applications.md)
-    - [Troubleshooting Core Editor](troubleshooting.md)
+    - [Creating a Core Editor plugin](creating_plugins.md)
     - [Core Editor limitations](limitations.md)

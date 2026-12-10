@@ -16,7 +16,7 @@ The following image highlights the toolbar buttons for the plugins included with
 
 ## Plugin settings
 
-You can configure settings for specific plugins independently across the WCM authoring portlet, Site Manager, Content Composer, and Presentation Designer by adding them to each application's configuration file. For configuration file locations and details, refer to [Configuring Core Editor for authoring applications](configuring_applications.md).
+You can configure settings for specific plugins independently across the WCM authoring portlet, Site Manager, Content Composer, and Presentation Designer by adding them to each application's configuration file. For configuration file locations and details, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
 
 The following plugins support configuration settings:
 
@@ -130,7 +130,7 @@ window.DxCoreEditorConfig = {
 
 Opens the **Source Code** dialog, where authors can view and replace the content HTML. The dialog warns about markup that Core Editor does not save as written. In Content Composer, Core Editor does not use this plugin when **Disable Source Mode** is selected for an element.
 
-It supports the following settings:
+The `code-view` plugin supports the following settings:
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -187,7 +187,7 @@ Inserts an expandable section that uses the native `<details>` and `<summary>` e
 
 - Authors can edit both the summary and the body. Pressing **Enter** in a summary opens or closes the section instead of splitting the block, while **Shift+Enter** keeps standard editor behavior.
 - When the cursor is in an accordion, a pop-up displays **Toggle** and **Delete** actions. Selecting the arrow beside the summary opens or closes its own section.
-- The **Insert accordion** action is unavailable in a summary because a summary accepts only inline content. It is available in a body so authors can create nested accordions.
+- Authors can use **Insert accordion** in a body to create nested accordions. Summaries accept only inline content, so **Insert accordion** is not available in a summary.
 - In the editor, a light blue outline marks the active accordion. Core Editor does not save this outline.
 
 ### ![anchor toolbar icon](../../../../../images/core_editor_icon_anchor.png){ width="24" style="vertical-align: middle;" } `anchor`
@@ -204,7 +204,7 @@ The plugin keeps only the `<video>` and `<audio>` elements that it creates and m
 
 Embeds a page in an `<iframe>`. This plugin is disabled by default until an administrator enables it and lists at least one allowed source.
 
-It supports the following settings:
+The `page-embed` plugin supports the following settings:
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -390,6 +390,9 @@ Opens a dialog to copy content as Markdown and paste Markdown. The dialog suppor
 
 Turns the browser's spell check on or off. The browser and operating system determine the dictionary, and the plugin does not save a language setting. If an author uses Chrome's enhanced spell check, the browser might send entered text to Google, depending on the browser settings.
 
+!!!note
+    Core Editor does not include a dedicated spell check service. For more information, refer to [Limitations - Plugins](limitations.md#plugins).
+
 - The plugin supports an `enabled` key that accepts a Boolean value (default: `true`). When set to `true`, the browser's spell check is on when the editor opens. Authors can use the plugin's toolbar button to turn spell check on or off.
 
 ### ![accessibility-checker toolbar icon](../../../../../images/core_editor_icon_accessibility_checker.png){ width="24" style="vertical-align: middle;" } `accessibility-checker`
@@ -488,6 +491,7 @@ After you review the included plugins, you can configure them or add your own:
 - [Load or exclude plugins for each application](configuring_applications.md#loading-or-excluding-plugins).
 - [Change plugin settings](#plugin-settings).
 - [Create your own plugins](creating_plugins.md).
+- [Troubleshoot WCM pickers, image edits, or embedded pages that do not work](troubleshooting.md#wcm-pickers-image-edits-or-embedded-pages-do-not-work).
 
 ???+ info "Related information"
     - [Customizing Core Editor behavior](customizing_behavior.md)
