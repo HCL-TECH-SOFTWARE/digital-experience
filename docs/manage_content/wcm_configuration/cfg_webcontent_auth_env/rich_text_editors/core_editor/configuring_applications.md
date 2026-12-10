@@ -7,13 +7,11 @@ The following table shows the applications and their respective configuration fi
 | Application | Configuration file |
 |-------------|--------------------|
 | WCM authoring portlet | `core-editor-config-authoring.js` |
-| Site Manager (in-place editing) | `core-editor-config-inplace.js` |
+| Site Manager | `core-editor-config-inplace.js` |
 | Content Composer | `core-editor-config-cc.js` |
 | Presentation Designer | `core-editor-config-presentation.js` |
 
-Each configuration file is optional and applies only to its assigned application. The editor requests only the file that the manifest lists for its application.
-
-If a configuration file does not exist, Core Editor starts with its default settings and does not log anything. If a file is empty, contains a script error, or does not set `window.DxCoreEditorConfig`, Core Editor starts with its default settings and logs a warning to the browser console.
+Each configuration file is optional and applies only to its assigned application. The editor requests only the file that the manifest lists for its application. If a configuration file does not exist, Core Editor starts with its default settings and does not log anything. If a file is empty, contains a script error, or does not set `window.DxCoreEditorConfig`, Core Editor starts with its default settings and logs a warning to the browser console.
 
 For information about how to select Core Editor as the rich text editor in the WCM authoring portlet and Site Manager, refer to [Core Editor](index.md) and [Enabling and disabling Core Editor](enabling.md).
 
@@ -205,7 +203,7 @@ Deploy a configuration file by placing the file in the plugin directory of every
 
         `/opt/HCL/core-editor-plugins`: The default plugin directory. You can change this path with the `core.editor.plugins.root` property.
 
-        !!!note
+        !!! note
             Do not use a temporary name that ends in `.js`. The server serves only names that end in `.js`.
 
     2. Rename the file so that the editor can load it:
@@ -233,8 +231,3 @@ After you set up a configuration file, you can customize Core Editor further:
 - [Customize Core Editor behavior](customizing_behavior.md).
 - [Change the settings of the included plugins](plugins.md#plugin-settings).
 - [Create your own plugins](creating_plugins.md).
-
-???+ info "Related information"
-    - [Troubleshooting Core Editor](troubleshooting.md)
-    - [Core Editor limitations](limitations.md)
-

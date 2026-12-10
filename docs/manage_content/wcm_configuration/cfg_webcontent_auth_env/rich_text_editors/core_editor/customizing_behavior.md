@@ -16,11 +16,11 @@ The following keys are available for `featureConfig`:
 
 | Key | Description |
 |-----|-------------|
-| [`keyboardShortcuts`](#keyboard-shortcuts) | Adds keyboard shortcuts that run your functions. |
-| [`eventHandlers`](#event-handlers) | Runs your functions when the editor or toolbar receives or loses focus, or when an author presses a key. |
-| [`emoji`](#emojis) | Limits the emoji that authors can insert. |
-| [`image`](#images) | Sets options for image uploads, allowed image types, and image size. |
-| [`link`](#links) | Adds actions to the link controls. |
+| `keyboardShortcuts` | Adds keyboard shortcuts that run your functions. |
+| `eventHandlers` | Runs your functions when the editor or toolbar receives or loses focus, or when an author presses a key. |
+| `emoji` | Limits the emoji that authors can insert. |
+| `image` | Sets options for image uploads, allowed image types, and image size. |
+| `link` | Adds actions to the link controls. |
 
 !!! note
     The keys `clearFormatting`, `table`, `plugins`, and `customActions` are reserved and set by the application and cannot be changed.
@@ -120,7 +120,7 @@ The `emoji` key limits the emojis that authors can insert in the emoji picker an
 | `excludesGroups` | Removes emojis in the specified groups. |
 | `excludesShortcodes` | Removes emojis with the specified shortcodes. |
 
-!!!note
+!!! note
     Core Editor silently ignores unrecognized keys, including `excludeGroups` and `excludeShortcodes` (without the `s`).
 
 - Value matching is case-insensitive and ignores leading and trailing spaces. Core Editor ignores entries that are not strings and does not apply empty or missing lists.
@@ -170,7 +170,7 @@ The `image` key sets the options for images. This value replaces the editor's im
 | `allowBase64` | Boolean | `true` | Specifies whether Core Editor allows images with a base64 (`data:`) source. |
 
 !!! warning "Do not use `uploadImage` as a replacement for the `wcm-image` plugin"
-    Use the [`wcm-image`](plugins.md#wcm-image) plugin to insert images from Web Content Manager (WCM) libraries and Digital Asset Management (DAM). WCM does not store, manage, or track files uploaded through `uploadImage`. Content stores only the returned URL, and you are responsible for hosting, securing, and deleting the file. Use `uploadImage` only if your site needs images outside WCM libraries.
+    Use the `wcm-image` plugin to insert images from Web Content Manager (WCM) libraries and Digital Asset Management (DAM). WCM does not store, manage, or track files uploaded through `uploadImage`. Content stores only the returned URL, and you are responsible for hosting, securing, and deleting the file. Use `uploadImage` only if your site needs images outside WCM libraries.
 
 The following example turns on image upload, allows PNG and JPEG images up to 2 MiB, blocks base64 images, and uploads the selected file to a custom endpoint:
 
@@ -209,6 +209,8 @@ The `link` key adds custom actions to the link controls through the `actions` ke
 | `toolbarIconSrc` | String | No | Specifies the action icon as an SVG data URI. |
 | `overridesDefault` | Boolean | No | Specifies whether the action replaces the default link button. Only the first action with `overridesDefault: true` replaces the default button. |
 
+The following example adds an **Insert intranet link** action with a custom icon to the link controls, without replacing the default link button:
+
 ```javascript
 window.DxCoreEditorConfig = {
   props: {
@@ -239,4 +241,3 @@ After you customize Core Editor behavior, you can extend Core Editor with plugin
 
 ???+ info "Related information"
     - [Plugin Manifest Server](plugin_manifest_server.md)
-    - [Troubleshooting Core Editor](troubleshooting.md)

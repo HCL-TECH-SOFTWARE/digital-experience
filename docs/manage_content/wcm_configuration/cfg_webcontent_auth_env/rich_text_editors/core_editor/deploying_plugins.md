@@ -4,7 +4,7 @@ Deploy a plugin by placing the file in the plugin directory of every pod or node
 
 ## Prerequisites
 
-- For container deployments, ensure that you use the HCL DX Helm chart for CF240 or later.
+- For container deployments, ensure that you use the HCL Digital Experience (DX) Helm chart for CF240 or later.
 - Ensure you have access to the plugin directory (`/opt/HCL/core-editor-plugins` by default) on each pod or node that serves Core Editor. For more information, refer to [Plugin directory and supported files](plugin_manifest_server.md#plugin-directory-and-supported-files).
     - For container deployments, confirm that you can create a ConfigMap and update the Helm values, or use `kubectl` for testing.
     - For on-premises deployments, confirm that you have write access to the file system on each node.
@@ -79,7 +79,7 @@ On containers, wait until the pods have restarted after the `helm upgrade`.
 3. Open the browser console. The message `[DxRtePluginLoader] Plugin loading finished` shows the number of plugins that were used, including yours. The message `Loaded plugin bundle "<name>"` is a debug message. Set the console level to **Verbose** to see it.
 4. Select the new button in the toolbar and check that it works.
 
-!!!note
+!!! note
     - If the configuration file uses `plugins.include`, add the plugin `name` to the `plugins.include` list.
     - If the configuration file uses `plugins.includeBundles`, add the plugin file name without `.js` to the `plugins.includeBundles` list.
     For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
@@ -99,7 +99,7 @@ Use these steps to test a plugin in a container deployment without running a `he
     kubectl get pods -n <namespace>
     ```
 
-    Then set the variables, with the pod name as `POD`:
+2. Set the variables, with the pod name as `POD`:
 
     ```bash
     NS=<namespace>
@@ -108,7 +108,7 @@ Use these steps to test a plugin in a container deployment without running a `he
     DIR=/opt/HCL/core-editor-plugins
     ```
 
-2. Copy the file to the pod under a temporary name:
+3. Copy the file to the pod under a temporary name:
 
     ```bash
     kubectl cp ./acme-lorem-ipsum.js "$NS/$POD:$DIR/.acme-lorem-ipsum.js.tmp" -c "$CONTAINER"
@@ -117,13 +117,13 @@ Use these steps to test a plugin in a container deployment without running a `he
     - The server serves only names that end in `.js`, so a file with the temporary name `.<file>.js.tmp` is never served.
     - Do not use a temporary name that ends in `.js`.
 
-3. Rename the file so that the editor can load it:
+4. Rename the file so that the editor can load it:
 
     ```bash
     kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- mv "$DIR/.acme-lorem-ipsum.js.tmp" "$DIR/acme-lorem-ipsum.js"
     ```
 
-4. Repeat steps 1 to 3 for every pod that serves the editor.
+5. Repeat steps 1 to 3 for every pod that serves the editor.
 
 ## Updating or removing a plugin
 
@@ -136,7 +136,7 @@ Use these steps to test a plugin in a container deployment without running a `he
         1. Modify the file in the ConfigMap.
         2. Restart the pods.
 
-        !!!note
+        !!! note
             A `subPath` mount does not update in a running pod.
 
         For example:
@@ -149,7 +149,7 @@ Use these steps to test a plugin in a container deployment without running a `he
         `<release-name>`: The name of the Helm release.
 
     - To remove a plugin:
-    
+
         1. Remove the `key` from `items` in your Helm values.
         2. Remove the file from the ConfigMap.
         3. Run a `helm upgrade`.
@@ -181,5 +181,5 @@ After you deploy your plugin:
 - [Troubleshoot plugins that do not load](troubleshooting.md#plugin-deployment-issues).
 
 ???+ info "Related information"
-    - [Creating a Core Editor plugin](creating_plugins.md)
+    - [Creating Core Editor plugins](creating_plugins.md)
     - [Core Editor limitations](limitations.md)

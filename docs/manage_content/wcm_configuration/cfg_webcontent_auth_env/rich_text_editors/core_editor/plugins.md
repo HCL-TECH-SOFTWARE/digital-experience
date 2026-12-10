@@ -12,7 +12,7 @@ The following image highlights the toolbar buttons for the plugins included with
 ![Core Editor toolbar with a blue box and the plugin name at the button of each plugin that is included with Core Editor](../../../../../images/core_editor_toolbar_plugins.png){ width="1000" }
 
 - The buttons displayed in an application depend on the available `plugins` and the plugins setting in its configuration file.
-- The [`edit-image`](#edit-image), [`word-count`](#word-count), [`power-paste`](#power-paste), and [`block-cursors`](#block-cursors) plugins do not appear in the image because they have no toolbar buttons.
+- The `edit-image`, `word-count`, `power-paste`, and `block-cursors` plugins do not appear in the image because they have no toolbar buttons.
 
 ## Plugin settings
 
@@ -20,17 +20,17 @@ You can configure settings for specific plugins independently across the WCM aut
 
 The following plugins support configuration settings:
 
-- [`spellcheck`](#spellcheck)
-- [`visual-blocks`](#visual-blocks)
-- [`visual-chars`](#visual-chars)
-- [`accessibility-checker`](#accessibility-checker)
-- [`code-authoring-styles`](#code-authoring-styles)
-- [`font-color` and `background-color`](#font-color-and-background-color)
-- [`table`](#table)
-- [`nonbreaking`](#nonbreaking)
-- [`insertdatetime`](#insertdatetime)
-- [`code-view`](#code-view)
-- [`page-embed`](#page-embed)
+- `spellcheck`
+- `visual-blocks`
+- `visual-chars`
+- `accessibility-checker`
+- `code-authoring-styles`
+- `font-color` and `background-color`
+- `table`
+- `nonbreaking`
+- `insertdatetime`
+- `code-view`
+- `page-embed`
 
 Define plugin settings inside the `plugins.settings` object of `window.DxCoreEditorConfig`. The following example disables spell check and sets the dimensions of the source code dialog:
 
@@ -78,7 +78,7 @@ Inserts or edits a link using the WCM link picker.
 
 ### ![wcm-tag toolbar icon](../../../../../images/core_editor_icon_wcm_tag.png){ width="24" style="vertical-align: middle;" } `wcm-tag`
 
-Inserts a WCM tag using the HCL DX **Insert a Tag** dialog.
+Inserts a WCM tag using the HCL Digital Experience (DX) **Insert a Tag** dialog.
 
 ### ![wcm-remote-doc-link toolbar icon](../../../../../images/core_editor_icon_wcm_remote_doc_link.png){ width="24" style="vertical-align: middle;" } `wcm-remote-doc-link`
 
@@ -91,7 +91,7 @@ Inserts a link to a remote document using the portal **Remote Documents** wizard
 Edits the selected image. This plugin has no toolbar button, and its actions and dialogs appear when an image is selected.
 
 - The plugin saves crop, resize, rotate, flip, brightness, contrast, and invert edits as short CSS on the image and rebuilds them when content loads. The original image file does not change, and WCM library images stay linked. These edits work on all image types, including animated images, external images, and SVG images. To crop an SVG image, the image must have `width` and `height` attributes.
-- Sharpen, color levels, and gamma edits modify the image pixels, and the plugin saves the result as an embedded `data:` image. JPEG and WebP images keep their original format, while other formats convert to PNG. These edits are unavailable for SVG images, animated images, and images with unreadable pixels, such as external images without CORS headers or HCL DX image proxy support.
+- Sharpen, color levels, and gamma edits modify the image pixels, and the plugin saves the result as an embedded `data:` image. JPEG and WebP images keep their original format, while other formats convert to PNG. These edits are unavailable for SVG images, animated images, and images with unreadable pixels, such as external images without CORS headers or DX image proxy support.
 - WCM rejects image edits and style attributes longer than 250 bytes. The plugin minimizes the CSS, but it rejects any edit that still exceeds this limit and displays a message.
 
 !!! danger "Pixel edits replace WCM library images with embedded copies"
@@ -108,7 +108,7 @@ Inserts and edits tables similarly to the Enhanced Editor (TinyMCE).
     - Core Editor drops invalid and duplicate entries and uses the default colors if no valid colors remain.
 
 !!! warning
-    If you exclude the table plugin, Core Editor removes existing tables when it loads content, so they do not appear in the editor and authors cannot insert new ones. If an author edits and saves the content, the saved markup no longer includes the tables. Saving without edits leaves the original markup unchanged.
+    If you exclude the `table` plugin, Core Editor removes existing tables when it loads content, so they do not appear in the editor and authors cannot insert new ones. If an author edits and saves the content, the saved markup no longer includes the tables. Saving without edits leaves the original markup unchanged.
 
 The following example sets two colors and one labeled color:
 
@@ -192,7 +192,7 @@ Inserts an expandable section that uses the native `<details>` and `<summary>` e
 
 ### ![anchor toolbar icon](../../../../../images/core_editor_icon_anchor.png){ width="24" style="vertical-align: middle;" } `anchor`
 
-Inserts a named anchor at the cursor or wraps the selected text in an anchor when the selection is within a single block. The ID must start with a letter and can contain only letters, digits, hyphens (-), colons (:), periods (.), and underscores (_).
+Inserts a named anchor at the cursor or wraps the selected text in an anchor when the selection is within a single block. The ID must start with a letter and can contain only letters, digits, hyphens, colons, periods, and underscores.
 
 ### ![media toolbar icon](../../../../../images/core_editor_icon_media.png){ width="24" style="vertical-align: middle;" } `media`
 
@@ -254,19 +254,26 @@ window.DxCoreEditorConfig = {
 
 The source policies follow these rules:
 
-- A host value must be an exact hostname or a wildcard pattern such as `*.example.com`, with an optional port from 1 through 65535. Core Editor matches hostnames case-insensitively. A wildcard matches subdomains at any depth, but not `example.com` itself. A pattern without a port matches only the protocol's default port. Core Editor denies any hostname that does not match a pattern. If multiple patterns match, it uses the most specific one.
-- A wildcard host trusts every matching subdomain, including subdomains that third parties control. Use explicit hostnames unless you trust all matching subdomains. Do not allow a host with the same origin as a delivery page because a frame with the same origin as its host page can remove its own sandbox.
-- By default, hosts do not receive any permissions. Supported permissions are `fullscreen`, `autoplay`, `clipboard-write`, `encrypted-media`, `picture-in-picture`, `accelerometer`, `gyroscope`, and `web-share`.
-- Supported `referrerPolicy` values are `no-referrer` (default), `strict-origin`, and `strict-origin-when-cross-origin`. For YouTube, configure a separate entry for `www.youtube.com` with `referrerPolicy: 'strict-origin-when-cross-origin'` because the YouTube player can report a configuration error when the browser does not send a referrer. Configure `youtube-nocookie.com` as a separate entry because it is a distinct host. Test playback on your system to verify behavior.
+| Setting | Rules |
+|---------|-------|
+| `host` | A `host` value identifies the site that authors can embed and must be an exact hostname or a wildcard pattern such as `*.example.com`, with an optional port from 1 through 65535. </br>- Core Editor matches hostnames case-insensitively. </br>- A wildcard matches subdomains at any depth, but not `example.com` itself. </br>- A pattern without a port matches only the protocol's default port. </br>- Core Editor denies any hostname that does not match a pattern. </br>- If multiple patterns match, it uses the most specific one. |
+| `permissions` | A `permissions` value lists the browser features that the embedded page can use. By default, hosts do not receive any permissions. Supported permissions are `fullscreen`, `autoplay`, `clipboard-write`, `encrypted-media`, `picture-in-picture`, `accelerometer`, `gyroscope`, and `web-share`. |
+| `referrerPolicy` | A `referrerPolicy` value sets the referrer information that the browser sends when it loads the embedded page. Supported `referrerPolicy` values are `no-referrer` (default), `strict-origin`, and `strict-origin-when-cross-origin`. </br></br>For YouTube, configure a separate entry for `www.youtube.com` with `referrerPolicy: 'strict-origin-when-cross-origin'` because the YouTube player can report a configuration error when the browser does not send a referrer. Configure `youtube-nocookie.com` as a separate entry because it is a distinct host. Test playback on your system to verify behavior. |
+
+!!! warning
+    A wildcard host trusts every matching subdomain, including subdomains that third parties control. Use explicit hostnames unless you trust all matching subdomains. Do not allow a host with the same origin as a delivery page because a frame with the same origin as its host page can remove its own sandbox.
 
 The plugin handles embeds as follows:
 
-- The **Page URL or embed code** field accepts a URL or a single `<iframe>` snippet. Core Editor uses only the `src`, `title`, `width`, and `height` attributes from the snippet, and the embed must have a title. If you leave the height empty, the editor displays the embed at 360 pixels high without saving a `height` attribute. If you leave the width empty, the embed spans the available width of the editor, and Core Editor does not save a `width` attribute. Enter a width and height if the embed requires a fixed size on the delivery page.
-- Permissions and referrer policies come exclusively from administrator settings. Core Editor does not apply authored `sandbox`, `allow`, `referrerpolicy`, `loading`, or `allowfullscreen` attributes to the live frame.
-- Core Editor saves embeds with `loading="lazy"`, a `referrerpolicy` attribute from the matching source policy (defaulting to `no-referrer`), and an `allow` attribute listing any configured permissions for that policy. Core Editor always sets the `sandbox` attribute to `allow-scripts allow-popups`, and adds `allow-same-origin` only when the embedded page has a different origin than the authoring page. If you update a source policy, existing content keeps the previous attributes until an author edits and saves the content again.
-- Core Editor preserves existing `<iframe>` elements in content as written. In the editor, an existing `<iframe>` appears as an inactive placeholder until an author configures and saves an allowed URL and title in the dialog.
-- When an author pastes an `<iframe>` from another source, Core Editor validates it against the current settings, removes it if the settings do not allow it, and displays a notice without the URL.
-- Core Editor enforces allowed sources in the author's browser rather than on the server. Add each allowed source to the `frame-src` directive in the Content Security Policy (CSP) of both the authoring and delivery pages. The target site must also permit framing through its `frame-ancestors` directive. The plugin does not modify the CSP or detect whether the target site blocks framing. If `frame-src` blocks an embed, the editor displays a generic notice.
+| Embed | Behavior |
+|-------|----------|
+| Authored embeds | The **Page URL or embed code** field accepts a URL or a single `<iframe>` snippet. Core Editor uses only the `src`, `title`, `width`, and `height` attributes from the snippet, and the embed must have a title. </br>- If you leave the height empty, the editor displays the embed at 360 pixels high without saving a `height` attribute. </br>- If you leave the width empty, the embed spans the available width of the editor, and Core Editor does not save a `width` attribute. </br></br>Enter a width and height if the embed requires a fixed size on the delivery page. |
+| Saved embeds | Core Editor saves embeds with `loading="lazy"`, a `referrerpolicy` attribute from the matching source policy (defaulting to `no-referrer`), and an `allow` attribute listing any configured permissions for that policy. Core Editor always sets the `sandbox` attribute to `allow-scripts allow-popups`, and adds `allow-same-origin` only when the embedded page has a different origin than the authoring page. If you update a source policy, existing content keeps the previous attributes until an author edits and saves the content again. </br></br>Permissions and referrer policies come exclusively from administrator settings. Core Editor does not apply authored `sandbox`, `allow`, `referrerpolicy`, `loading`, or `allowfullscreen` attributes to the live frame. |
+| Existing embeds | Core Editor preserves existing `<iframe>` elements in content as written. In the editor, an existing `<iframe>` appears as an inactive placeholder until an author configures and saves an allowed URL and title in the dialog. |
+| Pasted embeds | When an author pastes an `<iframe>` from another source, Core Editor validates it against the current settings, removes it if the settings do not allow it, and displays a notice without the URL. |
+
+!!! warning "Content Security Policy"
+    Core Editor enforces allowed sources in the author's browser rather than on the server. Add each allowed source to the `frame-src` directive in the Content Security Policy (CSP) of both the authoring and delivery pages. The target site must also permit framing through its `frame-ancestors` directive. The plugin does not modify the CSP or detect whether the target site blocks framing. If `frame-src` blocks an embed, the editor displays a generic notice.
 
 ### ![insertdatetime toolbar icon](../../../../../images/core_editor_icon_insertdatetime.png){ width="24" style="vertical-align: middle;" } `insertdatetime`
 
@@ -384,13 +391,15 @@ Opens a dialog to copy content as Markdown and paste Markdown. The dialog suppor
 - Authors can paste Markdown into the text box or load it from the clipboard using a button. If the browser cannot read the clipboard, authors can paste directly into the text box. Core Editor converts the Markdown to supported HTML and displays a warning when the conversion removes or changes content.
 - Supported syntax includes paragraphs and line breaks (two trailing spaces or a backslash at the end of a line; a single newline becomes a space), headings, thematic breaks, block quotes, ordered and unordered lists, fenced and indented code blocks (requires the `code-block` plugin), tables, emphasis, strong emphasis, strikethrough, links, autolinks, images, inline code (requires the `inline-code` plugin), and backslash escapes.
 - Core Editor escapes raw HTML, displays footnotes, math, and emoji shortcodes as plain text, and converts task lists to text (`[ ]` or `[x]`) rather than checkboxes. It flattens table cells to inline content, ignores cell alignment, and removes any leading YAML front matter block while displaying a warning.
-- For security, Core Editor removes `javascript:` URLs and non-image `data:` URLs.
+
+!!! note
+    For security, Core Editor removes `javascript:` URLs and non-image `data:` URLs.
 
 ### ![spellcheck toolbar icon](../../../../../images/core_editor_icon_spellcheck.png){ width="24" style="vertical-align: middle;" } `spellcheck`
 
 Turns the browser's spell check on or off. The browser and operating system determine the dictionary, and the plugin does not save a language setting. If an author uses Chrome's enhanced spell check, the browser might send entered text to Google, depending on the browser settings.
 
-!!!note
+!!! note
     Core Editor does not include a dedicated spell check service. For more information, refer to [Limitations - Plugins](limitations.md#plugins).
 
 - The plugin supports an `enabled` key that accepts a Boolean value (default: `true`). When set to `true`, the browser's spell check is on when the editor opens. Authors can use the plugin's toolbar button to turn spell check on or off.
@@ -399,12 +408,9 @@ Turns the browser's spell check on or off. The browser and operating system dete
 
 Checks content in the live editor against a subset of WCAG 2.2 AA. Authors must still perform a manual review.
 
+- The checker tests text contrast against both direct and inherited background colors and flags links distinguished by color alone. It marks text over a background image for manual review.
+- The checker does not test the contrast of non-text elements (WCAG 1.4.11). The check for vague link text relies on English phrases and might miss or misidentify links in other languages.
 - Findings appear in a movable panel. Core Editor displays advisory, review, and violation findings as information, warning, and error alerts with severity labels for screen readers.
-- Authors can select **Locate**, **Next**, or **Previous** to move focus to a finding in the editor.
-- To close the panel, select **Close** or press **Esc** in the panel. Focus returns to the toolbar button, which authors can select to reopen the panel at the current finding.
-- The checker tests text contrast against both direct and inherited background colors, including dark backgrounds, and flags links distinguished by color alone. It marks text over a background image for manual review.
-- Authors can move the panel by dragging it or using the arrow keys.
-- The checker does not test the contrast of non-text elements (WCAG 1.4.11). In addition, the check for vague link text relies on English phrases and might miss or misidentify links in other languages.
 - The plugin supports an `enabled` key that accepts a Boolean value (default: `true`). When set to `false`, the accessibility checker is unavailable.
 
 The following example turns the accessibility checker off:
@@ -425,7 +431,7 @@ window.DxCoreEditorConfig = {
 
 Outlines editable block elements without modifying the saved HTML. Core Editor outlines tables without displaying a label and does not outline list items or table cells.
 
-- The plugin supports an `enabled` key that accepts a Boolean value (default: `false`). When set to `true`, Core Editor outlines block elements when the editor opens.
+The plugin supports an `enabled` key that accepts a Boolean value (default: `false`). When set to `true`, Core Editor outlines block elements when the editor opens.
 
 The following example outlines block elements when the editor opens:
 
@@ -445,7 +451,7 @@ window.DxCoreEditorConfig = {
 
 Marks nonbreaking spaces and soft hyphens without modifying the saved HTML.
 
-- The plugin supports an `enabled` key that accepts a Boolean value (default: `false`). When set to `true`, Core Editor marks nonbreaking spaces and soft hyphens when the editor opens.
+The plugin supports an `enabled` key that accepts a Boolean value (default: `false`). When set to `true`, Core Editor marks nonbreaking spaces and soft hyphens when the editor opens.
 
 The following example marks nonbreaking spaces and soft hyphens when the editor opens:
 
@@ -489,12 +495,9 @@ Adds two behaviors: a cursor that can sit between blocks where no text cursor fi
 After you review the included plugins, you can configure them or add your own:
 
 - [Load or exclude plugins for each application](configuring_applications.md#loading-or-excluding-plugins).
-- [Change plugin settings](#plugin-settings).
 - [Create your own plugins](creating_plugins.md).
 - [Troubleshoot WCM pickers, image edits, or embedded pages that do not work](troubleshooting.md#wcm-pickers-image-edits-or-embedded-pages-do-not-work).
 
 ???+ info "Related information"
     - [Customizing Core Editor behavior](customizing_behavior.md)
     - [Plugin Manifest Server](plugin_manifest_server.md)
-    - [Troubleshooting Core Editor](troubleshooting.md)
-    - [Core Editor limitations](limitations.md)

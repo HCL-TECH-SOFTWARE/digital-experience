@@ -1,4 +1,4 @@
-# Creating a Core Editor plugin
+# Creating Core Editor plugins
 
 You can add your own toolbar buttons and editor features to Core Editor by creating a plugin. A plugin file is one JavaScript file that contains one or more plugins.
 
@@ -15,14 +15,16 @@ You can add your own toolbar buttons and editor features to Core Editor by creat
 ## Creating a plugin
 
 1. Choose a file name that follows these rules:
-    - Use only letters, digits, dots, hyphens, and underscores in the file name, and end it with `.js`.
+    - Use only letters, digits, periods, hyphens, and underscores in the file name, and end it with `.js`.
     - Match the file name (without `.js`) to the factory function name. For example, the file `acme-insert-date.js` registers `window.RtePlugins['acme-insert-date']`.
+    - Do not use the file name `core-rte-plugins.js` or a name of the form `core-editor-config-<context>.js`. The server ignores the first name and treats the second as a configuration file, never as a plugin.
+2. In the file, register a factory function that returns a descriptor for each plugin.
+3. (Optional) Add translations and settings.
+
+!!! tip "Naming plugins"
     - Use a unique prefix of your own for the file name, the factory function, the plugin name, and the names of TipTap extensions. Nothing stops two plugins from using the same name. If two plugins have the same plugin name, the editor writes a warning to the browser console and keeps both plugins. A button can then appear twice.
     - Do not use the names of the plugins that are included with Core Editor, for example `wcm-image`, `wcm-link`, `word-count`, or `code-view`. For the names, refer to [Core Editor plugins](plugins.md). Do not use the names of the editor's own features, for example `image`, `link`, or `bold`.
-    - Do not use the file name `core-rte-plugins.js` or a name of the form `core-editor-config-<context>.js`. The server ignores the first name and treats the second as a configuration file, never as a plugin.
-    - To replace a plugin included with Core Editor, exclude it in the configuration file (for example, set `plugins.exclude` to `['wcm-image']`) and add your own plugin with a different name. For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
-2. In the file, register a [factory function](#factory-function) that returns a [descriptor](#descriptor) for each plugin.
-3. (Optional) Add [translations and settings](#translations-and-settings).
+    - To replace a plugin included with Core Editor, exclude it in the configuration file (for example, set `plugins.exclude` to `['wcm-image']`) and add your own plugin with a different name. For more information, refer to [Loading or excluding plugins](configuring_applications.md#loading-or-excluding-plugins).
 
 ### Factory function
 
@@ -123,7 +125,7 @@ Core Editor applies the following behavior when loading translation files:
 
 For troubleshooting steps, refer to [Troubleshooting - Toolbar button, icon, or translation issues](troubleshooting.md#toolbar-button-icon-or-translation-issues).
 
-### Sample plugin
+## Sample plugin
 
 The following plugin adds a button to the **Insert** group. Each time an author selects the button, the plugin inserts one paragraph of placeholder text. Save the file as `acme-lorem-ipsum.js`.
 
@@ -173,5 +175,3 @@ After you create your plugin, [deploy it](deploying_plugins.md).
 
 ???+ info "Related information"
     - [Customizing Core Editor behavior](customizing_behavior.md)
-    - [Troubleshooting Core Editor](troubleshooting.md)
-    - [Core Editor limitations](limitations.md)

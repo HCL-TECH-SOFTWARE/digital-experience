@@ -4,7 +4,7 @@ Core Editor is a rich text editor available in the Web Content Manager (WCM) fea
 
 ![Core Editor with the toolbar of the included plugins and sample content](../../../../../images/core_editor_banner.png){ width="900" style="display: block; margin: 0 auto;" }
 
-!!!warning
+!!! warning
     When you open content from another editor, Core Editor drops content that does not match its schema, then updates the saved markup when you edit and save. Saving without edits leaves the original markup unchanged.
 
     - Use Core Editor primarily for new content.
@@ -75,8 +75,8 @@ Learn how to change the controls and plugins that Core Editor offers in each app
 Learn how to add keyboard shortcuts and event handlers, filter emoji, set image options, and add link actions.
 - **[Core Editor plugins](plugins.md)**  
 Learn what each included plugin does, where it appears in the toolbar, and how to change its settings.
-- **[Creating a Core Editor plugin](creating_plugins.md)**  
-Learn how to create your own plugin.
+- **[Creating Core Editor plugins](creating_plugins.md)**  
+Learn how to create your own plugins.
 - **[Deploying Core Editor plugins](deploying_plugins.md)**  
 Learn how to deploy, update, and remove plugins.
 - **[Troubleshooting Core Editor](troubleshooting.md)**  

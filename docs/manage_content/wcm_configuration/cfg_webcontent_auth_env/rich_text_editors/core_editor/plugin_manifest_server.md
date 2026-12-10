@@ -2,13 +2,13 @@
 
 The Plugin Manifest Server dynamically serves Core Editor plugins, translation files, and context-specific configuration files to editors in the browser. It scans a designated plugin directory on the server and generates a JSON manifest listing available files and their integrity values. Because files are read dynamically from this directory, you can add plugins or update editor settings without rebuilding your HCL Digital Experience (DX) or HCL DX Compose deployment.
 
-The Plugin Manifest Server is installed with HCL DX Core as the `CoreEditorPluginServer` application. After you add or change a file in the plugin directory, the restart requirements depend on the deployment:
+The Plugin Manifest Server is installed with DX Core as the `CoreEditorPluginServer` application. After you add or change a file in the plugin directory, the restart requirements depend on the deployment:
 
 - On-premises: No restart is needed.
 - Containers: The pods restart automatically when you apply new Helm values. If you change the content of a ConfigMap, restart the pods.
 
 !!! note
-    In HCL DX Compose, the Plugin Manifest Server also runs in the WebEngine pod. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value, and check the WebEngine pod logs. For more information, refer to [Plugin directory and supported files](#plugin-directory-and-supported-files) and [Troubleshooting Core Editor - Plugin Manifest Server](troubleshooting.md#checking-plugin-manifest-server-logs).
+    In DX Compose, the Plugin Manifest Server also runs in the WebEngine pod. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value, and check the WebEngine pod logs. For more information, refer to [Plugin directory and supported files](#plugin-directory-and-supported-files) and [Troubleshooting - Checking Plugin Manifest Server logs](troubleshooting.md#checking-plugin-manifest-server-logs).
 
 The server is installed and started by default in both deployments, regardless of the `core.editor.enabled` setting or Core Editor Helm values. It runs at `<context-root>/core-editor-plugins` under the Portal context root:
 
@@ -107,7 +107,7 @@ For troubleshooting steps, refer to [Troubleshooting - Manifest fails to load or
 
 Custom plugins, translation files, and configuration files reside in the plugin directory (`/opt/HCL/core-editor-plugins` by default). You can change this path using the `core.editor.plugins.root` property.
 
-When running HCL DX on Windows, the default path lacks a drive letter and is invalid as an absolute path. Set `core.editor.plugins.root` to an absolute path such as `C:\HCL\core-editor-plugins`.
+When running DX on Windows, the default path lacks a drive letter and is invalid as an absolute path. Set `core.editor.plugins.root` to an absolute path such as `C:\HCL\core-editor-plugins`.
 
 !!! warning
     Plugin scripts and configuration files run in every author's browser with the author's session privileges. Restrict write permissions for the plugin directory to administrators.
@@ -119,7 +119,7 @@ The Plugin Manifest Server recognizes four file patterns:
 | File pattern | Description |
 |--------------|-------------|
 | `core-rte-plugins.js` | A JavaScript file that contains the built-in plugins included with Core Editor. The Plugin Manifest Server packages this file inside the application, so you cannot replace it. The server ignores any file with this name in the plugin directory. For more information, refer to [Core Editor plugins](plugins.md). |
-| `<plugin>.js` | A JavaScript file that contains a custom plugin script. For more information, refer to [Creating a Core Editor plugin](creating_plugins.md). |
+| `<plugin>.js` | A JavaScript file that contains a custom plugin script. For more information, refer to [Creating Core Editor plugins](creating_plugins.md). |
 | `<plugin>.nls.<locale>.json` | An optional JSON file that contains translations for a custom plugin. Place this file in the same directory as its corresponding `<plugin>.js file`. |
 | `core-editor-config-<context>.js` | An optional JavaScript file that defines editor configuration settings for a specific editing context. For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md). |
 
@@ -129,17 +129,16 @@ The server enforces the following rules when scanning the plugin directory:
 
 - The server serves only files placed directly in the root of the plugin directory and ignores subdirectories.
 - File names can contain only letters, digits, periods, hyphens, and underscores. Plugin scripts must end with `.js`.
-- The `<context>` placeholder in `core-editor-config-<context>`.js can contain only lowercase letters, digits, and hyphens.
+- The `<context>` placeholder in `core-editor-config-<context>.js` can contain only lowercase letters, digits, and hyphens.
 - Every other `.js` file in the directory is treated as a plugin. Do not place unrelated scripts in this directory.
 - Symbolic links are resolved only when they point to a target inside the plugin directory.
 - The server serves only files with valid names, checks the path of each file, and rejects any path that resolves outside the plugin directory.
-- In container deployments, provide the files with a ConfigMap and the Helm value `configuration.core.customConfigMaps`. For the steps and the limits, refer to [Deploying Core Editor plugins](deploying_plugins.md). A file that you copy into a running pod with `kubectl cp` is not kept when the pod is re-created.
-- Container deployments require a ConfigMap and the following helm values to mount files into the directory.
+- Container deployments mount files into the plugin directory through a ConfigMap and one of the following Helm values:
 
-    - `configuration.core.customConfigMaps` for HCL DX deployments.
-    - `configuration.webEngine.customConfigMaps`for HCL DX Compose deployments.
+    - `configuration.core.customConfigMaps` for DX deployments.
+    - `configuration.webEngine.customConfigMaps` for DX Compose deployments.
 
-    Files copied into a running pod with kubectl cp do not persist across pod restarts.
+    Files that you copy into a running pod with `kubectl cp` are lost when the pod is re-created. For the steps and the limits, refer to [Deploying Core Editor plugins](deploying_plugins.md).
 
 - If `core.editor.plugins.root` is empty, relative, unreadable, not a directory, or located inside the application files, the server logs a warning and skips custom plugins while continuing to serve built-in plugins.
 - If the configured plugin directory does not exist and is outside the application files, the server creates it on startup.
@@ -155,7 +154,11 @@ The following properties control the Plugin Manifest Server:
 | `core.editor.plugins.root` | `/opt/HCL/core-editor-plugins` | Specifies the absolute path to the plugin directory. |
 | `core.editor.plugins.requireAuth` | `false` | Controls whether users must log in to the portal to request the manifest and assets. Set to `true` (case-insensitive) to enable authentication. Any other value disables authentication. |
 
-By default, users can access the manifest and assets without logging in, similar to the Core Editor script `editor-js-wrapper.js`. When `core.editor.plugins.requireAuth` is `true`, the server redirects unauthenticated requests to the portal login page. After logging in, the user lands on the portal home page, or receives a `404` error if the personalized home page URL was renamed. Authentication requires no role mapping or WebSphere Application Server configuration.
+By default, users can access the manifest and assets without logging in, similar to the Core Editor script `editor-js-wrapper.js`. When `core.editor.plugins.requireAuth` is `true`:
+
+- The server redirects unauthenticated requests to the portal login page.
+- After logging in, the user lands on the portal home page, or receives a `404` error if the personalized home page URL does not use its original name.
+- Authentication requires no role mapping or WebSphere Application Server configuration.
 
 To configure the Plugin Manifest Server, set the properties for your deployment type.
 
@@ -163,7 +166,7 @@ To configure the Plugin Manifest Server, set the properties for your deployment 
     The following procedure sets `core.editor.plugins.requireAuth` to `true` as an example to enable authentication. To disable authentication, set the value to `false`.
 
 === "Containers"
-    - In HCL DX Core, set these properties as custom properties on the **WCM WCMConfigService** resource environment provider. Helm values do not exist for these properties.
+    - In DX Core, set these properties as custom properties on the **WCM WCMConfigService** resource environment provider. Helm values do not exist for these properties.
 
         1. Open a shell session on a Core pod:
 
@@ -181,7 +184,7 @@ To configure the Plugin Manifest Server, set the properties for your deployment 
 
         For more information, refer to [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md) and [Running DX Core configuration tasks](../../../../../deployment/manage/container_configuration/run_core_config_engine.md).
 
-    - In HCL DX Compose, set these properties in the `WCMConfigService.properties` file by using the `configuration.webEngine.propertiesFilesOverrides` Helm value.
+    - In DX Compose, set these properties in the `WCMConfigService.properties` file by using the `configuration.webEngine.propertiesFilesOverrides` Helm value.
 
         1. Add the property to your `values.yaml` file:
 
@@ -231,7 +234,7 @@ Verify that the Plugin Manifest Server is running and serving the manifest and p
     | `404` without a JSON body | Displays an application server error page, which indicates that the Plugin Manifest Server is not installed, the `CoreEditorPluginServer` application is not started, or the URL context root does not match the Plugin Manifest Server context root. |
     | `404` with a JSON body | Contains the `code` `NOT_FOUND` or `ASSET_NOT_FOUND` from the Plugin Manifest Server, which indicates that the requested endpoint or file does not exist. |
 
-    For log messages and trace strings, refer to [Troubleshooting Core Editor](troubleshooting.md#checking-plugin-manifest-server-logs).
+    For log messages and trace strings, refer to [Troubleshooting - Logging and tracing](troubleshooting.md#logging-and-tracing).
 
 ## Next steps
 
@@ -243,5 +246,3 @@ After you check the Plugin Manifest Server, you can customize Core Editor:
 ???+ info "Related information"
     - [Core Editor](index.md)
     - [Enabling and disabling Core Editor](enabling.md)
-    - [Core Editor plugins](plugins.md)
-    - [Core Editor limitations](limitations.md)

@@ -2,7 +2,7 @@
 
 This topic describes how to enable and disable Core Editor in HCL Digital Experience (DX), and set it as the default rich text editor.
 
-!!!note
+!!! note
     These settings apply to the HCL Web Content Manager (WCM) authoring portlet and Site Manager. Content Composer and Presentation Designer always use Core Editor.
 
 ## Enabling Core Editor
@@ -10,7 +10,7 @@ This topic describes how to enable and disable Core Editor in HCL Digital Experi
 Core Editor is enabled out of the box but is not the default rich text editor until you set it. To configure Core Editor, use Helm values in container deployments or resource environment provider (REP) properties in on-premises deployments.
 
 === "Using Helm values (Containers)"
-    1. In your `custom-values.yaml` file for DX or DX Compose, configure the following Helm values:
+    1. In your `custom-values.yaml` file for DX or HCL DX Compose, configure the following Helm values:
 
         ```yaml
         incubator:
@@ -54,7 +54,7 @@ To make Core Editor the default rich text editor:
     1. In the **WCM WCMConfigService** REP, set both `authoring.defaultRichTextEditor` and `inplaceEdit.defaultRichTextEditor` to `CoreEditor`. For a description of these properties and instructions on how to set them, refer to [Enabling Core Editor - Using REP properties](#enabling-core-editor) and [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md).
     2. Restart the Portal server.
 
-!!!note
+!!! note
     The default setting takes effect only if Core Editor is enabled. If the Helm value `incubator.configuration.coreEditor.enabled` or the REP property `core.editor.enabled` is `false`, the authoring portlet and Site Manager ignore the default setting and use TinyMCE.
 
 You can also select **Core Editor** in the **Editor Options** menu of the authoring portlet. For more information, refer to [Configuring a rich text editor](../configuring_rich_text_editor.md).
@@ -95,16 +95,14 @@ When Core Editor is disabled:
 
 ## Next steps
 
-After you configure Core Editor, you can customize it further:
+After you enable Core Editor, you can verify the plugin setup and customize Core Editor:
 
+- [Check that the Plugin Manifest Server serves plugins and configuration files](plugin_manifest_server.md).
 - [Change the controls and plugins that Core Editor offers in each application](configuring_applications.md).
 - [Create your own plugins](creating_plugins.md).
 
 ???+ info "Related information"
-    - [Plugin Manifest Server](plugin_manifest_server.md)
     - [Editor options](../../../../wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)
-    - [Web content authoring options](../../authoring_portlet/wcm_config_prop_authoring.md)
-    - [Setting service configuration properties](../../../../../deployment/manage/config_portal_behavior/service_config_properties/index.md)
+    - [Configuring web content authoring](../../authoring_portlet/wcm_config_prop_authoring.md)
     - [Core Editor](index.md)
-    - [Troubleshooting Core Editor](troubleshooting.md)
     - [Core Editor limitations](limitations.md)
