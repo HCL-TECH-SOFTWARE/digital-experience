@@ -1,13 +1,9 @@
 # Creating a Core Editor plugin
 
-<!--
-You can add your own toolbar buttons and editor features to Core Editor by creating a plugin. A plugin is one JavaScript file. You deploy it by copying the file into the plugin directory of the Plugin Manifest Server. You do not build or register the plugin. On-premises, you do not restart the server. On containers, the Core pods restart when you apply the Helm values.
-
-When an editor opens, the browser loads the plugin files that the Plugin Manifest Server lists. For the steps, refer to [Editor loading sequence](plugin_manifest_server.md#editor-loading-sequence). Each plugin file registers a factory function with the name `window.RtePlugins['<file name without .js>']`. The editor calls the factory function and adds the toolbar buttons and extensions that it returns to the editor.
--->
+You can add your own toolbar buttons and editor features to Core Editor by creating a plugin. A plugin file is one JavaScript file that contains one or more plugins.
 
 !!! warning
-    Plugin code runs in every author's browser with the author's session privileges. It can access everything the page can access, including the content of the field that the author edits. Restrict write permissions for the plugin directory to administrators.
+    Plugin code runs in every author's browser with the author's session privileges and can access everything the page can access, including the content of the field that the author edits. Restrict write permissions for the plugin directory to administrators.
 
 ## Prerequisites
 
@@ -24,7 +20,7 @@ When an editor opens, the browser loads the plugin files that the Plugin Manifes
     - Use a unique prefix of your own for the file name, the factory function, the plugin name, and the names of TipTap extensions. Nothing stops two plugins from using the same name. If two plugins have the same plugin name, the editor writes a warning to the browser console and keeps both plugins. A button can then appear twice.
     - Do not use the names of the plugins that are included with Core Editor, for example `wcm-image`, `wcm-link`, `word-count`, or `code-view`. For the names, refer to [Core Editor plugins](plugins.md). Do not use the names of the editor's own features, for example `image`, `link`, or `bold`.
     - Do not use the file name `core-rte-plugins.js` or a name of the form `core-editor-config-<context>.js`. The server ignores the first name and treats the second as a configuration file, never as a plugin.
-    - To replace a plugin included with Core Editor, exclude it in the configuration file (for example, set `plugins.exclude` to `['wcm-image']`) and add your own plugin with a different name. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md).
+    - To replace a plugin included with Core Editor, exclude it in the configuration file (for example, set `plugins.exclude` to `['wcm-image']`) and add your own plugin with a different name. For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
 2. In the file, register a [factory function](#factory-function) that returns a [descriptor](#descriptor) for each plugin.
 3. (Optional) Add [translations and settings](#translations-and-settings).
 
@@ -43,7 +39,7 @@ window.RtePlugins['acme-my-plugin'] = function (tiptap) {
 
 The factory function can return one of the following values:
 
-- An object with the form `{ name, plugins: [...] }` (recommended).
+- An object with the form `{ name, plugins: [...] }` (recommended). Core Editor uses the top-level `name` only to label the plugin file in log messages.
 - A single descriptor that has an `action` or `extension`.
 
 Core Editor skips the plugin file when the factory function returns an unsupported value or throws an error:
@@ -51,6 +47,8 @@ Core Editor skips the plugin file when the factory function returns an unsupport
 - If the factory function returns nothing, Core Editor logs `returned nothing` to the console and skips the file.
 - If the factory function returns any other unsupported value, Core Editor logs `unrecognized shape` to the console and skips the file.
 - If the factory function throws an error, Core Editor skips only that file.
+
+For troubleshooting steps, refer to [Troubleshooting - Custom plugin fails to load or throws factory errors](troubleshooting.md#custom-plugin-fails-to-load-or-throws-factory-errors).
 
 ### Descriptor
 
@@ -66,10 +64,12 @@ Each entry in the `plugins` list is a descriptor. A descriptor can contain the f
 | `action.isDisabled` | No | Returns `true` when the button is disabled. The function receives the `editor` object. |
 | `extension` | No | Specifies a TipTap extension. For more information, refer to [TipTap extensions](#tiptap-extensions). |
 
-Buttons appear in the order of the plugin file names, and then in the order defined within each file. Two buttons with the same label both appear.
+Buttons appear in the order of the plugin file names, and then in the order defined within each file. Two buttons with the same label both appear. A plugin cannot switch off a built-in control, so a color picker or link button that your plugin adds appears next to the built-in one.
 
 !!! note
     Core Editor ignores the `action.isActive` key. Do not use `action.isActive` to show a pressed state for a button.
+
+For troubleshooting steps, refer to [Troubleshooting - Toolbar button, icon, or translation issues](troubleshooting.md#toolbar-button-icon-or-translation-issues).
 
 ### TipTap extensions
 
@@ -106,7 +106,7 @@ window.DxCoreEditorConfig = {
 
 The settings use the same format and limits as the plugins included with Core Editor. For more information, refer to [Plugin settings](plugins.md#plugin-settings).
 
-To translate plugin strings, add a `<plugin>.nls.<locale>.json` translation file next to the plugin file, for example `acme-insert-date.nls.de.json`.
+To translate plugin strings, add a `<plugin>.nls.<locale>.json` translation file next to the plugin file, for example `acme-insert-date.nls.de.json`. For more information about what translation files cover, refer to [Limitations - Plugins](limitations.md#plugins).
 
 Name and format the translation file as follows:
 
@@ -120,6 +120,8 @@ Core Editor applies the following behavior when loading translation files:
 - If the exact locale is unavailable, Core Editor uses the language without the region, for example `de` for `de-AT`.
 - If a translation file is invalid or unavailable, Core Editor logs the error and the plugin uses its own strings.
 - Core Editor ignores translation files that you add for `core-rte-plugins.js`. Core Editor provides its own translations.
+
+For troubleshooting steps, refer to [Troubleshooting - Toolbar button, icon, or translation issues](troubleshooting.md#toolbar-button-icon-or-translation-issues).
 
 ### Sample plugin
 

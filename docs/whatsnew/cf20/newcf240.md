@@ -49,7 +49,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
     - You can create custom plugins as JavaScript files and deploy them with a ConfigMap and Helm values.
 
-    Core Editor is now also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Configuring Core Editor for authoring applications](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
+    Core Editor is now also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Configuring Core Editor controls and plugins](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
 
 === "On-Premises"
     Core Editor now provides its editing features as plugins that the Plugin Manifest Server delivers to the editor.
@@ -57,7 +57,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
     - You can create custom plugins as JavaScript files and deploy them by copying them into the plugin directory.
 
-    Core Editor is now also available as the rich text editor in Presentation Designer. For more information, refer to [Configuring Core Editor for authoring applications](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
+    Core Editor is now also available as the rich text editor in Presentation Designer. For more information, refer to [Configuring Core Editor controls and plugins](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
 
 ### My HCLSoftware delivery portal
 

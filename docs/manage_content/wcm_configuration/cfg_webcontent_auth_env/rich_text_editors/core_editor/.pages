@@ -3,7 +3,7 @@ nav:
     - index.md
     - Enabling and disabling Core Editor: enabling.md
     - Plugin Manifest Server: plugin_manifest_server.md
-    - Configuring Core Editor for authoring applications: configuring_applications.md
+    - Configuring Core Editor controls and plugins: configuring_applications.md
     - Customizing Core Editor behavior: customizing_behavior.md
     - Core Editor plugins: plugins.md
     - Creating a Core Editor plugin: creating_plugins.md

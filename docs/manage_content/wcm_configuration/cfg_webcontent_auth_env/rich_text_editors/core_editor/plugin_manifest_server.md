@@ -8,7 +8,7 @@ The Plugin Manifest Server is installed with HCL DX Core as the `CoreEditorPlugi
 - Containers: The pods restart automatically when you apply new Helm values. If you change the content of a ConfigMap, restart the pods.
 
 !!! note
-    In HCL DX Compose, the Plugin Manifest Server also runs in the WebEngine pod. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value, and check the WebEngine pod logs. For more information, refer to [Plugin directory and supported files](#plugin-directory-and-supported-files) and [Troubleshooting Core Editor - Plugin Manifest Server](troubleshooting.md#plugin-manifest-server).
+    In HCL DX Compose, the Plugin Manifest Server also runs in the WebEngine pod. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value, and check the WebEngine pod logs. For more information, refer to [Plugin directory and supported files](#plugin-directory-and-supported-files) and [Troubleshooting Core Editor - Plugin Manifest Server](troubleshooting.md#checking-plugin-manifest-server-logs).
 
 The server is installed and started by default in both deployments, regardless of the `core.editor.enabled` setting or Core Editor Helm values. It runs at `<context-root>/core-editor-plugins` under the Portal context root:
 
@@ -37,7 +37,7 @@ Changes to files in the plugin directory appear in the next manifest request. Re
 
 ## Endpoints
 
-The server is read-only and does not provide endpoints to write, upload, or delete files.
+The server is read-only and does not provide endpoints to write, upload, or delete files. For more information on server limitations, refer to [Limitations - Plugin Manifest Server](limitations.md#plugin-manifest-server).
 
 | Method | Path | Description |
 |--------|------|-------------|
@@ -50,23 +50,48 @@ The server is read-only and does not provide endpoints to write, upload, or dele
 
 ## Manifest structure
 
-The `/v1/manifest` endpoint returns a JSON object that provides manifest metadata along with lists of available plugin and configuration files. The top-level object contains the following fields:
+The `/v1/manifest` endpoint returns a JSON object that provides manifest metadata along with lists of available plugin and configuration files:
 
-| Field | Description |
-|-------|-------------|
-| `version` | Specifies the version of the manifest format. |
-| `generated` | Indicates when the manifest was generated. |
-| `plugins` | Lists the plugin files. |
-| `configFiles` | Lists the configuration files. Configuration files are never listed in `plugins` and are never loaded as plugins. |
+```json
+{
+  "version": "1.0",
+  "generated": "2026-12-07T16:36:49Z",
+  "plugins": [
+    {
+      "url": "/wps/core-editor-plugins/v1/assets/core-rte-plugins.js",
+      "integrity": "sha256-<BASE64_DIGEST>",
+      "lastModified": 1796655390049
+    },
+    {
+      "url": "/wps/core-editor-plugins/v1/assets/acme-lorem-ipsum.js",
+      "integrity": "sha256-<BASE64_DIGEST>",
+      "lastModified": 1796661399847,
+      "nls": { "locales": ["en"] }
+    }
+  ],
+  "configFiles": [
+    {
+      "url": "/wps/core-editor-plugins/v1/assets/core-editor-config-authoring.js",
+      "integrity": "sha256-<BASE64_DIGEST>",
+      "lastModified": 1796661400217
+    }
+  ]
+}
+```
 
-Each entry in `plugins` and `configFiles` contains the following fields:
+The top-level object contains the following keys:
 
-| Field | Description |
-|-------|-------------|
-| `url` | Specifies the URL of the file. |
-| `integrity` | Specifies the integrity value, formatted as `sha256-` followed by the base64 SHA-256 digest of the file. The browser rejects a file that does not match this value. |
-| `lastModified` | Indicates when the file was last modified. |
-| `nls.locales` | Lists the lowercase languages that have a translation file. This field appears in plugin entries only when the plugin has at least one translation file. |
+- `version`: Specifies the version of the manifest format.
+- `generated`: Indicates when the manifest was generated in UTC, formatted as ISO 8601.
+- `plugins`: Lists the plugin files.
+- `configFiles`: Lists the configuration files. Configuration files are never listed in `plugins` and are never loaded as plugins.
+
+Each entry in `plugins` and `configFiles` contains the following keys:
+
+- `url`: Specifies the path of the file, which starts with the context root.
+- `integrity`: Specifies the integrity value, formatted as `sha256-<BASE64_DIGEST>`, where `<BASE64_DIGEST>` is the base64-encoded SHA-256 hash of the file. The browser rejects a file that does not match this value.
+- `lastModified`: Indicates when the file was last modified.
+- `nls.locales`: Lists the lowercase languages that have a translation file. This key appears in plugin entries only when the plugin has at least one translation file.
 
 The `integrity` value verifies that a file has not changed after the browser reads the manifest. Because the server calculates this value from the files in the plugin directory and delivers it over the same connection, the `integrity` value does not provide transport security or protect against unauthorized writes to the directory. Use HTTPS to secure connections.
 
@@ -75,6 +100,8 @@ To calculate the integrity value of a file manually, run the following command:
 ```bash
 echo "sha256-$(openssl dgst -sha256 -binary <plugin_file>.js | base64)"
 ```
+
+For troubleshooting steps, refer to [Troubleshooting - Manifest fails to load or returns errors](troubleshooting.md#manifest-fails-to-load-or-returns-errors).
 
 ## Plugin directory and supported files
 
@@ -94,7 +121,7 @@ The Plugin Manifest Server recognizes four file patterns:
 | `core-rte-plugins.js` | A JavaScript file that contains the built-in plugins included with Core Editor. The Plugin Manifest Server packages this file inside the application, so you cannot replace it. The server ignores any file with this name in the plugin directory. For more information, refer to [Core Editor plugins](plugins.md). |
 | `<plugin>.js` | A JavaScript file that contains a custom plugin script. For more information, refer to [Creating a Core Editor plugin](creating_plugins.md). |
 | `<plugin>.nls.<locale>.json` | An optional JSON file that contains translations for a custom plugin. Place this file in the same directory as its corresponding `<plugin>.js file`. |
-| `core-editor-config-<context>.js` | An optional JavaScript file that defines editor configuration settings for a specific editing context. For more information, refer to [Configuring Core Editor for authoring applications](configuring_applications.md). |
+| `core-editor-config-<context>.js` | An optional JavaScript file that defines editor configuration settings for a specific editing context. For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md). |
 
 ### Directory rules
 
@@ -116,6 +143,8 @@ The server enforces the following rules when scanning the plugin directory:
 
 - If `core.editor.plugins.root` is empty, relative, unreadable, not a directory, or located inside the application files, the server logs a warning and skips custom plugins while continuing to serve built-in plugins.
 - If the configured plugin directory does not exist and is outside the application files, the server creates it on startup.
+
+For troubleshooting steps, refer to [Troubleshooting - Plugin directory and authentication issues](troubleshooting.md#plugin-directory-and-authentication-issues).
 
 ## Configuring the Plugin Manifest Server
 
@@ -177,6 +206,8 @@ To configure the Plugin Manifest Server, set the properties for your deployment 
 
     2. Restart the portal server to apply the change.
 
+For troubleshooting steps, refer to [Troubleshooting - Plugin directory and authentication issues](troubleshooting.md#plugin-directory-and-authentication-issues).
+
 ## Checking the Plugin Manifest Server
 
 Verify that the Plugin Manifest Server is running and serving the manifest and plugin files:
@@ -194,13 +225,13 @@ Verify that the Plugin Manifest Server is running and serving the manifest and p
 
     | Response | Description |
     |----------|-------------|
-    | `200` (manifest request) | Contains the `ETag` and `Last-Modified` headers and the `version`, `generated`, `plugins`, and `configFiles` fields. If you have not added any plugins, `plugins` contains only `core-rte-plugins.js`. Configuration files appear in `configFiles`. |
+    | `200` (manifest request) | Contains the `ETag` and `Last-Modified` headers and the `version`, `generated`, `plugins`, and `configFiles` keys. If you have not added any plugins, `plugins` contains only `core-rte-plugins.js`. Configuration files appear in `configFiles`. |
     | `200` (listed `url` request) | Indicates that the listed file is available. |
     | `304 Not Modified` | Occurs when a browser revalidates a cached response. |
     | `404` without a JSON body | Displays an application server error page, which indicates that the Plugin Manifest Server is not installed, the `CoreEditorPluginServer` application is not started, or the URL context root does not match the Plugin Manifest Server context root. |
     | `404` with a JSON body | Contains the `code` `NOT_FOUND` or `ASSET_NOT_FOUND` from the Plugin Manifest Server, which indicates that the requested endpoint or file does not exist. |
 
-    For log messages and trace strings, refer to [Troubleshooting Core Editor](troubleshooting.md#plugin-manifest-server).
+    For log messages and trace strings, refer to [Troubleshooting Core Editor](troubleshooting.md#checking-plugin-manifest-server-logs).
 
 ## Next steps
 
