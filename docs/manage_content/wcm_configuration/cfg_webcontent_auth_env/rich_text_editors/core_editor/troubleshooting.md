@@ -80,7 +80,7 @@ When the browser cannot retrieve or parse `/core-editor-plugins/v1/manifest`, Co
 
 In the WCM authoring portlet and Site Manager, the editor then does not start. For the message in the editor area, refer to [Editor fails to load or start](#editor-fails-to-load-or-start).
 
-### Plugin directory and authentication issues
+### Custom plugins are missing or manifest requests fail
 
 If plugin files are missing or requests to the Plugin Manifest Server fail, check the following causes and actions:
 
@@ -94,7 +94,7 @@ For more information, refer to [Plugin Manifest Server](plugin_manifest_server.m
 
 ## Configuration file issues
 
-### Configuration file has no effect
+### Features are missing or configuration file changes do not appear
 
 If a feature is missing or changes in a configuration file do not appear in Core Editor, check the following causes and actions:
 
@@ -159,7 +159,7 @@ Check the browser console for the following messages when a custom plugin file f
 | Error | `Plugin factory "<name>" threw: <error>` | The factory function threw an exception during initialization. Core Editor skips only that file. |
 | Warning | `Plugin name "<name>" is used by <a> and <b>. Both are kept; rename one of them` | Two plugins share the same `name` property, which can cause duplicate toolbar buttons. Assign a unique prefix to each plugin name. |
 
-### Toolbar button, icon, or translation issues
+### Toolbar buttons, icons, or translations do not work
 
 If a custom plugin button or its translated strings do not work as expected, check the following causes and actions:
 
