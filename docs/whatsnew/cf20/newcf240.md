@@ -7,7 +7,6 @@ The following features and updates are available to customers installing HCL Dig
 - Blueprint updates
 - My HCLSoftware delivery portal
 - New How-to articles now available
-- Selective ConfigEngine execution in `applyCF`
 
 **Digital Experience 8.5 and 9.0 Versions**
 
@@ -71,14 +70,6 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "On-Premises"
     A new batch of How-to articles has been migrated from the knowledge base to the HCL DX Help Center. For more information, refer to the [New and migrated articles](../../guide_me/howto/whatsnew.md#cf240) section.
-
-### Selective ConfigEngine execution in `applyCF`
-
-=== "Containers"
-    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
-
-=== "On-Premises"
-    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
 
 ## Digital Experience 8.5 and 9.0 Versions
 
