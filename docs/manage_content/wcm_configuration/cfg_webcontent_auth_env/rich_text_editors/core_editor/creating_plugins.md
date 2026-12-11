@@ -61,7 +61,7 @@ Each entry in the `plugins` list is a descriptor. A descriptor can contain the f
 | `name` | No | Specifies the unique name of the plugin. The `include` and `exclude` lists in a configuration file match this name. You cannot exclude a plugin that does not have a name. |
 | `action.group` | No | Specifies the toolbar group where Core Editor adds the button, after the built-in buttons in that group. Accepts `HISTORY`, `STYLES`, `TEXT_FORMATTING`, `ADVANCED_TEXT_FORMATTING`, `PARAGRAPH`, `STRUCTURE`, `INSERT`, `TOOLS`, `UTILITIES`, or `OTHER`. If you omit the value or specify an unlisted value, Core Editor uses `OTHER`. |
 | `action.toolbarIconLabel` | Yes | Specifies the accessible label of the button. The label must not be empty. |
-| `action.toolbarIconSrc` | No | Specifies the icon of the button as an SVG data URI. The toolbar displays the icon as an image and cannot change its color. Choose a color that is readable on a light background. If you omit the icon, the toolbar displays an error icon. |
+| `action.toolbarIconSrc` | No | Specifies the icon of the button as an SVG data URI. The toolbar displays the icon as an image and cannot change its color. Choose a color that is readable on a light background. If you omit the icon, the toolbar displays an error icon. If the value is not a valid SVG data URI, the browser displays a broken-image icon. |
 | `action.onToolbarActionClick` | Yes | Runs when an author selects the button. The function receives an object with the form `{ editor, event }`, where `event` is optional. Inside the function, you can use:<br>- `window.DxActiveEditorId`, the ID of the editor where the author selected the button. Core Editor sets this ID immediately before running your click handler. If a page contains multiple rich text fields, use this ID to act on the correct field.<br>- Page functions such as `insertHtmlAtCursor(editorId, html)`, which the WCM authoring portlet and Site Manager provide, but Content Composer does not.<br>Because a page might not provide a function, check that the function exists with `typeof` before calling it. If the function does not exist, the button does nothing. |
 | `action.isDisabled` | No | Returns `true` when the button is disabled. The function receives the `editor` object. |
 | `extension` | No | Specifies a TipTap extension. For more information, refer to [TipTap extensions](#tiptap-extensions). |
@@ -71,7 +71,7 @@ Buttons appear in the order of the plugin file names, and then in the order defi
 !!! note
     Core Editor ignores the `action.isActive` key. Do not use `action.isActive` to show a pressed state for a button.
 
-For troubleshooting steps, refer to [Troubleshooting - Toolbar button, icon, or translation issues](troubleshooting.md#toolbar-button-icon-or-translation-issues).
+For troubleshooting steps, refer to [Troubleshooting - Toolbar buttons, icons, or translations do not work](troubleshooting.md#toolbar-buttons-icons-or-translations-do-not-work).
 
 ### TipTap extensions
 
@@ -123,7 +123,7 @@ Core Editor applies the following behavior when loading translation files:
 - If a translation file is invalid or unavailable, Core Editor logs the error and the plugin uses its own strings.
 - Core Editor ignores translation files that you add for `core-rte-plugins.js`. Core Editor provides its own translations.
 
-For troubleshooting steps, refer to [Troubleshooting - Toolbar button, icon, or translation issues](troubleshooting.md#toolbar-button-icon-or-translation-issues).
+For troubleshooting steps, refer to [Troubleshooting - Toolbar buttons, icons, or translations do not work](troubleshooting.md#toolbar-buttons-icons-or-translations-do-not-work).
 
 ## Sample plugin
 

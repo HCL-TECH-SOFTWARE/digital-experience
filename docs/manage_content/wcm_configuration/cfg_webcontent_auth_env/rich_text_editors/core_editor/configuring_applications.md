@@ -102,6 +102,7 @@ Use the `plugins` key to control which plugins Core Editor loads. A plugin file 
 
 - File filters (`includeBundles` and `excludeBundles`) run before plugin filters (`include` and `exclude`).
 - Values must be lists of strings. Core Editor ignores and reports other value types.
+- Core Editor ignores `include` and `exclude` entries that match no plugin.
 - If you omit `plugins`, Core Editor loads every plugin in the plugin directory.
 
 The following table lists the effect of excluding each plugin on existing content.
@@ -167,8 +168,9 @@ For troubleshooting steps, refer to [Troubleshooting - Settings or plugin config
 
 Deploy a configuration file by placing the file in the plugin directory of every pod or node. Choose the method that applies to your deployment.
 
-<!-- Pending SME: confirm the Containers tab. The steps mirror the plugin deployment steps, and no source states them for configuration files. -->
 === "Containers"
+    To add a configuration file:
+
     1. Create a ConfigMap for your deployment, or add the file to the ConfigMap that you created for your plugins.
 
         ```bash
@@ -181,6 +183,7 @@ Deploy a configuration file by placing the file in the plugin directory of every
 
         ```yaml
         configuration:
+          # For WebEngine, use configuration.webEngine.customConfigMaps with the same values.
           core:
             customConfigMaps:
               rte-plugins:
@@ -190,9 +193,12 @@ Deploy a configuration file by placing the file in the plugin directory of every
                   - key: core-editor-config-authoring.js
         ```
 
-    3. Run a `helm upgrade` to apply the changes.
+    3. Run a `helm upgrade` to apply the changes. The pods restart and mount the file.
     4. Open the manifest at `https://<host>/<context-root>/core-editor-plugins/v1/manifest`. The file appears in `configFiles`.
     5. Reload the page that contains the editor.
+
+    !!! note
+        To change a deployed configuration file, refer to [Updating or removing a plugin](deploying_plugins.md#updating-or-removing-a-plugin).
 
 === "On-Premises"
     1. Copy the file to the plugin directory on the node under a temporary name.
@@ -222,7 +228,7 @@ To return to the default settings, remove the file from the plugin directory and
 !!! warning
     Because the server sends configuration files to the browser, their settings apply on the client side and do not act as a security boundary. Do not store secrets in configuration files. For more information, refer to [Endpoints](plugin_manifest_server.md#endpoints).
 
-For troubleshooting steps, refer to [Troubleshooting - Configuration file has no effect](troubleshooting.md#configuration-file-has-no-effect).
+For troubleshooting steps, refer to [Troubleshooting - Features are missing or configuration file changes do not appear](troubleshooting.md#features-are-missing-or-configuration-file-changes-do-not-appear).
 
 ## Next steps
 

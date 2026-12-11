@@ -2,15 +2,18 @@
 
 The Plugin Manifest Server dynamically serves Core Editor plugins, translation files, and context-specific configuration files to editors in the browser. It scans a designated plugin directory on the server and generates a JSON manifest listing available files and their integrity values. Because files are read dynamically from this directory, you can add plugins or update editor settings without rebuilding your HCL Digital Experience (DX) or HCL DX Compose deployment.
 
-The Plugin Manifest Server is installed with DX Core as the `CoreEditorPluginServer` application. After you add or change a file in the plugin directory, the restart requirements depend on the deployment:
+The application name of the Plugin Manifest Server and the restart requirements after you add or change a file in the plugin directory depend on your deployment:
 
-- On-premises: No restart is needed.
-- Containers: The pods restart automatically when you apply new Helm values. If you change the content of a ConfigMap, restart the pods.
+=== "On-Premises"
+    The Plugin Manifest Server runs as the `CoreEditorPluginServer` application. No restart is needed.
 
-!!! note
-    In DX Compose, the Plugin Manifest Server also runs in the WebEngine pod. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value, and check the WebEngine pod logs. For more information, refer to [Plugin directory and supported files](#plugin-directory-and-supported-files) and [Troubleshooting - Checking Plugin Manifest Server logs](troubleshooting.md#checking-plugin-manifest-server-logs).
+=== "Containers"
+    - DX Core: The Plugin Manifest Server runs in the Core pod as the `CoreEditorPluginServer` application. The Core pods restart automatically when you apply new Helm values. If you change the content of a ConfigMap, restart the pods.
+    - DX Compose: The Plugin Manifest Server runs in the WebEngine pod as the `core-editor-plugin-server` application. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value. The WebEngine pods restart automatically when you apply new Helm values. If you change the content of a ConfigMap, restart the pods.
 
-The server is installed and started by default in both deployments, regardless of the `core.editor.enabled` setting or Core Editor Helm values. It runs at `<context-root>/core-editor-plugins` under the Portal context root:
+    For more information, refer to [Plugin directory and supported files](#plugin-directory-and-supported-files) and [Troubleshooting - Checking Plugin Manifest Server logs](troubleshooting.md#checking-plugin-manifest-server-logs).
+
+The server is installed and started by default in all deployments, regardless of the `core.editor.enabled` setting or Core Editor Helm values. It runs at `<context-root>/core-editor-plugins` under the Portal context root:
 
 - Default Portal context root (`wps`): `/wps/core-editor-plugins`
 - No Portal context root: `/core-editor-plugins`
@@ -30,8 +33,11 @@ When an editor opens in the Web Content Manager (WCM) authoring portlet, Site Ma
     The browser loads the manifest, the configuration file, the plugin scripts, and the translation files from the same origin as the portal. Configure your Content Security Policy (CSP) to allow the browser to read and run them:
 
     - Include `script-src 'self'` to allow the browser to load plugin scripts using `script` elements.
-    - If your policy defines `connect-src`, include `connect-src 'self'` so the browser can read the manifest and files using `XMLHttpRequest`.
-    - If your policy uses nonces, the plugin loader uses the nonce from the `script` element that loaded it for each plugin `script` element.
+    - Include `connect-src 'self'` to allow the browser to read the manifest and files using `XMLHttpRequest`. This applies only if your policy defines `connect-src`.
+    - Include `style-src 'unsafe-inline'` to allow the editor to create inline `style` elements, which do not use a nonce.
+    - Include `img-src data:` to allow the browser to display the plugin toolbar icons, which are `data:` images.
+
+    If your policy uses nonces, the plugin loader uses the nonce from the `script` element that loaded it for each plugin `script` element.
 
 Changes to files in the plugin directory appear in the next manifest request. Reload the browser page containing the editor to apply updates. Editors already open in other tabs or sessions remain unchanged.
 
@@ -143,7 +149,7 @@ The server enforces the following rules when scanning the plugin directory:
 - If `core.editor.plugins.root` is empty, relative, unreadable, not a directory, or located inside the application files, the server logs a warning and skips custom plugins while continuing to serve built-in plugins.
 - If the configured plugin directory does not exist and is outside the application files, the server creates it on startup.
 
-For troubleshooting steps, refer to [Troubleshooting - Plugin directory and authentication issues](troubleshooting.md#plugin-directory-and-authentication-issues).
+For troubleshooting steps, refer to [Troubleshooting - Custom plugins are missing or manifest requests fail](troubleshooting.md#custom-plugins-are-missing-or-manifest-requests-fail).
 
 ## Configuring the Plugin Manifest Server
 
@@ -158,7 +164,7 @@ By default, users can access the manifest and assets without logging in, similar
 
 - The server redirects unauthenticated requests to the portal login page.
 - After logging in, the user lands on the portal home page, or receives a `404` error if the personalized home page URL does not use its original name.
-- Authentication requires no role mapping or WebSphere Application Server configuration.
+- Authentication requires no role mapping or application server configuration.
 
 To configure the Plugin Manifest Server, set the properties for your deployment type.
 
@@ -209,7 +215,7 @@ To configure the Plugin Manifest Server, set the properties for your deployment 
 
     2. Restart the portal server to apply the change.
 
-For troubleshooting steps, refer to [Troubleshooting - Plugin directory and authentication issues](troubleshooting.md#plugin-directory-and-authentication-issues).
+For troubleshooting steps, refer to [Troubleshooting - Custom plugins are missing or manifest requests fail](troubleshooting.md#custom-plugins-are-missing-or-manifest-requests-fail).
 
 ## Checking the Plugin Manifest Server
 
@@ -231,10 +237,11 @@ Verify that the Plugin Manifest Server is running and serving the manifest and p
     | `200` (manifest request) | Contains the `ETag` and `Last-Modified` headers and the `version`, `generated`, `plugins`, and `configFiles` keys. If you have not added any plugins, `plugins` contains only `core-rte-plugins.js`. Configuration files appear in `configFiles`. |
     | `200` (listed `url` request) | Indicates that the listed file is available. |
     | `304 Not Modified` | Occurs when a browser revalidates a cached response. |
-    | `404` without a JSON body | Displays an application server error page, which indicates that the Plugin Manifest Server is not installed, the `CoreEditorPluginServer` application is not started, or the URL context root does not match the Plugin Manifest Server context root. |
-    | `404` with a JSON body | Contains the `code` `NOT_FOUND` or `ASSET_NOT_FOUND` from the Plugin Manifest Server, which indicates that the requested endpoint or file does not exist. |
+    | `404` without a JSON body | The application server error page indicates that the request path is wrong, the URL context root does not match `wcm.portalcontextroot`, or the Plugin Manifest Server application is not started. |
+    | `404` with a JSON body containing `NOT_FOUND` | The request has no file name. |
+    | `404` with a JSON body containing `ASSET_NOT_FOUND` | The plugin directory has no readable file with the requested name, or the file name or extension is invalid. |
 
-    For log messages and trace strings, refer to [Troubleshooting - Logging and tracing](troubleshooting.md#logging-and-tracing).
+    For manifest errors, refer to [Troubleshooting - Manifest fails to load or returns errors](troubleshooting.md#manifest-fails-to-load-or-returns-errors). For log messages and trace strings, refer to [Troubleshooting - Logging and tracing](troubleshooting.md#logging-and-tracing).
 
 ## Next steps
 

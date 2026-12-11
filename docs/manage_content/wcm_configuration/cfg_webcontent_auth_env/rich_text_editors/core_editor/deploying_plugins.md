@@ -150,10 +150,11 @@ Use these steps to test a plugin in a container deployment without running a `he
 
     - To remove a plugin:
 
-        1. Remove the `key` from `items` in your Helm values.
-        2. Remove the file from the ConfigMap.
-        3. Run a `helm upgrade`.
-        4. (Optional) If you copied the file into a pod with `kubectl cp`, delete the file in every pod. Use the variables from [Testing a plugin in a pod](#testing-a-plugin-in-a-pod):
+        1. Remove the `key` of the plugin file and the `key` of each of its translation files (`<plugin>.nls.<locale>.json`) from `items` in your Helm values.
+        2. Remove the plugin file and its translation files from the ConfigMap.
+        3. Remove the plugin from `plugins.include`, `plugins.exclude`, and `plugins.settings` in the configuration files that list it. For more information, refer to [Configuring Core Editor controls and plugins](configuring_applications.md).
+        4. Run a `helm upgrade`.
+        5. (Optional) If you copied the file into a pod with `kubectl cp`, delete the file in every pod. Use the variables from [Testing a plugin in a pod](#testing-a-plugin-in-a-pod):
 
             ```bash
             kubectl exec "$POD" -n "$NS" -c "$CONTAINER" -- rm -f "$DIR/acme-lorem-ipsum.js"

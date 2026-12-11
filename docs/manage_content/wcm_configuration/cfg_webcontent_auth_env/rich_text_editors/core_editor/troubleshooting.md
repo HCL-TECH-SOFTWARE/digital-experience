@@ -38,7 +38,7 @@ Core Editor does not start if the plugin manifest, configuration file, or any pl
 | Warning | `[CoreEditor] coreEditorIntegration.js has no plugin support (an older cached copy?)` | The browser loaded an outdated cached copy of an editor script in the WCM authoring portlet, preventing plugins and toolbar buttons from working. The message `[CoreEditor] Required plugin resources failed to load: Core Editor plugin loader is unavailable.` follows. Clear the browser cache and hard reload the page. |
 | UI error | **The rich text editor was not started because its plugins or configuration could not be loaded from `<URL>`. Reload the page to try again.** | Content Composer could not load the manifest, configuration file, or a plugin script because the Plugin Manifest Server returned an error or is not installed, a file failed its integrity check, or loading timed out. Content Composer does not provide a **Retry** button and leaves the stored field value unchanged. Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest`, resolve the error, and reload the page. |
 
-If the console shows manifest fetch or HTTP errors, refer to [Manifest fails to load or returns errors](#manifest-fails-to-load-or-returns-errors).
+If the console shows manifest fetch or HTTP errors, refer to [Manifest fails to load or returns errors](#manifest-fails-to-load-or-returns-errors). If the console shows Content Security Policy violations, configure the policy as described in [Plugin Manifest Server - Editor loading sequence](plugin_manifest_server.md#editor-loading-sequence).
 
 ### Content or markup changes after loading or saving
 
@@ -64,6 +64,8 @@ If Core Editor does not appear in the rich text editor dropdown, or TinyMCE (Enh
     - Verify that `core.editor.enabled` is set to `true`. When `core.editor.enabled` is `false`, Core Editor is hidden and the default editor settings are ignored.
     - Verify that `authoring.defaultRichTextEditor` and `inplaceEdit.defaultRichTextEditor` are set to `CoreEditor` in the **WCM WCMConfigService** resource environment provider and that you restarted the Portal server.
 
+In the WCM authoring portlet, `authoring.defaultRichTextEditor` applies only to portlet instances that have no rich text editor selected. Verify the **Editor Options** of the portlet instance in both **Edit Shared Settings** and **Configure** modes.
+
 For configuration steps, refer to [Enabling and disabling Core Editor](enabling.md) and [Configuring a rich text editor](../configuring_rich_text_editor.md).
 
 ## Plugin Manifest Server issues
@@ -74,7 +76,7 @@ When the browser cannot retrieve or parse `/core-editor-plugins/v1/manifest`, Co
 
 | Level | Console message | Description |
 |-------|-----------------|-------------|
-| Warning | `Plugin manifest returned HTTP <status>` | The manifest request returned an error status. </br></br> - For `404` without a JSON body, the Plugin Manifest Server is not installed, the `CoreEditorPluginServer` application is not started, or the URL context root does not match `wcm.portalcontextroot`. </br>- For `404` with a JSON body containing `NOT_FOUND` or `ASSET_NOT_FOUND`, `NOT_FOUND` indicates that the requested endpoint path is invalid, and `ASSET_NOT_FOUND` indicates that the requested file does not exist. </br></br>Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest` to inspect the response. |
+| Warning | `Plugin manifest returned HTTP <status>` | The manifest request returned an error status. </br></br> - For `404` without a JSON body, the application server error page indicates that the request path is wrong, the URL context root does not match `wcm.portalcontextroot`, or the Plugin Manifest Server application is not started. </br>- For `404` with a JSON body containing `NOT_FOUND`, the request has no file name. </br>- For `404` with a JSON body containing `ASSET_NOT_FOUND`, the plugin directory has no readable file with the requested name, or the file name or extension is invalid. </br></br>Open `https://<host>/<context-root>/core-editor-plugins/v1/manifest` to inspect the response. |
 | Warning | `Failed to fetch plugin manifest from <URL>` or `Plugin manifest request failed: stall timeout after <n> ms` | The browser cannot reach the Plugin Manifest Server because the connection was refused or the server did not send data within 10 seconds. |
 | Error | `Failed to parse plugin manifest: <error>` | The response is not valid JSON, such as a page of the portal or an error page of a proxy. Open the manifest URL in the browser and inspect the response. |
 
@@ -115,7 +117,7 @@ Check the browser console for the following warnings when a configuration file l
 | Level | Console message | Description |
 |-------|-----------------|-------------|
 | Warning | `<file> did not set window.DxCoreEditorConfig (script error?); using the defaults` | The configuration file is empty, contains a JavaScript syntax or runtime error, or does not assign `window.DxCoreEditorConfig`. Core Editor falls back to its default settings. |
-| Warning | `Ignored in <file>: <setting> (<reason>), ...` | The configuration file contains unsupported settings or invalid value types, such as `props.enableBold (must be true or false)` when using a string `"false"`, `props.enableNothing (unknown)` for unknown flags, or `plugins.exclude (must be a list of names)`. Core Editor ignores the listed settings and starts. |
+| Warning | `Ignored in <file>: <setting> (<reason>), ...` | The configuration file contains settings that Core Editor does not accept. The reason after each setting identifies the cause: </br>- `(set by the host)`: The setting is set by the application, such as `props.id` or `props.locale`. </br>- `(unknown)`: The setting does not exist, such as `props.enableNothing`. </br>- `(internal flag)`: The setting is reserved for internal use. </br>- `(must be true or false)`: The setting has a value that is not `true` or `false`, such as the string `"false"` for `props.enableBold`. </br>- `(must be a list of names)`: The setting has a value that is not a list of names, such as for `plugins.exclude`. </br></br>Core Editor ignores the listed settings and starts. |
 | Warning, or Info for `plugin removed by filter` | `Settings at plugins.settings.<file> are unused; ...` or `Settings at plugins.settings.<file>.<plugin> are unused; ...` | Plugin settings do not match a loaded plugin. Verify that the outer key is the plugin bundle name (such as `core-rte-plugins`) and the inner key is the plugin name (matching the identifier used in `plugins.include` and `plugins.exclude`). For more information, refer to [Plugin settings](plugins.md#plugin-settings). |
 
 ## Behavior customization and plugin issues
@@ -140,7 +142,7 @@ If WCM plugins, image editing, or embedded pages do not work as expected, check 
 | Issue | Action |
 |-------|--------|
 | A WCM plugin button displays an error in Content Composer or does nothing in other applications | Verify that the host page provides the integration function for the plugin: </br>- `wcm-image`: `performInsertImgIntoRTF` </br>- `wcm-link`: `performInsertLinkIntoRTF` </br>- `wcm-tag`: `performInsertTagIntoField` </br>- `wcm-remote-doc-link`: `insertEcmLink` </br></br>In Content Composer, `wcm-image` appears only when you enable Digital Asset Management (DAM). For `wcm-remote-doc-link`, verify that you configured Federated Documents. |
-| `edit-image` rejects a crop, resize, rotate, flip, brightness, contrast, or invert edit | The generated CSS exceeds the 250-byte style attribute limit in WCM. |
+| `edit-image` rejects an edit and displays **This image's style is too long to save in the content library together with its edits. Undo the crop, rotation, flip or a color setting and try again.** | Undo a crop, rotation, flip, or color setting, and then try again. WCM limits each image attribute to 250 bytes, and the existing `style` of the image counts toward this limit. |
 | **Sharpen**, **Color levels**, or **Gamma** actions are unavailable | These actions do not support SVG images, animated images, or external images that lack CORS headers or HCL Digital Experience (DX) image proxy support, because the browser blocks access to their pixels. |
 | `page-embed` displays an inactive placeholder or a generic notice instead of an embedded page | Verify the following: </br>- `enabled` is `true` in `plugins.settings['core-rte-plugins']['page-embed']`. </br>- The target host and protocol match `sourcePolicies` and `allowedProtocols`. </br>- The embed snippet includes a `title` attribute. </br>- The `frame-src` directive in your Content Security Policy (CSP) allows the host. </br>- The `frame-ancestors` directive of the target site allows framing. |
 
@@ -168,6 +170,7 @@ If a custom plugin button or its translated strings do not work as expected, che
 | A plugin loads without errors, but its toolbar button does not appear | Verify the following: </br>- The `plugins` setting in the configuration file does not exclude the plugin. </br>- The descriptor defines a non-empty `action.toolbarIconLabel` and `action.onToolbarActionClick`. </br>- The browser console does not show `[CoreEditor] coreEditorIntegration.js has no plugin support (an older cached copy?)`. If it does, clear the browser cache and refresh the page. |
 | A custom plugin button does nothing when you select it | The page might not provide a host page function that `action.onToolbarActionClick` calls, such as `insertHtmlAtCursor`. Update the plugin code to use `typeof` to check that the function exists before calling it. |
 | The toolbar displays an error icon for a custom plugin button | Verify that the descriptor defines `action.toolbarIconSrc`. |
+| The toolbar displays a broken-image icon for a custom plugin button | Verify that `action.toolbarIconSrc` is a valid SVG data URI. Core Editor does not validate the value. |
 | A custom plugin button does not display a pressed state | Core Editor ignores `action.isActive`, so custom buttons do not display a pressed state. |
 | A custom plugin does not display translated strings | Verify that the translation file meets the following requirements: </br>- The file is directly in the root plugin directory, not in a subdirectory. </br>- The file name uses the `<plugin>.nls.<locale>.json` format, with the exact `<plugin>.js` base file name and a lowercase, hyphenated locale tag, such as `de` or `pt-br`. </br>- The file contains a flat JSON object of string values. </br></br>Core Editor ignores translation files for `core-rte-plugins.js`. |
 
@@ -185,7 +188,7 @@ If a file you placed in the plugin directory does not appear in `plugins` or `co
 | File placed in a subdirectory | Move the file directly into the root of the plugin directory (`/opt/HCL/core-editor-plugins` by default). The server ignores subdirectories. |
 | File named `core-rte-plugins.js` | Remove `core-rte-plugins.js` from the plugin directory. The server serves the built-in bundle from the application and ignores any file with that name in the plugin directory. |
 | Configuration file checked under `plugins` | Look under `configFiles` in the manifest JSON instead of `plugins`. Files matching `core-editor-config-<context>.js` are never listed in `plugins`. |
-| Insufficient file permissions or external symbolic link | Grant read permissions to the Portal server process user, and ensure any symbolic link resolves to a target inside the plugin directory. |
+| Insufficient file permissions or external symbolic link | Grant read permissions to the server process user, and ensure any symbolic link resolves to a target inside the plugin directory. In container deployments, DX Core and DX Compose both run as `dx_user` (user ID `1000`). |
 | Missing `items` entry or pod restart on containers | Add the file key under `items` in `configuration.core.customConfigMaps` (or `configuration.webEngine.customConfigMaps` for HCL DX Compose) and run `helm upgrade`. Files copied into a running pod with `kubectl cp` are lost when the pod restarts. |
 
 Check the [Plugin Manifest Server logs](#checking-plugin-manifest-server-logs) for specific warning messages about skipped files.
@@ -247,6 +250,7 @@ The server writes the same warning each time it scans the plugin directory, so w
 | INFO | `Bundled Core RTE resource extracted to <path> (size <n> bytes, SHA-256=<value>)` | The server extracted the built-in `core-rte-plugins.js` bundle at startup. |
 | INFO | `CoreEditorPluginServlet initialized` followed by the plugin root, bundled plugin root, assets base path, and `requireAuth` | The servlet initialized. Check the active plugin directory path and `requireAuth` setting in this message. |
 | A | `CWWSR0221I: Application started: CoreEditorPluginServer` | The application server started the Plugin Manifest Server on DX Core. |
+| A | `CWWKZ0001I: Application core-editor-plugin-server started` | The application server started the Plugin Manifest Server on DX Compose. |
 | INFO | `Plugin manifest built: <n> plugin(s) and <n> configuration file(s) in <directory>` or `Plugin files changed, plugin manifest rebuilt: ...` | The server built or rebuilt the manifest. Counts include `core-rte-plugins.js`. |
 | WARNING | `Skipping core bundle filename in customer plugin root: <path>` | A file named `core-rte-plugins.js` exists in the plugin directory. Remove the file. |
 | WARNING | `Skipping symlink pointing outside plugin root: <file>` | A symbolic link points outside the plugin directory and was excluded from the manifest. |
@@ -267,8 +271,18 @@ Tracing is off by default. To collect trace messages, perform the following step
 2. Enable the trace string for your deployment:
 
     === "Containers"
-        - In DX Core, add the trace string with the `wp_profile` component to `logging.core.level` in your `custom-values.yaml` file, then run `helm upgrade`. Core writes trace messages to `trace.log`, which requires a sidecar container. For the steps, refer to [Configure and Access Logs](../../../../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md#setting-the-log-configuration-for-a-dx-application) and [Configure Core Sidecar Logging](../../../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_core_sidecar_log.md#configure-custom-sidecar-containers).
-        - In DX Compose, add the trace string in the Helm chart or the **Enable Tracing** portlet. For the steps, refer to [Trace logging](https://help.hcl-software.com/digital-experience/dx-compose/latest/deploy_dx/manage/working_with_compose/troubleshooting/logging_and_tracing/adsyslog/#trace-logging){target="_blank"}.
+        - In DX Core:
+
+            1. Add the trace string with the `wp_profile` component to `logging.core.level` in your `custom-values.yaml` file. For the steps, refer to [Configure and Access Logs](../../../../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md#setting-the-log-configuration-for-a-dx-application).
+            2. Configure a sidecar container for `trace.log`. Core writes trace messages to `trace.log`. For the steps, refer to [Configure Core Sidecar Logging](../../../../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_core_sidecar_log.md#configure-custom-sidecar-containers).
+            3. Run `helm upgrade`.
+
+        - In DX Compose:
+
+            1. Add the trace string without the `wp_profile` component to `logging.webEngine.level` in your Helm values. For the steps, refer to [Trace logging](https://help.hcl-software.com/digital-experience/dx-compose/latest/deploy_dx/manage/working_with_compose/troubleshooting/logging_and_tracing/adsyslog/#trace-logging){target="_blank"}.
+            2. Run `helm upgrade`.
+
+            You can also add the trace string in the **Enable Tracing** portlet.
 
     === "On-Premises"
         Add the trace string in the Integrated Solutions Console or the **Enable Tracing** portlet. For the steps, refer to [HCL Web Content Manager tracing](../../../../../deployment/manage/troubleshooting/logging_and_tracing/wcm_logs.md).
@@ -278,7 +292,7 @@ Tracing is off by default. To collect trace messages, perform the following step
 
     === "Containers"
         - In DX Core, check the sidecar container that you configured for `trace.log` by running `kubectl logs <pod> -n <namespace> -c <sidecar-container-name>`.
-        - In DX Compose, check the `trace-log` sidecar container.
+        - In DX Compose, check the `trace-log` sidecar container by running `kubectl logs <pod> -n <namespace> -c trace-log`. The WebEngine pod always includes this sidecar container.
 
     === "On-Premises"
         Check `trace.log`. By default, the server writes `trace.log` to the same directory as `SystemOut.log`. The server does not write trace messages to `SystemOut.log`.
