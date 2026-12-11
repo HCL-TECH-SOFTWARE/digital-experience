@@ -25,14 +25,14 @@ To opt in and install DX v9.5, refer to the following instructions:
 
     Add the following two parameters to the `<profile_root>/ConfigEngine/properties/wkplc.properties` file.
 
-    ```
+    ```properties
     config.wizard.profile.name=<config_wizard_administrator_name>
     config.wizard.profile.password=<config_wizard_administrator_password>
     ```
 
     Alternatively, you can add these parameters to the command line when running `applyCF` using the `-D` format.
 
-    ```
+    ```text
     -Dconfig.wizard.profile.name=<config_wizard_administrator_name>
     -Dconfig.wizard.profile.password=<config_wizard_administrator_password>
     ```
