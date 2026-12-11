@@ -10,17 +10,6 @@ Refer to [Installing the HCL Digital Experience software](../../../../deployment
 
 HCL provides the three most recent CFs for download on the [My HCLSoftware (MHS) portal](https://my.hcltechsw.com/){target="_blank"}. For more information, refer to the [MHS portal KB article](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0120373){target="_blank"} and the [CF availability policy](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0124296){target="_blank"}.
 
-## Selective ConfigEngine execution
-
-Starting with CF240, `applyCF` skips the ConfigEngine tasks for components that have not changed. Applications, portlets, and pages that are unchanged are not redeployed, which shortens the upgrade runtime and reduces the number of tasks that can fail. Previously, `applyCF` ran the ConfigEngine consolidated tasks for all components, including legacy components introduced in DX 8.5 and later.
-
-- In upgrades from CF239 or later, selective execution is enabled automatically, and your upgrade commands and packaging do not change. For example, when you upgrade from CF239 to CF241, `applyCF` reconfigures the components that changed in CF240 and CF241.
-- In container deployments, `applyCF` runs automatically when the pods restart after a `helm upgrade` to a new CF, and the same selective execution applies.
-- In the `ConfigTrace.log` file, `applyCF` lists the components that it skipped.
-
-!!!note "Upgrading from earlier fix levels"
-    If your environment is at a fix level earlier than CF239, the upgrade runs the ConfigEngine tasks for all components.
-
 ## About version 9.5 CFs
 
 Beginning with HCL DX CF219, the upgrade process is modified to include the installation of v9.5 for easier transition to DX v9.5.
@@ -36,14 +25,14 @@ To opt in and install DX v9.5, refer to the following instructions:
 
     Add the following two parameters to the `<profile_root>/ConfigEngine/properties/wkplc.properties` file.
 
-    ```properties
+    ```
     config.wizard.profile.name=<config_wizard_administrator_name>
     config.wizard.profile.password=<config_wizard_administrator_password>
     ```
 
     Alternatively, you can add these parameters to the command line when running `applyCF` using the `-D` format.
 
-    ```text
+    ```
     -Dconfig.wizard.profile.name=<config_wizard_administrator_name>
     -Dconfig.wizard.profile.password=<config_wizard_administrator_password>
     ```
