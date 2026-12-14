@@ -2,6 +2,8 @@
 
 This section includes how-to articles about troubleshooting categories in HCL Digital Experience (DX).
 
+- **[Tracing](./tracing/index.md)**  
+Learn how to enable traces in HCL DX.  
 - **[Caching](./caching/index.md)**  
 Learn how to troubleshoot caching issues in HCL DX.  
 - **[Databases and datasources](./database/index.md)**  
