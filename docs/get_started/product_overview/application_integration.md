@@ -11,7 +11,7 @@ hide: tags
 
 # Application integration
 
-HCL Digital Experience (DX) provides multiple ways for application developers to integrate application content into the digital experiences they create with the product. In addition, the rich [forms building](forms_building.md) capabilities enable non-technical users to create rich data capture applications.
+HCL Digital Experience (DX) provides multiple ways for application developers to integrate application content they create with the product. In addition, the rich [forms building](forms_building.md) capabilities enable non-technical users to create rich data capture applications.
 
 ## Build with modern frameworks
 
