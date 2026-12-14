@@ -8,8 +8,8 @@ The application name of the Plugin Manifest Server and the restart requirements 
     The Plugin Manifest Server runs as the `CoreEditorPluginServer` application. No restart is needed.
 
 === "Containers"
-    - DX Core: The Plugin Manifest Server runs in the Core pod as the `CoreEditorPluginServer` application. The Core pods restart automatically when you apply new Helm values. If you change the content of a ConfigMap, restart the pods.
-    - DX Compose: The Plugin Manifest Server runs in the WebEngine pod as the `core-editor-plugin-server` application. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value. The WebEngine pods restart automatically when you apply new Helm values. If you change the content of a ConfigMap, restart the pods.
+    - DX Core: The Plugin Manifest Server runs in the Core pod as the `CoreEditorPluginServer` application. The Core pods restart automatically only when you apply Helm values that change the pod template (for example, a new `items` key). In other cases, such as a change to the content of a ConfigMap, restart the pods.
+    - DX Compose: The Plugin Manifest Server runs in the WebEngine pod as the `core-editor-plugin-server` application. To mount files into its plugin directory, use the `configuration.webEngine.customConfigMaps` Helm value. The WebEngine pods restart automatically only when you apply Helm values that change the pod template (for example, a new `items` key or a change to the WebEngine configuration). In other cases, such as a change to the content of a ConfigMap, restart the pods.
 
     For more information, refer to [Plugin directory and supported files](#plugin-directory-and-supported-files) and [Troubleshooting - Checking Plugin Manifest Server logs](troubleshooting.md#checking-plugin-manifest-server-logs).
 
