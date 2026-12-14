@@ -5,6 +5,7 @@ The following features and updates are available to customers installing HCL Dig
 **All Digital Experience Versions (8.5, 9.0, 9.5)**
 
 - Blueprint updates
+- Core Editor - Configurable plugins and extended application availability
 - My HCLSoftware delivery portal
 - New How-to articles now available
 
@@ -41,9 +42,26 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "Containers"
     The HCL DX Blueprint design system has been updated for CF240. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
 
-
 === "On-Premises"
     The HCL DX Blueprint design system has been updated for CF240. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
+
+### Core Editor - Configurable plugins and extended application availability
+
+=== "Containers"
+    Core Editor now provides its editing features as plugins that the Plugin Manifest Server delivers to the editor.
+
+    - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
+    - You can create custom plugins as JavaScript files and deploy them with a ConfigMap and Helm values.
+
+    Core Editor is now also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Configuring Core Editor controls and plugins](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
+
+=== "On-Premises"
+    Core Editor now provides its editing features as plugins that the Plugin Manifest Server delivers to the editor.
+
+    - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
+    - You can create custom plugins as JavaScript files and deploy them by copying them into the plugin directory.
+
+    Core Editor is now also available as the rich text editor in Presentation Designer. For more information, refer to [Configuring Core Editor controls and plugins](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
 
 ### My HCLSoftware delivery portal
 
@@ -93,13 +111,13 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
     The following features are now available in Presentation Designer:
 
     - The **Link** static element can now display an image instead of text, so users can select the image to follow the link. You can add the image from a URL or select it from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
-    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_core_editor.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
 
 === "On-Premises"
     The following features are now available in Presentation Designer:
 
     - The **Link** static element can now display an image instead of text, so users can select the image to follow the link. You can add the image from a URL or select it from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
-    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_core_editor.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
 
 ## Digital Experience 9.5 Container Version
 

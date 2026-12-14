@@ -324,7 +324,7 @@ To add and edit rich text, perform the following steps:
             The **Static rich text** dialog opens and contains the Core Editor with its full formatting toolbar.
 
             !!! important
-                Administrators can configure the controls and plugins of the Core Editor for this element. For more information, refer to [Configuring Core Editor](../../../../wcm_configuration/cfg_webcontent_auth_env/wcm_config_core_editor.md).
+                Administrators can configure the controls and plugins of the Core Editor for this element. For more information, refer to [Configuring Core Editor controls and plugins](../../../../wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md).
 
             ![](../../../../../assets/HCL_Presentation_Designer_Static_Element_Rich_Text_Editor.png)
             <!-- TODO: Add a screenshot of the Static rich text editor dialog. -->
