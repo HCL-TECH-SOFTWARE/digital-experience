@@ -11,7 +11,7 @@ hide: tags
 
 # Application integration
 
-HCL DX provides multiple ways for application developers to integrate application content into the digital experiences they create with the product. In addition, the rich [forms building](forms_building.md) capabilities enable non-technical users to create rich data capture applications.
+HCL Digital Experience (DX) provides multiple ways for application developers to integrate application content into the digital experiences they create with the product. In addition, the rich [forms building](forms_building.md) capabilities enable non-technical users to create rich data capture applications.
 
 ## Build with modern frameworks
 
@@ -32,6 +32,9 @@ HCL DX enables customers who have existing investments in applications to retain
 
 Portlets developed by using the JSR 168 or JSR 286 specifications can be hosted on HCL DX. JSF can also be used for Portlet development, with some constraints that are documented elsewhere on this site.
 
+!!! note
+    When you deploy a portlet or J2EE application in an environment with multiple `dx-core` pods, restart all `dx-core` pods after the deployment. The application takes effect on all pods only after the restart. To learn how to restart the `dx-core` pods, refer to [Restart DX Core Pods](../../extend_dx/development_tools/dxclient/dxclient_artifact_types/dxcoreserver.md#restart-dx-core-pods).
+
 ### Existing web applications
 
 Web Application Bridge provides organizations with flexibility to integrate existing web applications. The capability provides a proxied web environment that enables presentation of external web content without requiring URL redirection or content introspection. This technology facilitates integrating with existing web applications and dynamically presenting content through HCL DX.
@@ -46,15 +49,15 @@ Digital Data Connector is extensible and can be used in conjunction with HCL Vol
 
 ### HCL Connections
 
-Integrate the power of HCL Connections with HCL Digital Experience. Choose the deployment type for your organization and follow the installation and configuration steps to integrate HCL Connections with HCL DX.
+Integrate the power of HCL Connections with HCL DX. Choose the deployment type for your organization and follow the installation and configuration steps to integrate HCL Connections with HCL DX.
 
 ### HCL Volt MX Foundry
 
-HCL Digital Experience can be integrated with HCL Volt MX Foundry. Both products can be installed in the same Kubernetes cluster and use one Kubernetes namespace per product. 
+HCL DX can be integrated with HCL Volt MX Foundry. Both products can be installed in the same Kubernetes cluster and use one Kubernetes namespace per product. 
 
 ### HCL Leap
 
-HCL Digital Experience can be integrated with HCL Leap. Both products can be installed in the same Kubernetes cluster and use the same Kubernetes namespace.
+HCL DX can be integrated with HCL Leap. Both products can be installed in the same Kubernetes cluster and use the same Kubernetes namespace.
 
 ### Unified Task List
 
@@ -66,7 +69,7 @@ A portal provides access to content, data, and services that are located through
 
 ### IBM MobileFirst
 
-Integrate HCL Digital Experience with MobileFirst to provide multi-channel support to your web communities.
+Integrate HCL DX with MobileFirst to provide multi-channel support to your web communities.
 
 ## HCLSoftware U learning materials
 
