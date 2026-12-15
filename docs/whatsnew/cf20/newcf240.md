@@ -5,19 +5,24 @@ The following features and updates are available to customers installing HCL Dig
 **All Digital Experience Versions (8.5, 9.0, 9.5)**
 
 - Blueprint updates
+- Core Editor - Configurable plugins and extended application availability
 - My HCLSoftware delivery portal
 - New How-to articles now available
-- Selective ConfigEngine execution in `applyCF`
 
 **Digital Experience 8.5 and 9.0 Versions**
 
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
 
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Feature updates
+
 **Digital Experience 9.5 Container Version**
 
 - Deploying DX and OpenSearch using GitOps
 - Helm values updates
+- Expanded DAM PostgreSQL username characters
 - PostgreSQL 18 support for external DAM databases
 - WAS, JDK, UBI, and iFix versions
 
@@ -37,9 +42,26 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "Containers"
     The HCL DX Blueprint design system has been updated for CF240. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
 
-
 === "On-Premises"
     The HCL DX Blueprint design system has been updated for CF240. For more information on the changes, improvements, and bugfixes, refer to the [Blueprint changelog](https://opensource.hcltechsw.com/dx-blueprint-storybook/latest/?path=/docs/overview-changelog--documentation){target="_blank"}.
+
+### Core Editor - Configurable plugins and extended application availability
+
+=== "Containers"
+    Core Editor now provides its editing features as plugins that the Plugin Manifest Server delivers to the editor.
+
+    - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
+    - You can create custom plugins as JavaScript files and deploy them with a ConfigMap and Helm values.
+
+    Core Editor is now also available as the rich text editor in Content Composer and Presentation Designer. For more information, refer to [Configuring Core Editor controls and plugins](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
+
+=== "On-Premises"
+    Core Editor now provides its editing features as plugins that the Plugin Manifest Server delivers to the editor.
+
+    - You can use a configuration file for each application to show or hide built-in controls, load or exclude plugins, and customize editor behavior, such as keyboard shortcuts, event handlers, and image options.
+    - You can create custom plugins as JavaScript files and deploy them by copying them into the plugin directory.
+
+    Core Editor is now also available as the rich text editor in Presentation Designer. For more information, refer to [Configuring Core Editor controls and plugins](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/configuring_applications.md), and [Creating a Core Editor plugin](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/creating_plugins.md).
 
 ### My HCLSoftware delivery portal
 
@@ -67,14 +89,6 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     A new batch of How-to articles has been migrated from the knowledge base to the HCL DX Help Center. For more information, refer to the [New and migrated articles](../../guide_me/howto/whatsnew.md#cf240) section.
 
-### Selective ConfigEngine execution in `applyCF`
-
-=== "Containers"
-    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
-
-=== "On-Premises"
-    When you upgrade to a new CF, the `applyCF` process now skips the ConfigEngine tasks for components that have not changed, which shortens upgrade runtimes. For more information, refer to [Selective ConfigEngine execution](../../deployment/install/traditional/cf_install/index.md#selective-configengine-execution).
-
 ## Digital Experience 8.5 and 9.0 Versions
 
 ### Extended Support option now available for DX versions 8.5 and 9.0
@@ -89,6 +103,22 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     In CF219, a feature was introduced where [DX version 9.5 is automatically applied](../../deployment/install/traditional/cf_install/index.md) to an 8.5 or 9.0 installation if the configuration setting `install_95=true` is set. Note that a later CF might apply 9.5 by default unless you set `install_95=false`. This statement is not a guarantee of future releases or their features.
 
+## Digital Experience 9.5 Version
+
+### Presentation Designer - Feature updates
+
+=== "Containers"
+    The following features are now available in Presentation Designer:
+
+    - The **Link** static element can now display an image instead of text, so users can select the image to follow the link. You can add the image from a URL or select it from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
+
+=== "On-Premises"
+    The following features are now available in Presentation Designer:
+
+    - The **Link** static element can now display an image instead of text, so users can select the image to follow the link. You can add the image from a URL or select it from HCL DAM. For more information, refer to [Display the link as an image](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#display-the-link-as-an-image).
+    - You can use the **Rich text** static element to display formatted content, such as headings, lists, links, and styled text, in a single element. You can edit the content inline on the canvas or in the **Static rich text** dialog, which uses the [Core Editor](../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md). For more information, refer to [Rich text](../../manage_content/wcm_authoring/presentation_designer/usage/user_elements/static_elements.md#rich-text).
+
 ## Digital Experience 9.5 Container Version
 
 ### Deploying DX and OpenSearch using GitOps
@@ -100,6 +130,13 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "Containers"
     Helm value properties in HCL DX that were added, removed, deprecated, or changed for this release are documented in [DX Helm values updates](../dx_helm_values_updates.md#cf240).
+
+### Expanded DAM PostgreSQL username characters
+
+=== "Containers"
+    DAM PostgreSQL usernames can now contain at signs (`@`), hyphens (`-`), asterisks (`*`), and periods (`.`). Previously, `Persistence DAM User Credential secret` usernames could start only with a lowercase letter or underscore and contain only lowercase letters, digits, underscores, and dollar signs. All other requirements still apply: usernames must start with a lowercase letter or an underscore, maximum of 63 characters, not begin with `pg_`, and not use the reserved names `public` or `none`.
+
+    For full requirements and configuration examples, refer to [Digital Asset Management PostgreSQL usernames](../../deployment/install/container/helm_deployment/preparation/optional_tasks/optional_configure_credentials.md#dam-postgresql-usernames).
 
 ### PostgreSQL 18 support for external DAM databases
 
@@ -132,7 +169,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### PostgreSQL 11 runtime in DAM `persistence-node` container (9.5)
 
 === "Containers"
-    Starting from CF240, the DAM `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
+    Starting from CF240, the Digital Asset Management (DAM) `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. The remaining PostgreSQL 11 binaries, setup scripts, upgrade logic, and runtime version-switching support are removed.
 
     Deployments running CF219 or earlier must first be upgraded to CF239 to migrate the PostgreSQL 11 data before upgrading to CF240. For more information, refer to [Upgrading to CF240 from CF219 or earlier](../../get_started/plan_deployment/container_deployment/dam_persistence_architecture.md#upgrading-to-cf240-from-cf219-or-earlier) and [Recently unsupported features](../unsupported_features.md#recently-unsupported-features).
 

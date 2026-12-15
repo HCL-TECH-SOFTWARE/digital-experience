@@ -57,7 +57,7 @@ You add a Rich Text element to an authoring template when you want a section of 
 
         - **Core Editor**
 
-            If selected, the Core Editor is used as the rich text editor for this element. If Core Editor is not available or is disabled, the **Default** rich text editor of the authoring portlet is used. For more information, refer to [Configuring Core Editor](../../../../../wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_core_editor.md).
+            If selected, the Core Editor is used as the rich text editor for this element. If Core Editor is not available or is disabled, the **Default** rich text editor of the authoring portlet is used. Opening and saving content that was created in another editor in Core Editor may transform the saved markup. For more information, refer to [Core Editor](../../../../../wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/core_editor/index.md).
 
         - **Custom**
 
