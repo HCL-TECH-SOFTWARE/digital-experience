@@ -173,10 +173,10 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### Enhanced rich text editor (8.5, 9.0, and 9.5)
 
 === "Containers"
-    The Enhanced rich text editor (TinyMCE) component in the HCL DX software was deprecated on December 15, 2026 and will reach End of Support (EOS) on October 01, 2027. For more information, refer to [Deprecated features](../deprecated_features.md).
+    The Enhanced rich text editor (TinyMCE) component in HCL DX was deprecated on December 15, 2026 and will reach End of Support (EOS) on October 01, 2027. For more information, refer to [Deprecated features](../deprecated_features.md).
 
 === "On-Premises"
-    The Enhanced rich text editor (TinyMCE) component in the HCL DX software was deprecated on December 15, 2026 and will reach End of Support (EOS) on October 01, 2027. For more information, refer to [Deprecated features](../deprecated_features.md).
+    The Enhanced rich text editor (TinyMCE) component in HCL DX was deprecated on December 15, 2026 and will reach End of Support (EOS) on October 01, 2027. For more information, refer to [Deprecated features](../deprecated_features.md).
 
 ### IBM MobileFirst (8.5, 9.0, and 9.5)
 
