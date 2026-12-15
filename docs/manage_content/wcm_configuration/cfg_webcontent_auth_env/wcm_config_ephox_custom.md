@@ -92,7 +92,7 @@ final boolean isLimitedToLibraryImagePicker = editorBean.isLimitedToLibraryImage
 // The TinyMCE configuration object
 tinyconfig = { 
   spelling: { 
-    url: "/ephox-spelling-mce"
+    url: "/wps/ephox-spelling-mce"
   }, 
   toolbar: 'undo redo | tbio_insert | styles | bold italic underline | ' +
             'align | bullist numlist indent outdent blockquote | ' + 
@@ -120,7 +120,7 @@ There are a variety of configuration options available for you to enhance the ri
 |`directionality`|`string`|`'<%= directionality %>'`|Sets the editors text flow direction. By default, it is mapped to a JSP function that dynamically determines the directionality for the current logged in user.|
 |`language`|`string`|`'<%= locale %>'`|Sets the editor's language. By default, it is mapped to a JSP function that dynamically determines the language of the current logged in user.|
 |`relative_urls`|`boolean`|`false`|For URLs with the same domain as the page containing the TinyMCE editor. If set to: <br>`true` — All URLs created in TinyMCE will be converted to a link relative to the base url. <br>`false` — All URLs will be converted to absolute URLs.|
-|`spelling.url`|`string`|`"/ephox-spelling-mce"`|Sets the spelling service URL for spell checking.|
+|`spelling.url`|`string`|`"/wps/ephox-spelling-mce"`|Sets the spelling service URL for spell checking. The URL must start with the context root of the wps.ear application (which is by default /wps).|
 |`style_formats`|An array of JSON objects|`|Defines custom items for the styles dropdown toolbar button and the styles menu item.|
 |`style_formats_autohide`|`boolean`|`false`|Determines whether the style formats dropdown will automatically hide CSS classes that are not relevant to the currently selected DOM element in the rich text. |
 |`table_background_color_map`|An array of JSON objects||Specifies the default values for the table cell background color picker.|
