@@ -67,7 +67,7 @@ This table provides information about the WebSphere Application Server (WAS), Ja
 
 |CF Level|WAS|JDK|UBI|iFix|
 |--------|---|---|---|----|
-|CF240|9.0.5.29|8.0.8.71|9.9-1795198179 (all images)|iFix IFDT500144<br/>iFix IFDT506126|
+|CF240|9.0.5.29|8.0.8.71|All Images: 9.9-1795198179|iFix IFDT500144<br/>iFix IFDT506126|
 |CF239|9.0.5.29|8.0.8.71|Core, Remote Search, and PostgreSQL Replication Manager: 8.10-1792742827 <br/> Other Images: 9.8-1792742033|N/A|
 |CF238|9.0.5.28|8.0.8.65|Core and Remote Search: 8.10-1788741895 <br/> Other Images: 9.8-1788166357|iFix PH71453<br/>iFix PH71454<br/> iFix PH71590|
 |CF237|9.0.5.28|8.0.8.65|Core and Remote Search: 8.10-1780550539 <br/> Other Images: 9.8-1780378819|iFix PH71453<br/>iFix PH71454<br/> iFix PH71590|
