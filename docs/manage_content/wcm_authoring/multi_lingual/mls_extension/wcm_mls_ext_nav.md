@@ -46,7 +46,7 @@ To use the edit-time navigation creation extension:
 
 Every time that you open a content item that uses this extension in the authoring portlet, all libraries that are configured in the current multilingual configuration file are searched for all matching content. To be matching, it must be in the same site area path and have the same name.
 
-If a matching content item is found, then information about the content, item including a link to open that item in read mode, is displayed. If the existing content item is a link, then information about the originating content item is displayed instead.
+If a matching content item is found, then information about the content item, including a link to open that item in read mode, is displayed. If the existing content item is a link, then information about the originating content item is displayed instead.
 
 If no matching content items are found, and you have edit access to the content item, you can either create a copy or link of the content item in each localized library:
 

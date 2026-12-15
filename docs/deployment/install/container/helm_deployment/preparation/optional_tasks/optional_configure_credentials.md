@@ -331,8 +331,8 @@ Once the secret is created inside the cluster, you can now reference them in the
 There are multiple credentials used in HCL DX 9.5. Each application has different required attributes for credentials. If you want to use a secret to configure credentials for a specific application, check the data attributes of the secret that you are using. This is for the Helm chart to map and have those values passed or cascaded accordingly to each application.
 
 !!!note
-  - The username in the `Persistence DAM User Credential secret` must meet the [DAM PostgreSQL username requirements](#digital-asset-management-postgresql-usernames).
-  - Helm validates the inputs and does not apply the deployment if the required attributes in the custom secrets are missing or incorrect.
+    - The username in the `Persistence DAM User Credential secret` must meet the [DAM PostgreSQL username requirements](#dam-postgresql-usernames).
+    - Helm validates the inputs and does not apply the deployment if the required attributes in the custom secrets are missing or incorrect.
 
 Here's a list of the required credential attributes for each application:
 

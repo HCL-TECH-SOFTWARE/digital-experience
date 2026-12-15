@@ -7,6 +7,13 @@ This page summarizes Helm values updates across DX releases. Each table below de
 
 ### CF240
 
+**Added Keys:**
+
+| Key | Default Value |
+|-----|---------------|
+| configuration.core.customConfigMaps | {} |
+| configuration.webEngine.customConfigMaps | {} |
+
 ### CF239
 
 **Added Keys:**
