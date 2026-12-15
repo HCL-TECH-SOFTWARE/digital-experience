@@ -20,8 +20,6 @@ Use the Web Application Bridge to integrate with web applications such as Sharep
 You can use the Digital Data Connector (DDC) for HCL DX framework to integrate data from external data sources on your portal pages by using HCL Web Content Manager presentation components.
 - **[Java Connector Architecture](fea_ai.md)**  
 A portal provides access to content, data, and services that are located throughout the enterprise. These services include predefined connectors and portlets, and tools for creating additional connectors and portlets.
-- **[IBM MobileFirst](ibm_mobilefirst/index.md)**  
-Integrate HCL DX with MobileFirst to provide multi-channel support to your web communities.
 - **[Configuration Sharing for co-deployments](./config_sharing_dx.md)**  
 Use the standardized Configuration Sharing feature between HCL products (such as DX, Leap, and MX) deployed within the same Kubernetes namespace.
 

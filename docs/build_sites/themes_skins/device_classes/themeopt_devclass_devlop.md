@@ -40,9 +40,6 @@ The DeviceClass profile attribute contains only the highest priority device clas
 
 
 
-???+ info "Related information"
-[Target MobileFirst resources](../../../extend_dx/integration/ibm_mobilefirst/wl_device_classes.md)
 
 <!--
 [Client profile information \(CC/PP\) in portlets](../dev-portlet/wpsccpp.md) -->
-

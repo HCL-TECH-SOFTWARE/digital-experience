@@ -67,10 +67,6 @@ Use the Unified Task List portlet to integrate with business process solutions s
 
 A portal provides access to content, data, and services that are located throughout the enterprise. These services include predefined connectors and portlets and tools for creating additional connectors and portlets.
 
-### IBM MobileFirst
-
-Integrate HCL DX with MobileFirst to provide multi-channel support to your web communities.
-
 ## HCLSoftware U learning materials
 
 !!!note
