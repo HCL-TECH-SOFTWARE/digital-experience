@@ -57,7 +57,7 @@ oidc.idpHost=<YOUR_IDP_HOST>
 oidc.redirectUrl=<YOUR_DX_IDP_REDIRECT_URL>
 # For example: https://<<YOUR_IDP_HOST>>/realms/<<REALM_NAME>>/protocol/openid-connect/logout?post_logout_redirect_uri=https://<<YOUR_NATIVE_HOST>>/wps/portal&client_id=<<CLIENT_ID>>
 
-oidc.logoutUrl=<YOUR_IDP_LOGOUT_URL>
+oidc.logOutUrl=<YOUR_IDP_LOGOUT_URL>
 
 # Defaults to NodeDefaultTrustStore if not specified
 oidc.wasKeyStore=<YOUR_WAS_NODE_DEFAULT_TRUST_STORE>
