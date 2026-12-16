@@ -1,4 +1,4 @@
-# How to enable runtime traces on a containerized DX environment
+# How to enable runtime traces in a containerized DX environment
 
 ## Applies to
 
@@ -6,46 +6,60 @@
 
 ## Introduction
 
-There might be problem situations in which runtime traces need to be enabled in your HCL Digital Experience environment.  
-When running on a containerized HCL DX environment, please use the procedure mentioned in this documentation to configure it.
+Runtime traces capture detailed diagnostic logs that help you troubleshoot issues in HCL Digital Experience (DX). This article describes how to configure trace strings in the `custom-values.yaml` file so that logging applies to all DX Core pods.
 
 !!!note
-    The procedure for enabling runtime traces in a containerized environment is different than on-premise environments!
-    If it is planed to enable detailed runtime traces on an scaled environment by using multiple dx-core pods, please don't  enable these runtime traces in the IBM Integrated Solutions Console.  This can result in a situation where the runtime traces are then just reflected in one dx-core pod instance instead of setting it up in all instances.  
+    In an environment with multiple DX Core pods, do not enable runtime traces in the IBM Integrated Solutions Console. Settings configured in the console can apply to only one DX Core pod instead of all DX Core pods.
 
 ## Instructions
 
-In a containerized HCL DX environment you can enable runtime traces as follows:  
+To enable runtime traces on all DX Core pods, perform the following steps:
 
-In the custom-values.yaml file, please set:
+1. In your `custom-values.yaml` file, add the trace strings to the `logging.core.level` property:
 
-```yaml
-logging:
-# Core specific logging configuration for the WebSphere_Portal and server1 (configuration wizard) servers.
-  core:
-    level:
-      # Setting the Runtime trace for the wp_profile/WebSphere_Portal server
-      - "wp_profile:<trace-string>"
-      # Setting the Runtime trace for the cw_profile/server1 server
-      - "cw_profile:<trace-string>"
-```
+    ```yaml
+    logging:
+      # Core specific logging configuration for the WebSphere_Portal and server1 (configuration wizard) servers.
+      core:
+        level:
+          # Setting the runtime trace for the wp_profile/WebSphere_Portal server
+          - "wp_profile:<trace-string>"
+          # Setting the runtime trace for the cw_profile/server1 server
+          - "cw_profile:<trace-string>"
+    ```
 
-!!!note
-    Please replace the tag `<trace-string>` with the individual trace-string that you want to set. For example trace-string: `com.aptrix.pluto.cmpnt.ResourceCmpnt=all`
+    `<trace-string>`: The trace string to set (for example, `com.aptrix.pluto.cmpnt.ResourceCmpnt=all`).
 
-For example:
+    The following example sets the `info` level for all components and the `all` level for the specified components:
 
-```yaml
-logging:
-# Core specific logging configuration for the wp_profile/WebSphere_Portal server.
-  core:
-    level:
-      - "wp_profile:*=info:com.aptrix.pluto.cmpnt.ResourceCmpnt=all"
-      - "cw_profile:*=info:com.ibm.ws.*=all"
-```
+    ```yaml
+    logging:
+      # Core specific logging configuration for the WebSphere_Portal and server1 (configuration wizard) servers.
+      core:
+        level:
+          - "wp_profile:*=info:com.aptrix.pluto.cmpnt.ResourceCmpnt=all"
+          - "cw_profile:*=info:com.ibm.ws.*=all"
+    ```
 
-Set the required traces in the yaml as shown in the examples above, and do a **pod rollout restart** so that traces will take effect in all of the pods. This will not lead to a pod restart and the problem can be traced (also with multiple dx-core pods).
+    For more information about the string format, refer to [Log configuration string format](../../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md#log-configuration-string-format).
+
+2. To apply the trace strings to all DX Core pods, run the `helm upgrade` command with your updated `custom-values.yaml` file:
+
+    ```shell
+    helm upgrade -n <namespace> -f <custom-values.yaml> <release-name> <path-to-helm-chart>
+    ```
+
+    - `<namespace>`: The namespace of your DX deployment.
+    - `<custom-values.yaml>`: The path to your `custom-values.yaml` file.
+    - `<release-name>`: The name of your Helm release (for example, `dx-deployment`).
+    - `<path-to-helm-chart>`: The path to the HCL DX deployment Helm chart.
+
+    The DX Core pods detect the updated log configuration and apply the trace strings without a pod restart.
+
+3. Reproduce the problem to capture the runtime traces on all DX Core pods.
+
+    DX Core writes the runtime traces to the `trace.log` file. For more information, refer to [Accessing DX Core logs](../../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md#accessing-dx-core-logs).
 
 ???+ info "Related information"
-    [Configure and Access Logs](../../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md){target="_blank"}  
-    [Enable runtime traces in an on-premise environment](https://www.ibm.com/docs/en/was/9.0.5?topic=trace-enabling-running-server){target="_blank"}  
+    - [Configure and Access Logs](../../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md){target="_blank"}
+    - [Enabling trace on a running server (on-premises environments)](https://www.ibm.com/docs/en/was/9.0.5?topic=trace-enabling-running-server){target="_blank"}

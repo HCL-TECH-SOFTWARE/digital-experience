@@ -6,4 +6,5 @@ nav:
 - Container deployments: container_deployments
 - Databases and Datasources: database
 - Security: security
+- Tracing: tracing
 - Web-browser: web-browser
