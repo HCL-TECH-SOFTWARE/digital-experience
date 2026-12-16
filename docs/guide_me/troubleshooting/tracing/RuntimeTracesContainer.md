@@ -7,15 +7,15 @@
 ## Introduction
 
 There might be problem situations in which runtime traces need to be enabled in your HCL Digital Experience environment.  
-When running on a containerized HCL DX environment, please use the procedure mentioned in this article to configure it.
+When running on a containerized HCL DX environment, please use the procedure mentioned in this documentation to configure it.
 
 !!!note
-    The procedure to enabling runtime traces in a containerized environment is different to on-premise environments!
-    If it is planed to enable detailed runtime traces on an scaled environment by using multiple dx-core pods please don't  enable these runtime traces in the IBM Integrated Solutions Console, because that might end up in a situation on which the runtime traces are then just reflected in one dx-core pod instance instead of setting it up in all instances!  
+    The procedure for enabling runtime traces in a containerized environment is different than on-premise environments!
+    If it is planed to enable detailed runtime traces on an scaled environment by using multiple dx-core pods, please don't  enable these runtime traces in the IBM Integrated Solutions Console.  This can result in a situation where the runtime traces are then just reflected in one dx-core pod instance instead of setting it up in all instances.  
 
 ## Instructions
 
-In an containerized HCL DX environment you can enable runtime traces as following:  
+In a containerized HCL DX environment you can enable runtime traces as follows:  
 
 In the custom-values.yaml file, please set:
 
@@ -44,7 +44,7 @@ logging:
       - "cw_profile:*=info:com.ibm.ws.*=all"
 ```
 
-Set the required traces in the yaml as the examples show above, and do a **pod rollout restart** so that traces will take effect in all of the pods. This will not lead to a pod restart and the problem can be traced (also with multiple dx-core pods).
+Set the required traces in the yaml as shown in the examples above, and do a **pod rollout restart** so that traces will take effect in all of the pods. This will not lead to a pod restart and the problem can be traced (also with multiple dx-core pods).
 
 ???+ info "Related information"
     [Configure and Access Logs](../../../deployment/manage/container_configuration/troubleshooting/configure_access_helm_logs.md){target="_blank"}  
