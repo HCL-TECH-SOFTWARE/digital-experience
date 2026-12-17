@@ -1,4 +1,6 @@
-# Locating and Downloading DX Products
+---
+title: Locating and downloading DX products
+---
 
 At this point, you should have been able to register an account and secure access to the License and Delivery Portal site. For more information, refer to the [HCL Digital Experience offerings are now available for download from the My HCLSoftware portal](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0120373){target="_blank"} knowledge article.
 
@@ -62,3 +64,7 @@ Refer to the following steps to download the files:
 3. Verify or update the path provided to begin downloading.
 
 If you encounter issues with finding software or downloading files, refer to the [Customer Support FAQ](support-faqs.md) section for support.
+
+## HCLSoftware U learning materials
+
+For an introduction and a demo on DX deployment, go to [Deployment for Beginners](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D1479){target="_blank"}. Several deployment options are provided in the course.

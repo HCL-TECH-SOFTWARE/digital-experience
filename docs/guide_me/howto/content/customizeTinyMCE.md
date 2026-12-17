@@ -2,7 +2,7 @@
 
 ## Applies to
 
-> HCL Digital Experience v8.5 and later  
+> HCL Digital Experience v8.5 and higher  
 
 ## Introduction
 
@@ -50,7 +50,7 @@ These steps apply only to the enhanced editor used in the HCL WCM authoring port
 2. Customize the configuration.
 
     1. Open the `tiny_config.jsp` file you just copied in a text editor.
-    2. Customize the settings as needed. Use the available [configuration options](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md) to enhance the rich text editing experience.
+    2. Customize the settings as needed. Use the available [configuration options](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_ephox_custom.md) to enhance the rich text editing experience.
 
 3. Run the configuration command.
 
@@ -81,5 +81,5 @@ Access HCL Web Content Manager (WCM), create or edit an HTML or rich text elemen
     Several TinyMCE defects have been fixed in the latest CF versions. For more information, see the [Fixes integrated in HCL Digital Experience 8.5.0.0, 9.0, and 9.5 Combined Cumulative Fixes](https://support.hcl-software.com/csm?id=kb_article&sysparm_article=KB0013939){target="_blank"} knowledge base article.
 
 ???+ info "Related information"
-    - [Enhanced rich text editor configuration options](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ephox_custom.md)
+    - [Enhanced rich text editor configuration options](../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/rich_text_editors/wcm_config_ephox_custom.md)
     - [Editor options](../../../manage_content/wcm_authoring/authoring_portlet/auth_portlet_settings/wcm_config_authoringportlet_richtext.md)

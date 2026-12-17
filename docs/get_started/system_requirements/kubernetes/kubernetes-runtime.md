@@ -46,16 +46,14 @@ Table 2 lists the Kubernetes versions that HCL has tested and supports for HCL D
 
 This table provides information about the Kubernetes versions that are tested and supported for HCL DX CF releases. Review your chosen Kubernetes platform to ensure that it supports the following Kubernetes versions:
 
-<!-- Note: As per L2/L3, only keep three latest releases and delete older ones -->
+<!-- Note: As per L2/L3, only keep three latest releases and delete older ones, same is true for the Kubernetes versions, if dev asks to add one for the next release, delete the oldest from the release before so that we maintain a list of 4 at all times you should not update the previous releases supported versions when adding a new release  -->
 
 |CF Level|Kubernetes versions|
 |--------|-------------------|
-|CF237| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>Kubernetes 1.32<br/>Kubernetes 1.31<br/>Kubernetes 1.30<br/>Kubernetes 1.29<br/>Kubernetes 1.28<br/>Kubernetes 1.27<br/>Kubernetes 1.26<br/>|
-|CF236| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>Kubernetes 1.32<br/>Kubernetes 1.31<br/>Kubernetes 1.30<br/>Kubernetes 1.29<br/>Kubernetes 1.28<br/>Kubernetes 1.27<br/>Kubernetes 1.26<br/>|
-|CF235| Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>Kubernetes 1.32<br/>Kubernetes 1.31<br/>Kubernetes 1.30<br/>Kubernetes 1.29<br/>Kubernetes 1.28<br/>Kubernetes 1.27<br/>Kubernetes 1.26<br/>|
+|CF240| Kubernetes 1.37<br/>Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>|
+|CF239| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
+|CF238| Kubernetes 1.36<br/>Kubernetes 1.35<br/>Kubernetes 1.34<br/>Kubernetes 1.33<br/>|
 
-!!! important
-    To prevent a possible Kubernetes deployment failure in Kubernetes versions 1.28 and 1.29, you might need to run the `modprobe br_netfilter` command before running `kubeadm init`. This helps avoid a networking bridge/iptables issue.
 
 ## Prerequisites checker for DX deployment
 
@@ -69,6 +67,10 @@ This table provides information about the WebSphere Application Server (WAS), Ja
 
 |CF Level|WAS|JDK|UBI|iFix|
 |--------|---|---|---|----|
+|CF240|9.0.5.29|8.0.8.71|All Images: 9.9-1795198179|iFix IFDT500144<br/>iFix IFDT506126|
+|CF239|9.0.5.29|8.0.8.71|Core, Remote Search, and PostgreSQL Replication Manager: 8.10-1792742827 <br/> Other Images: 9.8-1792742033|N/A|
+|CF238|9.0.5.28|8.0.8.65|Core and Remote Search: 8.10-1788741895 <br/> Other Images: 9.8-1788166357|iFix PH71453<br/>iFix PH71454<br/> iFix PH71590|
+|CF237|9.0.5.28|8.0.8.65|Core and Remote Search: 8.10-1780550539 <br/> Other Images: 9.8-1780378819|iFix PH71453<br/>iFix PH71454<br/> iFix PH71590|
 |CF236|9.0.5.27|8.0.8.60|Core and Remote Search: 8.10-1776104706 <br/> Other Images: 9.7-1776104705|iFix PH71422<br/>iFix PH71453<br/> iFix PH71453|
 |CF235|9.0.5.27|8.0.8.60||N/A|
 |CF234|9.0.5.26|8.0.8.55||iFix PH68243<br/>iFix PH68418|

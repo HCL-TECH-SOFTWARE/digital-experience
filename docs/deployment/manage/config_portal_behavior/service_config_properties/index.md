@@ -101,6 +101,9 @@ Your service configuration properties updates are now in effect.
 
 ## HCLSoftware U learning materials
 
+!!!note
+	Access HCLSoftware U resources for free. [Log in](https://hclsoftwareu.hcl-software.com/login-page){target="_blank"} or [Sign up](https://hclsoftwareu.hcl-software.com/hclsoftwareu-signup){target="_blank"} to get started. If you have further questions, [Contact us](https://hclsoftwareu.hcl-software.com/contactus){target="_blank"} or check the [FAQ](https://hclsoftwareu.hcl-software.com/frequently-asked-questions){target="_blank"}.
+
 For an introduction and a demo on DX deployment, go to [Deployment for Beginners](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D1479){target="_blank"}. Several deployment options are provided in the course.
 
 To learn how to do a traditional installation, go to [Deployment for Intermediate Users](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D3086){target="_blank"}. In this course, you will also learn about additional installation tasks that apply to both container-based and traditional deployments using the Configuration Wizard, DXClient, ConfigEngine, and more. You can try it out using the [Deployment Lab](https://hclsoftwareu.hcl-software.com/images/Lc4sMQCcN5uxXmL13gSlsxClNTU3Mjc3NTc4MTc2/DS_Academy/DX/Administrator/HDX-ADM-200_Deployment_Lab.pdf){target="_blank"} and corresponding [Deployment Lab Resources](https://hclsoftwareu.hcl-software.com/images/Lc4sMQCcN5uxXmL13gSlsxClNTU3Mjc3NTc4MTc2/DS_Academy/DX/Administrator/HDX-ADM-200_Deployment_Lab_Resources.zip){target="_blank"}.
@@ -114,24 +117,24 @@ To learn how to do a traditional installation, go to [Deployment for Intermediat
     -   [Configuring your own delayed deletion schedule by using the XML configuration interface](../../config_portal_behavior/delayed_cleanup/addelclnup_cfgxml.md)
     -   [Pre-render methods](../../../../manage_content/wcm_delivery/pre-rendered_delivery/wcm_config_delivery_pre-rendered_running.md)
     -   [Syndication properties](../../../../manage_content/wcm_delivery/syndication/wcm_config_prop_syndication.md)
-    -   [Web content authoring options](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_prop_authoring.md)
+    -   [Web content authoring options](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_prop_authoring.md)
     -   [Data cache configuration](../../../../manage_content/wcm_configuration/cfg_webcontent_delivery_env/caching_options/wcm_config_delivery_caching_data.md)
     -   [How to configure authoring tools components](../../../../manage_content/wcm_authoring/authoring_portlet/content_management_artifacts/elements/authoringtools_element/using_authoringtools_elements/wcm_config_wcmviewer_authcomp.md)
-    -   [How to configure authoring portlet search](../../../../manage_content/wcm_configuration//cfg_webcontent_auth_env/wcm_config_advanced_search.md)
+    -   [How to configure authoring portlet search](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_advanced_search.md)
     -   [How to access the pre-rendered site](../../../../manage_content/wcm_delivery/pre-rendered_delivery/wcm_config_delivery_pre-rendered_accessing.md)
     -   [Pre-rendering options](../../../../manage_content/wcm_configuration/cfg_webcontent_delivery_env/wcm_config_delivery_pre-rendered_enable.md)
     -   [Text, rich text and HTML elements](../../../../manage_content/wcm_authoring/authoring_portlet/content_management_artifacts/elements/richtext_element/wcm_dev_elements_text-richtext-html.md)
     -   [Syndication troubleshooting](../../../../manage_content/wcm_delivery/syndication/wcm_syndication_troubleshooting.md)
     -   [User roles and access](../../security/people/authorization/controlling_access/wcm_security/wcm_cms_access/wcm_security_items.md)
     -   [How to use the member fixer task](../../../../manage_content/wcm_configuration/wcm_adm_tools/wcm_member_fixer/wcm_admin_member-fixer.md)
-    -   [Cache tuning for federated documents](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/fed_docs_setup/wcm_dev_feddocs_cache.md)
-    -   [Importing large files and images](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_importbuffer.md)
+    -   [Cache tuning for federated documents](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/server_and_remote_content/fed_docs_setup/wcm_dev_feddocs_cache.md)
+    -   [Importing large files and images](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/server_and_remote_content/wcm_config_importbuffer.md)
     -   [Enabling connect tags](../../../../manage_content/wcm_configuration/wcm_svc_cfg/wcm_config_connect.md)
     -   [Controlling access to hosts specified in a URL](../../../../manage_content/wcm_configuration/wcm_svc_cfg/wcm_config_accesshost.md)
     -   [Enabling email](../../../../manage_content/wcm_configuration/wcm_svc_cfg/wcm_config_smtp.md)
     -   [HCL Web Content Manager](https://help.hcltechsw.com/digital-experience/9.5/wcm/wcm_install_cfg.html)
-    -   [Configuring remote server access for links](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/wcm_config_ecm_whitelist.md)
-    -   [Configuring access to remote systems for federated documents](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/fed_docs_setup/wcm_dev_feddocs_cfgcoll.md)
+    -   [Configuring remote server access for links](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/server_and_remote_content/wcm_config_ecm_whitelist.md)
+    -   [Configuring access to remote systems for federated documents](../../../../manage_content/wcm_configuration/cfg_webcontent_auth_env/server_and_remote_content/fed_docs_setup/wcm_dev_feddocs_cfgcoll.md)
     -   [Enabling People Finder for anonymous users](https://help.hcltechsw.com/digital-experience/9.5/collab/i_coll_t_pfnd_enable_anon_users.html)
     -   [Filtering the content models](../../../../extend_dx/apis/model_spi/dgn_modelfilter.md)
     -   [Synchronizing scopes for web content](../../../../manage_content/wcm_authoring/authoring_portlet/content_management_artifacts/tagrate_managing/syn_scope/index.md)

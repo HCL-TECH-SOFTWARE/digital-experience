@@ -1,0 +1,12 @@
+title: Core Editor
+nav:
+    - index.md
+    - Enabling and disabling Core Editor: enabling.md
+    - Plugin Manifest Server: plugin_manifest_server.md
+    - Configuring Core Editor controls and plugins: configuring_applications.md
+    - Customizing Core Editor behavior: customizing_behavior.md
+    - Core Editor plugins: plugins.md
+    - Creating Core Editor plugins: creating_plugins.md
+    - Deploying Core Editor plugins: deploying_plugins.md
+    - Troubleshooting Core Editor: troubleshooting.md
+    - Core Editor limitations: limitations.md

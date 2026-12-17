@@ -198,38 +198,6 @@ These modules provide resources for the Web Dock application.
 |---------------|---------------------------------------------------------|
 | `wp_webdock`  | Provides resources required by the Web Dock application. |
 
-## IBM® MobileFirst® Integration
-
-These modules support MobileFirst application integration.
-
-**Locations:**
-
-- `wp_worklight_*` modules: `dav:fs-type1/themes/Portal8.5/contributions/worklight61.json`
-- `wl_*` modules: `PortalServer_root/theme/wp.theme.worklight.ext/installableApps/wp.theme.worklight.ext.ear/wp.theme.worklight.ext.war/WEB-INF`
-
-| Module                          | Description                                                                      |
-|--------------------------------|----------------------------------------------------------------------------------|
-| `wp_worklight`                 | Mapping module to MobileFirst integration extension.                            |
-| `wp_worklight_android`        | Mapping module for Android.                                                     |
-| `wp_worklight_ios`            | Mapping module for iOS.                                                         |
-| `wp_worklight_css`            | Mapping module to MobileFirst CSS.                                              |
-| `wp_worklight_css_android`    | Mapping module to MobileFirst CSS for Android.                                  |
-| `wp_worklight_css_ios`        | Mapping module to MobileFirst CSS for iOS.                                      |
-| `wp_worklight_jsonstore`      | Mapping module for MobileFirst client JSONStore.                                |
-| `wp_worklight_plugins`        | Mapping module for MobileFirst plugins.                                         |
-| `wp_worklight_plugins_android`| Mapping module for Android plugins.                                             |
-| `wp_worklight_plugins_ios`    | Mapping module for iOS plugins.                                                 |
-| `wl_android_6 / 61`           | Provides client and Cordova JavaScript for Android.                             |
-| `wl_ios_6 / 61`               | Provides client and Cordova JavaScript for iOS.                                 |
-| `wl_client_css_android_6 / 61`| MobileFirst client CSS for Android, for diagnostic and modal dialogs.           |
-| `wl_client_css_ios_6 / 61`    | MobileFirst client CSS for iOS, for diagnostic and modal dialogs.               |
-| `wl_client_jsonstore_android_6 / 61` | JSONStore support for Android.                                           |
-| `wl_client_jsonstore_ios_6 / 61`     | JSONStore support for iOS.                                               |
-| `wl_config`                   | Injects initialization for client and Cordova API.                              |
-| `wl_cordova_css_android_6`    | Cordova client CSS for the tab bar component.                                   |
-| `wl_plugins_android_61`       | Cordova plugin JavaScript for Android.                                          |
-| `wl_plugins_ios_61`           | Cordova plugin JavaScript for iOS.                                              |
-
 ## Sametime
 
 These modules provide the code for integrating with HCL Sametime `stlinks` support and new proxy support.
@@ -694,6 +662,9 @@ The plugin.xml file location is [PortalServer\_root](../../../../guide_me/glossa
 |wp\_template\_select\_dialog|A dialog that is started from the **New Page** dialog. A user can pick a page template and base a newly created page on that template.|
 
 ## HCLSoftware U learning materials
+
+!!!note
+	Access HCLSoftware U resources for free. [Log in](https://hclsoftwareu.hcl-software.com/login-page){target="_blank"} or [Sign up](https://hclsoftwareu.hcl-software.com/hclsoftwareu-signup){target="_blank"} to get started. If you have further questions, [Contact us](https://hclsoftwareu.hcl-software.com/contactus){target="_blank"} or check the [FAQ](https://hclsoftwareu.hcl-software.com/frequently-asked-questions){target="_blank"}.
 
 To learn about Script Applications, go to [Script Application](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D3655){target="_blank"}. You can try it out using the [Script Application Lab](https://hclsoftwareu.hcl-software.com/images/Lc4sMQCcN5uxXmL13gSlsxClNTU3Mjc3NTc4MTc2/DS_Academy/DX/Developer/HDX-DEV-200_Script_Application.pdf){target="_blank"} and corresponding [Script Application Lab Resources](https://hclsoftwareu.hcl-software.com/images/Lc4sMQCcN5uxXmL13gSlsxClNTU3Mjc3NTc4MTc2/DS_Academy/DX/Developer/HDX-DEV-200_Script_Application_Lab_Resources.zip){target="_blank"}.
 

@@ -54,7 +54,7 @@ In-place editing is available in two modes:
 - `embed` - enables embedded editing of an element
 - `dialog` - enables editing in a pop-up dialog
 
-Developers can choose which mode to use. To set the in-place editing mode, see [Default in-place editing mode](../../wcm_configuration/cfg_webcontent_auth_env/wcm_config_prop_authoring.md#default-in-place-editing-mode).
+Developers can choose which mode to use. To set the in-place editing mode, see [Default in-place editing mode](../../wcm_configuration/cfg_webcontent_auth_env/authoring_portlet/wcm_config_prop_authoring.md#default-in-place-editing-mode).
 
 The in-place editing feature requires:
 
@@ -119,6 +119,9 @@ HCL Web Content Manager includes sample content such as web content template pag
 You can enable inline editing for content item fields in your site design.
 
 ## HCLSoftware U learning materials
+
+!!!note
+	Access HCLSoftware U resources for free. [Log in](https://hclsoftwareu.hcl-software.com/login-page){target="_blank"} or [Sign up](https://hclsoftwareu.hcl-software.com/hclsoftwareu-signup){target="_blank"} to get started. If you have further questions, [Contact us](https://hclsoftwareu.hcl-software.com/contactus){target="_blank"} or check the [FAQ](https://hclsoftwareu.hcl-software.com/frequently-asked-questions){target="_blank"}.
 
 For an introduction and a demo on DX deployment, go to [Deployment for Beginners](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D1479){target="_blank"}. Several deployment options are provided in the course.
 

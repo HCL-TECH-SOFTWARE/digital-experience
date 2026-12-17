@@ -25,7 +25,3 @@ The following examples demonstrate some of the possible combinations:
 **Previous topic:**[Additional information about device classes for developers](../dev-theme/themeopt_devclass_devlop.md)
 
 **Next topic:**[Creating and deleting device classes](../dev-theme/themeopt_devclass_working.md) -->
-
-???+ info "Related information"
-    - [Target MobileFirst resources](../../../extend_dx/integration/ibm_mobilefirst/wl_device_classes.md)
-

@@ -9,6 +9,7 @@ Newly unsupported features and themes must be removed prior to migration.
 
 |Category|Unsupported|Recommended Action|Effective Date|
 |--------|-----------|------------------|--------------|
+|Deploying|PostgreSQL 11 runtime in the Digital Asset Management (DAM) `persistence-node` container|Starting CF240, the DAM `persistence-node` image contains only PostgreSQL 16 and Replication Manager (repmgr) 16 runtime components. Deployments running CF219 or earlier must first be upgraded to CF239 to migrate the PostgreSQL 11 data before upgrading to CF240. For more information, refer to [Digital Asset Management persistence](../get_started/plan_deployment/container_deployment/dam_persistence_architecture.md#supported-postgresql-and-replication-manager-components).|CF240|
 |Configuring Web Content Manager|Ephox EditLive! Java based Rich Text Editor|The Ephox EditLive! Java based Rich Text Editor is no longer supported. You can also use the CK Editor as an alternative to Ephox EditLive!|December 2020|
 
 ## Previously unsupported features
@@ -45,3 +46,7 @@ Newly unsupported features and themes must be removed prior to migration.
 |IBM Portlet API remote web content viewer portlet |The remote web content viewer portlet based on the IBM Portlet API is no longer supported. To display web content on a portal where Web Content Manager is not installed, use WSRP and the JSR 286 web content viewer.|
 |IBM API Rendering Portlet  |The IBM API Rendering Portlet  is no longer supported.|
 |Private wire APIs  |The WireModel artifacts referring to private wires is no longer supported.|
+
+## HCLSoftware U learning materials
+
+For an introduction and a demo on how to upgrade your HCL Digital Experience deployment to the latest Cumulative Fix, go to [Upgrade the HCL Digital Experience software](https://hclsoftwareu.hcl-software.com/component/axs/?view=sso_config&id=4&forward=https%3A%2F%2Fhclsoftwareu.hcl-software.com%2Fcourses%2Flesson%2F%3Fid%3D1461){target="_blank"}.
