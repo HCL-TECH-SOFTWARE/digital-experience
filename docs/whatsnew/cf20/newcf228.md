@@ -6,13 +6,16 @@ The following features and updates are available to customers installing HCL Dig
 
 - My HCLSoftware delivery portal
 - New How-to articles now available
-- Presentation Designer - Additional units of measurement for style properties
 - TinyMCE Enhanced Rich Text Editor updated to version 7.8
 
 **Digital Experience 8.5 and 9.0 Versions**
 
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
+
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Additional units of measurement for style properties
 
 **Digital Experience 9.5 Container Version**
 

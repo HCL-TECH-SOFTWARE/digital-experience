@@ -7,7 +7,6 @@ The following features and updates are available to customers installing HCL Dig
 - Blueprint design system
 - My HCLSoftware delivery portal
 - New How-to articles now available
-- Presentation Designer - Default and Override stylesheets now available
 - TinyMCE Enhanced Rich Text Editor - Additional configuration settings now available
 - User Session Reporting Tool - Removed `-productFeatureIdName` as a command-line parameter
 - Notice of deprecation of the CKEditor Rich Text Editor
@@ -17,6 +16,10 @@ The following features and updates are available to customers installing HCL Dig
 
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
+
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Default and Override stylesheets now available
 
 **Digital Experience 9.5 Container Version**
 

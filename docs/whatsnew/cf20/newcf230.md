@@ -9,12 +9,15 @@ The following features and updates are available to customers installing HCL Dig
 - HCL DX Action Bar and Practitioner Studio UI updates
 - My HCLSoftware delivery portal
 - New How-to articles now available
-- Presentation Designer - Handle multiple stylesheet components
 
 **Digital Experience 8.5 and 9.0 Versions**
 
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
+
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Handle multiple stylesheet components
 
 **Digital Experience 9.5 Container Version**
 

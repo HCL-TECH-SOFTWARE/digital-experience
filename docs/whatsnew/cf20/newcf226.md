@@ -8,12 +8,15 @@ The following features and updates are available to customers installing HCL Dig
 - DXClient - TLS certificate validation
 - My HCLSoftware delivery portal
 - New section for How-to articles
-- Presentation Designer - Canvas settings
 
 **Digital Experience 8.5 and 9.0 Versions**
 
 - Extended Support option now available for DX versions 8.5 and 9.0
 - Automatically apply 9.5 from a later CF installation
+
+**Digital Experience 9.5 Version**
+
+- Presentation Designer - Canvas settings
 
 **Digital Experience 9.5 Container Version**
 

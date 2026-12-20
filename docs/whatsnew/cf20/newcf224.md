@@ -6,7 +6,6 @@ The following features and updates are available to customers installing HCL Dig
 
 - AI Translation and Workflow capabilities in WCM
 - Disabled SSL hostname verification
-- Presentation Designer
 - DXClient - LiveSync Pull and Push commands for WCM Design Library
 - Support for portlets built and published by Volt MX Iris
 - Notice of deprecation of Textbox.io Rich Text Editor
@@ -15,6 +14,10 @@ The following features and updates are available to customers installing HCL Dig
 
 - Extended Support option now available for DX versions 8.5 and 9.0 
 - Automatically apply 9.5 from a later CF installation
+
+**Digital Experience 9.5 Version**
+
+- Presentation Designer
 
 **Digital Experience 9.5 Container Version**
 

@@ -7,7 +7,6 @@ The following features and updates are available to customers installing HCL Dig
 - Blueprint updates
 - My HCLSoftware delivery portal
 - New How-to articles now available
-- Presentation Designer - Canvas Context Preview
 - WCM AI Analysis - Additional configuration options for custom AI providers
 - Woodburn Studio demo site installation removed 
 
@@ -19,6 +18,7 @@ The following features and updates are available to customers installing HCL Dig
 **Digital Experience 9.5 Version**
 
 - HCL Doc IQ chatbot for the DX Help Center
+- Presentation Designer - Canvas Context Preview
 
 **Digital Experience 9.5 Container Version**
 
