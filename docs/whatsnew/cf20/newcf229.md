@@ -68,14 +68,6 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 === "On-Premises"
     A new batch of How-to articles has been migrated from the knowledge base to the HCL DX Help Center. For more information, refer to the [New and migrated articles](../../guide_me/howto/whatsnew.md#cf229) section.
 
-### Presentation Designer - Default and Override stylesheets now available
-
-=== "Containers"
-    Default and Override stylesheets have been added to Presentation Designer. The Default stylesheet provides a foundational set of styles that are automatically applied to various elements while the Override stylesheet allows users to customize styles for specific elements. These stylesheets support the handling of type selectors and class selectors. For more information, refer to [Default and Override stylesheets in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/default_and_override_stylesheet.md).
-
-=== "On-Premises"
-    Default and Override stylesheets have been added to Presentation Designer. The Default stylesheet provides a foundational set of styles that are automatically applied to various elements while the Override stylesheet allows users to customize styles for specific elements. These stylesheets support the handling of type selectors and class selectors. For more information, refer to [Default and Override stylesheets in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/default_and_override_stylesheet.md).
-
 ### TinyMCE Enhanced Rich Text Editor - Additional configuration settings now available
 
 === "Containers"
@@ -121,6 +113,16 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 
 === "On-Premises"
     In CF219, a feature was introduced where [DX version 9.5 is automatically applied](../../deployment/install/traditional/cf_install/index.md) to an 8.5 or 9.0 installation if the configuration setting `install_95=true` is set. Note that a later CF might apply 9.5 by default unless you set `install_95=false`. This statement is not a guarantee of future releases or their features.
+
+## Digital Experience 9.5 Version
+
+### Presentation Designer - Default and Override stylesheets now available
+
+=== "Containers"
+    Default and Override stylesheets have been added to Presentation Designer. The Default stylesheet provides a foundational set of styles that are automatically applied to various elements while the Override stylesheet allows users to customize styles for specific elements. These stylesheets support the handling of type selectors and class selectors. For more information, refer to [Default and Override stylesheets in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/default_and_override_stylesheet.md).
+
+=== "On-Premises"
+    Default and Override stylesheets have been added to Presentation Designer. The Default stylesheet provides a foundational set of styles that are automatically applied to various elements while the Override stylesheet allows users to customize styles for specific elements. These stylesheets support the handling of type selectors and class selectors. For more information, refer to [Default and Override stylesheets in Presentation Designer](../../manage_content/wcm_authoring/presentation_designer/usage/default_and_override_stylesheet.md).
 
 ## Digital Experience 9.5 Container Version
 
