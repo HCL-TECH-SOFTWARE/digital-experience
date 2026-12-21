@@ -261,7 +261,7 @@ Follow these steps to syndicate the source and target environments:
 
 ### Syndicating large libraries
 
-Syndicating large libraries, especially when syndicating all items if you need all versions and projects on the containerized environment, can be a slow process. For these scenarios, you can consider copying the JCR database from the non-container to the container system and reconnecting the container to the copied database. For details, see [Manual staging to production process](../../../deployment/manage/staging_to_production/manual_staging_prod_process). Note that these instructions are specific to DB2, but you can also apply them to MS SQL Server and Oracle.
+Syndicating large libraries, especially when syndicating all items if you need all versions and projects on the containerized environment, can be a slow process. For these scenarios, you can consider copying the JCR database from the non-container to the container system and reconnecting the container to the copied database. For details, see [Manual staging to production process](../staging_to_production/manual_staging_prod_process/index.md). Note that these instructions are specific to DB2, but you can also apply them to MS SQL Server and Oracle.
 
 ## Resource environment providers
 
@@ -269,7 +269,7 @@ HCL DX comprises a framework of configuration services to accommodate different 
 
 The configuration for each service is stored in and accessible for configuration through the WebSphere® Integrated Solutions Console. In the WebSphere Integrated Solutions Console, most of the portal configuration services are spelled as one word. Some services are abbreviated and preceded by the letters WP. For example, in the WebSphere Integrated Solutions Console, the portal Configuration Service is listed as WP ConfigService.
 
-For more information about each service, see [Service configuration](../../../deployment/manage/config_portal_behavior/service_config_properties/portal_svc_cfg).
+For more information about each service, see [Service configuration](../config_portal_behavior/service_config_properties/portal_svc_cfg/index.md).
 
 If you cannot recall all the configuration settings you usually change and also have not automated the setting using CI/CD, you can compare the configurations using the [WebSphere Configuration Comparison Tool](https://github.com/IBM/websphere-cct).
 
@@ -283,7 +283,7 @@ When comparing configuration settings, you might notice differences in the setti
 
 Configuration tasks such as changing the context root, enabling features like social publishing from WCM or others can make changes to the resource environment providers. Some of the these configurations have been moved to the Helm chart. If you are performing remote search, changing the context root or admin password, doing performance tuning, or enabling WCM Artificial Intelligence, you must trigger these configuration tasks from the Helm chart. All other configurations are performed using tasks. 
 Also, a few features are enabled out-of-the-box on containers that are not enabled by default for non-containers (for example, DAM integration and WCM Multilingual).
-Additionally on containers we have disabled anonymous sign up via access control - it can be re-enabled via the config task or changing access control: [Registration/Edit My Profile and Login portlets](../../../deployment/manage/security/people/authorization/users_and_groups/sec_subman)
+Additionally on containers we have disabled anonymous sign up via access control - it can be re-enabled via the config task or changing access control: [Registration/Edit My Profile and Login portlets](../security/people/authorization/users_and_groups/sec_subman.md)
 If you are unsure what was performed on your non-container environment, check the `ConfigTrace.log` file.
 
 ???+ info "Related information"

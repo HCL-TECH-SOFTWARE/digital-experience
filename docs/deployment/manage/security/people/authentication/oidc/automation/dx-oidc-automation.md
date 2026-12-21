@@ -141,10 +141,10 @@ Then, run the config engine tasks to start the OIDC configuration for DX. To do 
 
 Softgroups require additional manual steps for creating and managing groups and mapping users to roles/groups.
 
-- [Define Rule-Based User Groups](../transient-users/transient-users-softgroups-configuration#define-rule-based-user-groups)
-- [Assigning users to groups in your IdP](../transient-users/transient-users-softgroups-configuration#assigning-users-to-groups-in-your-idp)
-- [Creating a test portal page](../transient-users/transient-users-softgroups-configuration#creating-a-test-portal-page)
-- [Managing permissions for test portal page](../transient-users/transient-users-softgroups-configuration#managing-permissions-for-test-portal-page)
+- [Define Rule-Based User Groups](../transient-users/transient-users-softgroups-configuration.md#define-rule-based-user-groups)
+- [Assigning users to groups in your IdP](../transient-users/transient-users-softgroups-configuration.md#assigning-users-to-groups-in-your-idp)
+- [Creating a test portal page](../transient-users/transient-users-softgroups-configuration.md#creating-a-test-portal-page)
+- [Managing permissions for test portal page](../transient-users/transient-users-softgroups-configuration.md#managing-permissions-for-test-portal-page)
 
 
 ### Testing the OIDC login flow
