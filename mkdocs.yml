@@ -59,9 +59,23 @@ extra_css:
   - stylesheets/dx_style.css
   # - sofy.css
 
+# Sets search boosts for the pages listed in hooks/search_boost.py.
+hooks:
+  - hooks/search_boost.py
+
 plugins:
   - awesome-pages
-  - search
+  # Lower the tag weight from the Material default (1e6) so that title matches
+  # outrank pages whose tags only match part of a query (for example, "web" in
+  # the WebPack tag outranked "Web Content Manager" titles).
+  - search:
+      fields:
+        title:
+          boost: 1000
+        text:
+          boost: 1
+        tags:
+          boost: 100
   - git-revision-date-localized:
       type: date
 
