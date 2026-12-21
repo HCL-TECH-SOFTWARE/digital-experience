@@ -58,7 +58,7 @@ The following topics mention several sample files suitable for different purpose
     -   [XML samples for creating Producer definitions](../../../wsrp/portal_wsrp_consumer/working_with_producer_def/using_xml_cfg_work_with_prod_def/using_xml_cfg_create_prod_def/wsrpr_cons_crtprd_samp1.md)
     -   [Exporting a Producer definition by using the XML configuration interface](../../../wsrp/portal_wsrp_consumer/working_with_producer_def/using_xml_cfg_work_with_prod_def/wsrpt_cons_expprd_xml.md)
     -   [Creating a Producer definition and consuming a portlet by a single XML script](.././../../wsrp/portal_wsrp_consumer/consuming_portlets_consumer_portal/using_xml_cfg/wsrpt_cons_singl_xml.md)
-    -   [Activating and deactivating portlet applications or portlets](../../../../portlets_development/mng_portlets_apps_widgets/portletapps_activate.md)
+    -   [Activating and deactivating portlet applications or portlets](../../../../../extend_dx/portlets_development/mng_portlets_apps_widgets/portletapps_activate.md)
     -   [Filtering content for tagging](../../../../../build_sites/tagging_rating/howto_tagging_rating/tag_rate_adm_filtr_cont.md)
     -   [Importing federated tags and resources](../../../../../build_sites/tagging_rating/tag_rate_federation/fed_admin/tag_fed_admin_import.md)
     -   [Cleaning up federated tags and resources](../../../../../build_sites/tagging_rating/tag_rate_federation/fed_admin/tag_fed_admin_cleanup.md)

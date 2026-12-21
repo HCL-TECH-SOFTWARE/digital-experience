@@ -6,7 +6,7 @@ HCL Portal includes tools and features to help you monitor the portal site.
 HCL Digital Experience now provides Portlet load monitoring. This can make your portal safer and more responsive.
 -   **[Analyzing portal usage data](../admin-system/sa.md)**  
 You can collect data about the usage of your portal and analyze them.
--   **[Auditing](../admin-system/sec_audit.md)**  
+-   **[Auditing](sec_audit.md)**  
 HCL Digital Experience includes an auditing function that allows users to log certain events and their originators in to a separate log file. This file can then be used to track administrative activities.
 
 

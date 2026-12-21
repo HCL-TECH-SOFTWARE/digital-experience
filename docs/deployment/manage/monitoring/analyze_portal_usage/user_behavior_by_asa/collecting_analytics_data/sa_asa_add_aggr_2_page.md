@@ -49,7 +49,7 @@ As a portal administrator, you assign an aggregator to a page by editing the pag
 **Related information**  
 
 
-[Aggregator patterns and samples](../admin-system/sa_asa_aggr_xmp.md)
+[Aggregator patterns and samples](writting_aggregator_for_asa/sa_asa_aggr_xmp.md)
 
 [Modules that are provided with the modularized theme](../dev-theme/themeopt_oob.md)
 

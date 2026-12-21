@@ -3,7 +3,7 @@
 Use the XML configuration interface (XML Access) for exchanging portal configurations.
 
 ???+ info "Related information"  
-    -   [XML configuration interface parameters for the Web Content Viewer](../../../../manage_content/wcm_delivery/cfg_webcontent_delivery_env/wcm_config_wcmviewer_xmlaccess.md)
+    -   [XML configuration interface parameters for the Web Content Viewer](../../../../manage_content/wcm_configuration/cfg_webcontent_delivery_env/wcm_config_wcmviewer_xmlaccess.md)
     -   [Configuring a Credential Vault for overlay reports](../../../../deployment/manage/monitoring/analyze_portal_usage/user_behavior_by_asa/displaying_overlay_analytics_reports/sa_asa_overlay_cfg_crd_vlt.md)
     -   [Tools for staging to production](../../../../deployment/manage/staging_to_production/overview_of_staging_to_prod/dep_tools.md)
     -   [Syndication and staging](../../../../deployment/manage/staging_to_production/updates_with_syndication/dep_up_syn.md)
@@ -13,7 +13,7 @@ Use the XML configuration interface (XML Access) for exchanging portal configura
     -   [Exporting a Producer definition by using the XML configuration interface](../../wsrp/portal_wsrp_consumer/working_with_producer_def/using_xml_cfg_work_with_prod_def/wsrpt_cons_expprd_xml.md)
     -   [Creating a Producer definition and consuming a portlet by a single XML script](../../wsrp/portal_wsrp_consumer/consuming_portlets_consumer_portal/using_xml_cfg/wsrpt_cons_singl_xml.md)
     -   [Work with the Portal Scripting Interface](../../portal_admin_tools/portal_scripting_interface/adpsitsk.md)
-    -   [Activating and deactivating portlet applications or portlets](../../../portlets_development/mng_portlets_apps_widgets/portletapps_activate.md)
+    -   [Activating and deactivating portlet applications or portlets](../../../../extend_dx/portlets_development/mng_portlets_apps_widgets/portletapps_activate.md)
     -   [Managing iWidgets in your portal](../../../portlets_development/mng_portlets_apps_widgets/managing_iwidgets/index.md)
     -   [Deploying portlets common across clusters](../../../../deployment/manage/config_cluster/managing_cluster/managing_portlets_in_cluster/clusm_common_ports.md)
     -   [Planning for virtual portals](../../../../build_sites/virtual_portal/vp_planning/index.md)
