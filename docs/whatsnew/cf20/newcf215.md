@@ -84,7 +84,7 @@ The following features and updates are available to customers installing HCL Dig
 ### Updated documentation for running DX Core configuration tasks
 
 === "Containers"
-    [Running Core Config Engine tasks](../../deployment/manage/container_configuration/run_core_config_engine.md#running-core-config-engine-tasks) is updated to include usage of Semaphore wrapper. [Pausing Probes](../../deployment/manage/container_configuration/run_core_config_engine.md#pausing-probes) is also added as a new section to guide users on how to pause Kubernetes probes without running a Configuration Task.
+    [Running Core Config Engine tasks](../../deployment/manage/container_configuration/run_core_config_engine.md#running-a-configengine-task) is updated to include usage of Semaphore wrapper. [Pausing Probes](../../deployment/manage/container_configuration/run_core_config_engine.md#pausing-probes) is also added as a new section to guide users on how to pause Kubernetes probes without running a Configuration Task.
 
 ### DX Picker - Updated installation instructions for hybrid and Kubernetes deployments
 

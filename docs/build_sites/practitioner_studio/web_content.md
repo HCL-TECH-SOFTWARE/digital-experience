@@ -5,7 +5,7 @@ Learn more about managing libraries, creating, editing or cleaning up data, and 
 
 - [**Authoring portlet**](../create_sites/authoring_tools/site_auth_portlet.md)<br>
     Learn how to create and manage website content efficiently through the Authoring Portlet by using customizable authoring templates.
-- [**HCL Content Composer**](web_content/content_composer.md)<br>
+- [**HCL Content Composer**](../../manage_content/wcm_authoring/content_composer/index.md)<br>
     Learn how to create and manage DX site content.
 - [**Content Reporting**](web_content/content_reporting.md)<br>
     Learn how to generate reports and perform bulk updates on content items.
