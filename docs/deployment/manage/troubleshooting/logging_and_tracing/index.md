@@ -17,7 +17,7 @@ You can use the information gathered to help solve your own problems or to repor
 
 -   **How do I turn on HCL Digital Experience trace logging?**
 
-    See [Trace logging](adsyslog.md#tra_log) for information.
+    See [Trace logging](adsyslog.md#trace-logging) for information.
 
 
 -   **What are the different trace settings and where are they logged?**
@@ -27,7 +27,7 @@ You can use the information gathered to help solve your own problems or to repor
 
 -   **How do I change the location of my logs?**
 
-    See [Changing the log file name and location](adsyslog.md#log_loc) for information.
+    See [Changing the log file name and location](adsyslog.md#changing-the-log-file-name-and-location) for information.
 
 
 -   **[Installation and migration logs](inst_logs.md)**  
