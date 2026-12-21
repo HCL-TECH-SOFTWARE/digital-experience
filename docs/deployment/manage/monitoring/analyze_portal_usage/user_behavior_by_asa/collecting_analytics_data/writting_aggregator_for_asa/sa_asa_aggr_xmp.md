@@ -188,9 +188,9 @@ HCL Portal provides several sample aggregators. They are in the `[PortalServer\_
 **Related information**  
 
 
-[Guidelines for implementing an aggregator](../admin-system/sa_asa_med_spi_aggr.md)
+[Guidelines for implementing an aggregator](sa_asa_med_spi_aggr.md)
 
-[Adding an Active Site Analytics aggregator to a portal page](../admin-system/sa_asa_add_aggr_2_page.md)
+[Adding an Active Site Analytics aggregator to a portal page](../sa_asa_add_aggr_2_page.md)
 
-[Supported aggregator tags](../admin-system/sa_asa_aggr_tags.md)
+[Supported aggregator tags](../how_asa_data_is_represented_in_portal/sa_asa_aggr_tags.md)
 

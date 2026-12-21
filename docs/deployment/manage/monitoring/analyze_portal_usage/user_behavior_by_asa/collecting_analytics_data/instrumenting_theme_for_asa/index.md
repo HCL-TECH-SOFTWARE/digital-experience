@@ -112,14 +112,14 @@ For more details about these tasks refer to the following sections:
     In this case, `asa.portlet.title` is recognized as the class for all span elements that encompass the rendered text of the portlet titles.
 
 
--   **[Injecting custom aggregators](../admin-system/sa_asa_injct_custaggrg.md)**  
+-   **[Injecting custom aggregators](sa_asa_injct_custaggrg.md)**  
 By implementing a new theme extension point, you can apply different approaches to Active Site Analytics.
 
 
 **Related information**  
 
 
-[Adding an Active Site Analytics aggregator to a portal page](../admin-system/sa_asa_add_aggr_2_page.md)
+[Adding an Active Site Analytics aggregator to a portal page](../sa_asa_add_aggr_2_page.md)
 
 [Tags used by the portal JSPs](../dev-portlet/dgn_ptltld.md)
 

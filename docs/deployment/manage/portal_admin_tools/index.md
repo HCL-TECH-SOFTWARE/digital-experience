@@ -24,7 +24,7 @@ The extent to which the portal delegation model and access control is tied in va
 
 ## Overview of DXClient
 
-DXClient is a tool that helps developers and administrators manage tasks, such as uploading one or more portlets or Script Applications, from source development environments to target HCL DX 9.5 deployments. This tool is capable of taking artifacts developed locally and deploying them to DX 9.5 servers deployed to supported on-premises platforms in standalone, cluster, or farm-topologies and supported Kubernetes platforms. Refer to the [DXClient](../dxclient/dxclient.md) Help Center topics for more information.
+DXClient is a tool that helps developers and administrators manage tasks, such as uploading one or more portlets or Script Applications, from source development environments to target HCL DX 9.5 deployments. This tool is capable of taking artifacts developed locally and deploying them to DX 9.5 servers deployed to supported on-premises platforms in standalone, cluster, or farm-topologies and supported Kubernetes platforms. Refer to the [DXClient](../../../extend_dx/development_tools/dxclient/index.md) Help Center topics for more information.
 
 ## Overview of administration portlets
 

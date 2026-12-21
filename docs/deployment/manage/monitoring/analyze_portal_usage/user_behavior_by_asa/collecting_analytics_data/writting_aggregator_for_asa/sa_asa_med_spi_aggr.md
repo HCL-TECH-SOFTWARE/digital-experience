@@ -35,5 +35,5 @@ For code samples see *Aggregator patterns and samples.*
 **Related information**  
 
 
-[Aggregator patterns and samples](../admin-system/sa_asa_aggr_xmp.md)
+[Aggregator patterns and samples](sa_asa_aggr_xmp.md)
 
