@@ -87,8 +87,8 @@ Add a database user registry to the default federated repository in a stand-alon
 
     1.  Go the following directory:
 
-        -   AIX, Linux, Solaris, IBM i: [wp\_profile\_root](../../../../../../../guide_me/wpsdirstr#wp_profile_root)/ConfigEngine/properties directory.
-        -   Windows: [wp\_profile\_root](../../../../../../../guide_me/wpsdirstr#wp_profile_root)\\ConfigEngine\\properties directory.
+        -   AIX, Linux, Solaris, IBM i: [wp\_profile\_root](../../../../../../../guide_me/wpsdirstr.md#wp_profile_root)/ConfigEngine/properties directory.
+        -   Windows: [wp\_profile\_root](../../../../../../../guide_me/wpsdirstr.md#wp_profile_root)\\ConfigEngine\\properties directory.
 
     2.  Locate and open wkplc\_dbtype.properties with any text editor.
 
