@@ -27,7 +27,7 @@ Every product name in the HTTP header field `User-Agent` of incoming requests is
 
 The default value is AllAgentsAllowed. This default value means that the user agent black list is not active.
 
-You can specify the patterns with an asterisk ( `*` ) as a wild card character. You can also define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp---false) to true.
+You can specify the patterns with an asterisk ( `*` ) as a wild card character. You can also define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp-false) to true.
 
 ### urlBlackList = ( /wps/myportal\* )
 
@@ -39,23 +39,23 @@ Use the following syntax rules for specifying the patterns:
 
 -   You can use URI encoded patterns. For example, if you want to use the blank character as part of a pattern, you can encode it as %20. It is then interpreted as part of the pattern and not as a pattern separator. Make sure that you use only characters that are valid within a URI, and encode all other characters.
 -   You can use an asterisk ( `*` ) as a wild card character.
--   You can define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp---false) to true.
+-   You can define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp-false) to true.
 
 ### userAgentWhiteList = ( NoAgentSpecified )
 
 Use this property to specify a list of patterns for which you want the TAI to handle the requests. Separate the patterns by whitespaces. Every product name in the HTTP header field `User-Agent` of the incoming request is compared with each of the patterns specified for this parameter.
 
-If the TAI is enabled and the pattern specified for this property has at least one match and neither of the [`userAgentBlackList`](#useragentblacklist---allagentsallowed) or the [`urlBlackList`](#urlblacklist---wpsmyportal) have a match, then the TAI handles the request.
+If the TAI is enabled and the pattern specified for this property has at least one match and neither of the [`userAgentBlackList`](#useragentblacklist-allagentsallowed) or the [`urlBlackList`](#urlblacklist-wpsmyportal) have a match, then the TAI handles the request.
 
 The default is NoAgentSpecified. This default value means that the user agent white list is not active.
 
-You can specify the patterns with an asterisk ( `*` ) as a wild card character. You can also define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp---false) to true.
+You can specify the patterns with an asterisk ( `*` ) as a wild card character. You can also define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp-false) to true.
 
 ### urlWhiteList = ( /wps/mycontenthander\* )
 
 Use this property to specify a list of patterns for which you want the TAI to handle the requests. Separate the patterns by whitespaces. The full path information of the URL of the incoming request is compared with each of the patterns specified for this parameter. Before comparing the URL to the patterns, the protocol, server, port, and query information is removed from the URL.
 
-If the TAI is enabled and the pattern specified for this property has at least one match and neither of the [`userAgentBlackList`](#useragentblacklist---allagentsallowed) or the [`urlBlackList`](#urlblacklist---wpsmyportal) have a match, then the TAI handles the request.
+If the TAI is enabled and the pattern specified for this property has at least one match and neither of the [`userAgentBlackList`](#useragentblacklist-allagentsallowed) or the [`urlBlackList`](#urlblacklist-wpsmyportal) have a match, then the TAI handles the request.
 
 The default value is /wps/mycontenthander\*.
 
@@ -63,13 +63,13 @@ Use the following syntax rules for specifying the patterns:
 
 -   You can use URI encoded patterns. For example, if you want to use the blank character as part of a pattern, you can encode it as %20. It is then interpreted as part of the pattern and not as a pattern separator. Make sure that you use only characters that are valid within a URI, and encode all other characters.
 -   You can use an asterisk ( `*` ) as a wild card character.
--   You can define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp---false) to true.
+-   You can define the patterns as Java regular expressions. In this case set the property [`useRegExp`](#useregexp-false) to true.
 
 !!!note "Notes"
-    Values that you specify for the [`userAgentWhiteList`](#useragentwhitelist---noagentspecified) or [`urlWhiteList`](#urlwhitelist---wpsmycontenthander) properties come into effect only if all of the following conditions apply:
+    Values that you specify for the [`userAgentWhiteList`](#useragentwhitelist-noagentspecified) or [`urlWhiteList`](#urlwhitelist-wpsmycontenthander) properties come into effect only if all of the following conditions apply:
     
-    -   The TAI is enabled by specifying [enabled = true](#enabled---true).
-    -   Neither of the properties [`userAgentBlackList`](#useragentblacklist---allagentsallowed) or [`urlBlackList`](#urlblacklist---wpsmyportal) has the default value asterisk specified. To enable the values specified for the white list properties, you can remove the asterisk from the black list properties and leave them without a specified value.
+    -   The TAI is enabled by specifying [enabled = true](#enabled-true).
+    -   Neither of the properties [`userAgentBlackList`](#useragentblacklist-allagentsallowed) or [`urlBlackList`](#urlblacklist-wpsmyportal) has the default value asterisk specified. To enable the values specified for the white list properties, you can remove the asterisk from the black list properties and leave them without a specified value.
 
 ### useRegExp = ( false )
 

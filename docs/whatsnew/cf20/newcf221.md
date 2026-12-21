@@ -147,7 +147,7 @@ Go to the [HCL Software Support Site/HCL DX Software Fix list](https://support.h
 ### New parameter for configuring HAProxy networking
 
 === "Containers"
-    New parameter `sessionCookieName` is now available when you configure HAProxy networking. There is also additional information added for the `strictTransportSecurity.enabled` parameter. For more information, see [Configure Networking](../../deployment/install/container/helm_deployment/preparation/mandatory_tasks/prepare_configure_networking.md#configure-haproxy-networking).
+    New parameter `sessionCookieName` is now available when you configure HAProxy networking. There is also additional information added for the `strictTransportSecurity.enabled` parameter. For more information, see [Configure Networking](../../deployment/install/container/helm_deployment/preparation/mandatory_tasks/prepare_configure_networking.md#configuring-haproxy-networking).
 
 ### New documentation about the types of Services used in DX
 
