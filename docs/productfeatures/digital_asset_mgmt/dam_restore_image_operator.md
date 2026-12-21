@@ -4,7 +4,7 @@ This shows you how to restore the HCL Digital Experience 9.5 Digital Asset Manag
 
 You can restore your DAM deployment to a previous version, in case the database migration fails repeatedly.
 
-See [Updating a deployment](../containerization/dxtools_dxctl.md#updating_deployment) for more information on updating your deployment using dxctl. For the latest HCL DX 9.5 images, see [Docker image list](../containerization/docker.md).
+See [Updating a deployment](../../platform/kubernetes/operator-based/dxtools_dxctl.md#updating-a-deployment) for more information on updating your deployment using dxctl. For the latest HCL DX 9.5 images, see [Docker image list](../containerization/docker.md).
 
 -   To restore, get the properties file and modify the `dam.tag` property value under `## DAM configuration` and replace it with the previous image version tag.
 

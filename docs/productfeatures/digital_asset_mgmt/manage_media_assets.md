@@ -112,7 +112,7 @@ Use the HCL Digital Experience 9.5 DAM editor to delete a media asset, including
     ![Check references and delete media asset](../../images/Check_for_references_and_delete_HCL_DAM.png)
 
 ???Info Related Information
-    -   **[DAM Assets Export and Import \(EXIM\)](../digital_asset_mgmt/dam_exim.md)**
+    -   **[DAM Assets Export and Import \(EXIM\)](managing_dam/dam_exim.md)**
     [Digital Asset Management](../digital_asset_mgmt/index.md) \(DAM\) Assets Export and Import \(EXIM\) is a tool used for exporting the DAM assets from the source environment to the file system in a structured manner. It can also be used for importing DAM assets from the file system to the target environment.
 
 
