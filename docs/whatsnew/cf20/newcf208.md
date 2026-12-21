@@ -89,7 +89,7 @@ The following features and updates are available to customers installing HCL Dig
 ## Move or duplicate content items in Content Composer 
 
 === "Containers"
-    Content items can now be moved or duplicated through Content Composer. See the topic [authoring actions in dashboard view](../../manage_content/wcm_authoring/content_composer/usage/author_and_manage_content_items/author_content_items.md#create-new-content-with-default-keywords) for more information.
+    Content items can now be moved or duplicated through Content Composer. See the topic [authoring actions in dashboard view](../../manage_content/wcm_authoring/content_composer/usage/author_and_manage_content_items/author_content_items.md#creating-new-content-with-default-keywords) for more information.
 
 
 ## WCM column sorting enhancement  
