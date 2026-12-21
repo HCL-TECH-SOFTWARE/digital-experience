@@ -341,7 +341,7 @@ Once installed, commands can be executed using the DXClient tool to perform CI/C
         -   [Restart All Core Pods in Kubernetes Deployment](../dxclient/dxclient_artifact_types/dxcoreserver.md#restart-dx-core-pods)
 
     -   HCL DX 9.5 CF208 release: **V1.17.0
-        -   [Get all subscribers details for DAM staging](../../../manage_content/digital_assets/configuration/staging_dam/dam_subscription_staging.md#get-all-subscribers-details-for-dam-staging)
+        -   [Get all subscribers details for DAM staging](../../../manage_content/digital_assets/configuration/staging_dam/dam_subscription_staging.md#getting-all-subscribers-details-for-dam-staging)
 
     -   HCL DX 9.5 CF207 release: **V1.16.0
         -   Support to set different Container Runtime.
