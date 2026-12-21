@@ -234,7 +234,7 @@ Use the `manage-dam-staging get-staging-mismatch-report` command to download the
 
 ### Configuration
 
-- [Find staging mismatch](#find-staging-mismatch) compares tables between both publisher and subscriber. The `maxRecordsToCompare` value under `configuration.digitalAssetManagement` in Helm charts is the number of records picked up to compare at a single iteration. This can be tuned for better performance.
+- [Find staging mismatch](#finding-the-dam-staging-mismatch) compares tables between both publisher and subscriber. The `maxRecordsToCompare` value under `configuration.digitalAssetManagement` in Helm charts is the number of records picked up to compare at a single iteration. This can be tuned for better performance.
 
 ### Limitations
 
