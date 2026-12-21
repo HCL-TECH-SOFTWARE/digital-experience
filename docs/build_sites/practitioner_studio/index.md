@@ -52,7 +52,7 @@ Practitioner Studio provides a modern and streamlined user experience for HCL DX
 
 - **[Themes](../practitioner_studio/themes.md)**  
   Learn how to use the Theme Manager portlet and the Theme Optimization Analyzer to create and develop theme web content.
-- **[Web content](../practitioner_studio/web_content.md)**  
+- **[Web content](../practitioner_studio/web_content/index.md)**  
   Learn more about managing libraries, creating, editing, or cleaning up data, and setting up syndication for HCL DX web content management.
 
 
