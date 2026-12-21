@@ -124,7 +124,7 @@ Go to the [HCL Software Support Site/ HCL DX Software Fix list](https://support
 ### License Manager - Secure License Server communication
 
 === "Containers"
-    For customers deploying HCL DX Cloud Native 9.5 on Kubernetes for entitlement checking, documentation on how to secure communication between HCL DX Cloud Native 9.5 and the HCL License Server (cloud or local) using a public and private keypair is now available. For more information, see [Securing License Server communication for License Manager application](../../get_started/download/software_licensing_portal/configure_entitlement_checks/index.md#securing-license-server-communication-for-license-manager-application).
+    For customers deploying HCL DX Cloud Native 9.5 on Kubernetes for entitlement checking, documentation on how to secure communication between HCL DX Cloud Native 9.5 and the HCL License Server (cloud or local) using a public and private keypair is now available. For more information, see [Securing License Server communication for License Manager application](../../get_started/download/software_licensing_portal/configure_entitlement_checks/index.md#securing-license-server-communication-for-the-license-manager-application).
 
 ### HCL Digital Experience Cloud - New offering
 
