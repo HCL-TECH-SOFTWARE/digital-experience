@@ -102,7 +102,7 @@ Complete the following steps to configure HCL Digital Experience for SSL client 
 
 4.  Update the themes and settings.
 
-    1.  Modify the URLs for login and logout in the themes that are used in your scenario. In the default theme, these are located in the banner\_toolbar.jspf and mainMenu.jsp files in the [PortalServer\_root](../../../manage/wpsdirstr#wp_profile_root)/installer/wp.ear/installableApps/wps.ear/wps.war/themes/ directory.The files that contain the login and logout links can be different, depending on the theme. In more recent themes, these links might be located in Default.jsp. In older themes, these links might be located in either banner.jspf or mainMenu.jsp.
+    1.  Modify the URLs for login and logout in the themes that are used in your scenario. In the default theme, these are located in the banner\_toolbar.jspf and mainMenu.jsp files in the [PortalServer\_root](../../../../../../guide_me/glossary/wpsdirstr.md#wp_profile_root)/installer/wp.ear/installableApps/wps.ear/wps.war/themes/ directory.The files that contain the login and logout links can be different, depending on the theme. In more recent themes, these links might be located in Default.jsp. In older themes, these links might be located in either banner.jspf or mainMenu.jsp.
 
         **Finding theme resources:** See the *Location of theme resources* link in the Related section.
 
