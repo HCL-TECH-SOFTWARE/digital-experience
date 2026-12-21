@@ -7,7 +7,7 @@ This section outlines the supported container platforms for HCL Digital Experien
 
 !!!note "Notes:"
     -   Initial login credentials for the DX Docker image are: `wpsadmin/wpsadmin`.
-    -   Prior to deploying on Red Hat OpenShift or Kubernetes, it is recommended that administrators read the [Limitations/Requirements](limitations_requirements.md) section.
+    -   Prior to deploying on Red Hat OpenShift or Kubernetes, it is recommended that administrators read the [Limitations/Requirements](../limitations_requirements.md) section.
     -   Additional guidance about storage class and volume is available for HCL Digital Experience 9.5 container administrators. See the topic [Sample Storage Class and Volume for HCL Digital Experience 9.5 Container in Amazon EKS or Red Hat OpenShift](sample_storage_class_volume.md).
     
 -   **Video**:
@@ -16,13 +16,13 @@ This section outlines the supported container platforms for HCL Digital Experien
 
 The following container platforms are supported.
 
--   [Docker image list](docker.md) and [Docker image deployment](docker_image_deployment.md)
+-   [Docker image list](../docker.md) and [Docker image deployment](../../docker-compose/docker_image_deployment.md)
 -   [Red Hat OpenShift](openshift.md)
 -   [Amazon Elastic Kubernetes Service \(EKS\)](kubernetes_eks.md)
 -   [Microsoft Azure Kubernetes Service \(AKS\)](azure_aks.md)
 -   [Google Kubernetes Engine \(GKE\)](google_gke.md)
 
--   **[dxctl](../containerization/dxtools_dxctl.md)**  
+-   **[dxctl](dxtools_dxctl.md)**  
 Learn how to use `dxctl` for custom HCL Digital Experience 9.5 container deployments
 -   **[HCL Digital Experience 9.5 Container Deployment](../containerization/deploy_supported_container_platforms.md)**  
 This section outlines the supported container platforms for HCL Digital Experience 9.5, and instructions on how to deploy to supported container environments.

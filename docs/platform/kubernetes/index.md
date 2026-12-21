@@ -6,17 +6,17 @@ The Kubernetes container orchestration platform allows orchestration features fo
 
 -   **[Containerization overview](../containerization/overview.md)**  
 Learn more about the containerization architecture, including the supported container platforms in deploying HCL Digital Experience images for your environment.
--   **[Containerization requirements and limitations](../containerization/limitations_requirements.md)**  
+-   **[Containerization requirements and limitations](limitations_requirements.md)**  
 This section describes the requirements to deploy the HCL Digital Experience 9.5 images to container platforms and current limitations.
--   **[Container platform support matrix](../containerization/c_kubesupportstatement.md)**  
+-   **[Container platform support matrix](c_kubesupportstatement.md)**  
 View the latest Kubernetes and OpenShift platforms tested and supported for specific HCL Digital Experience 9.5 Container Update deployments.
--   **[Docker image list](../containerization/docker.md)**  
+-   **[Docker image list](docker.md)**  
 This section presents the latest HCL DX 9.5 Docker container update images available.
 -   **[DX on Docker](../docker/dxondocker.md)**  
 
 -   **[Helm-based deployment](../containerization/helm.md)**  
 Learn how to deploy HCL Digital Experience 9.5 containers along with Ambassador to Kubernetes, as verified in Helm. Support to deploy to Red Hat OpenShift, Amazon Elastic Kubernetes Service \(Amazon EKS\), and Microsoft Azure Kubernetes Service \(AKS\) using Helm is added in Container Update CF197.
--   **[Operator-based deployment](../containerization/deploy_container_platforms.md)**  
+-   **[Operator-based deployment](operator-based/deploy_container_platforms.md)**  
 This section outlines the supported container platforms for HCL Digital Experience 9.5, and instructions on how to deploy to supported container environments.
 -   **[Hybrid deployment - Operator](../containerization/hybrid_deployment_operator.md)**  
 This section describes how to install HCL Digital Experience 9.5 Portal Server and Web Content Manager services to on-premises platforms, operating with Digital Asset Management, Content Composer, Experience API deployed to cloud-based Kubernetes and OpenShift platforms deployed using the Operator \(dxctl\) method.
